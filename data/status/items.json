@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -525,18 +525,20 @@
   {
    "id": "btc-coingecko-1128",
    "owner": "session:altcoins",
-   "status": "waiting",
+   "status": "done",
    "since": "2026-11-28",
    "title": "BTC Cycles: 16 CoinGecko sources stale (5 a week ago)",
-   "detail": "Asked to read source-health, fix within the free tier or label and mark handled; flag if a key is needed."
+   "detail": "Asked to read source-health, fix within the free tier or label and mark handled; flag if a key is needed. Fixed in 1026220: a coin whose download failed is asked again at the next fill; 29 Nov BTC Cycles 122 fresh, 0 stale.",
+   "done": "2026-11-29"
   },
   {
    "id": "aistocks-friday-1128",
    "owner": "session:ai-stocks",
-   "status": "waiting",
+   "status": "done",
    "since": "2026-11-28",
    "title": "AI Stocks: readings unchanged 26-28 Nov; confirm Friday's half-day close is in and date the price notes",
-   "detail": "Health fresh."
+   "detail": "Health fresh. Fixed in 7f214e8: the half-day close comes from Nasdaq's quote when the history skips it; board reads 'close of 27 Nov 2026', basket -23.2%, setup 9.4.",
+   "done": "2026-11-29"
   }
  ],
  "roadmap": [
@@ -1239,6 +1241,19 @@
     "date": "2026-11-27",
     "minutes": 61,
     "runs": 14
+   }
+  },
+  {
+   "date": "2026-11-29",
+   "run": "scheduled",
+   "result": "ok",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK, no retries, 12 minutes. Health: BTC Cycles 0 stale; AI Stocks three FRED failing; known items elsewhere (Bluesky and Reddit 403, Yahoo 429, Ember 14 bytes, Cboe chains handled). Local tests 489 passed. Unsourced rows 570. Newsletter built, not sent. Signals 68 of 83 wired, 19 crossed.",
+   "fixed": [],
+   "handed": [],
+   "actions": {
+    "date": "2026-11-28",
+    "minutes": 56,
+    "runs": 12
    }
   }
  ],
@@ -2802,6 +2817,42 @@
    "asks": [
     "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
     "approve or skip r-shared-fresh",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "approve or skip r-climate-disasters, r-watch-recalibrate, r-private-signals",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback"
+   ]
+  },
+  {
+   "date": "2026-11-29",
+   "title": "AI Stocks counts Friday's half day; CoinGecko gaps closed; AI reviewed",
+   "summary": "AI Stocks' readings stood still from Wednesday because Nasdaq's daily history skips half-day sessions; the page now takes Friday's close from Nasdaq's quote when it follows the history exactly, and every signal note names its price date. The board reads the 27 Nov close: basket 23.2% below its high, setup score 9.4, still in washout. BTC Cycles' 16 stale CoinGecko sources are fresh again (1026220). The live check passed all 312 tabs; health shows known failures only, AI Stocks' FRED series failing again in between. AI, reviewed today, loads all nine tabs with 11 sources fresh and its UK figures restored.",
+   "review": "ai",
+   "verify_rows": 570,
+   "changes": [
+    {
+     "dashboard": "AI Stocks",
+     "slug": "ai-stocks",
+     "tab": "setup",
+     "what": "half-day sessions added from Nasdaq's quote; price date in every signal note",
+     "commit": "7f214e8",
+     "by": "session:ai-stocks"
+    },
+    {
+     "dashboard": "BTC Cycles",
+     "slug": "btc-cycles",
+     "tab": "cycles",
+     "what": "failed CoinGecko coins asked again at the next fill",
+     "commit": "1026220",
+     "by": "session:altcoins"
+    }
+   ],
+   "next": [
+    "Monday 30 Nov: token totals, verify count, Luxury weekly log"
+   ],
+   "asks": [
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "approve or skip r-shared-fresh (AI Stocks' FRED keeps failing on and off)",
     "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
     "approve or skip r-climate-disasters, r-watch-recalibrate, r-private-signals",
     "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
