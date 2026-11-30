@@ -86,3 +86,6 @@ date,item,platform,metric,value,currency,source,note
 2026-11-23,hermes-birkin25-togo,stockx,stockx_bid,11500,USD,https://stockx.com/hermes-birkin-togo-25-etoupe,"étoupe PHW, own page; 'no asks' on it; no page date; verify"
 2026-11-23,chanel-cf-medium-caviar,stockx,stockx_last_sale,8000,USD,https://stockx.com/chanel-classic-double-flap-quilted-medium-black-caviar-goldtone,own page; no page date; verify
 2026-11-23,chanel-cf-medium-caviar,stockx,stockx_ask,10225,USD,https://stockx.com/chanel-classic-double-flap-quilted-medium-black-caviar-goldtone,own page; no bid on the page; no page date; verify
+2026-11-30,sub-126610ln,chrono24,chrono24_listings,952,,https://www.chrono24.com/rolex/ref-126610ln.htm,"952 listings incl. promoted (another copy of the page said 948); no page date; verify"
+2026-11-30,dj41-126334,chrono24,chrono24_listings,4293,,https://www.chrono24.com/rolex/ref-126334.htm,"about 4,293 listings incl. promoted, all variants; the search said the cached copy may be old; no page date; verify"
+2026-11-17,daytona-126500ln,watchcharts,watchcharts_days_to_sell,12.1,,https://watchcharts.com/watch_model/46426-rolex-cosmograph-daytona-126500/overview,"model level, both dials; page dated 17 Nov"
