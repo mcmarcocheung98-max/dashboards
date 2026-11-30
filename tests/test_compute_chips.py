@@ -273,6 +273,6 @@ def test_gpus_chip_against_chip(mocked):
 
 
 def test_gpus_take_epochs_live_figure(mocked, monkeypatch):
-    monkeypatch.setattr(M, "epoch_models", lambda: pd.DataFrame({"model": ["GPT-4", "Other"], "flop": [3e25, 1e20]}))
+    monkeypatch.setattr(M, "epoch_models", lambda: pd.DataFrame({"model": ["GPT-4 (Mar 2023)", "Other"], "flop": [3e25, 1e20]}))
     m = {x["model"]: x for x in M.train_models()}
     assert m["GPT-4"]["flop"] == 3e25 and m["GPT-4"]["from"].startswith("Epoch") and m["GPT-3"]["from"] == "hand-entered"
