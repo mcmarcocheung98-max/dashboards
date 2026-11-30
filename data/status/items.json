@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -539,6 +539,14 @@
    "title": "AI Stocks: readings unchanged 26-28 Nov; confirm Friday's half-day close is in and date the price notes",
    "detail": "Health fresh. Fixed in 7f214e8: the half-day close comes from Nasdaq's quote when the history skips it; board reads 'close of 27 Nov 2026', basket -23.2%, setup 9.4.",
    "done": "2026-11-29"
+  },
+  {
+   "id": "luxury-weekly-1130",
+   "owner": "session:luxury",
+   "status": "waiting",
+   "since": "2026-11-30",
+   "title": "Luxury: weekly liquidity log for 30 Nov; retail.csv and auctions.csv verify rows",
+   "detail": "Briefed 30 Nov."
   }
  ],
  "roadmap": [
@@ -1254,6 +1262,23 @@
     "date": "2026-11-28",
     "minutes": 56,
     "runs": 12
+   }
+  },
+  {
+   "date": "2026-11-30",
+   "run": "scheduled",
+   "result": "ok",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK, no retries. Health: known failures only (Bluesky and Reddit 403, Yahoo 429, AI Stocks three FRED, three TCGdex cards, Ember 14 bytes, Cboe chains handled). Local tests 489 passed. Unsourced rows 566. Token totals collected (17 sessions). Newsletter built, not sent. Signals 68 of 83 wired, 19 crossed.",
+   "fixed": [
+    "AGENT.md: GitHub calls through gh api"
+   ],
+   "handed": [
+    "session:luxury (weekly log)"
+   ],
+   "actions": {
+    "date": "2026-11-29",
+    "minutes": 28,
+    "runs": 7
    }
   }
  ],
@@ -2849,6 +2874,34 @@
    ],
    "next": [
     "Monday 30 Nov: token totals, verify count, Luxury weekly log"
+   ],
+   "asks": [
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "approve or skip r-shared-fresh (AI Stocks' FRED keeps failing on and off)",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "approve or skip r-climate-disasters, r-watch-recalibrate, r-private-signals",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback"
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "title": "Quiet week-end: every tab loads, 566 unsourced rows left, Trends reviewed",
+   "summary": "The live check passed all 312 tabs with known failures only (Bluesky and Reddit 403, Yahoo 429, AI Stocks' FRED, three TCGdex cards, Ember, Cboe chains handled). The board is steady: 68 of 83 wired, 19 crossed; Options' VIX term is no longer inverted, and the AI basket holds at -23.2% with its setup score at 9.4. Unsourced rows are 566, down from 798 three weeks ago; Luxury (226) and Longevity (146, waiting on the owner's go) hold most of what is left. Token totals collected for 17 sessions. GitHub calls now go through gh api after the GitHub MCP tools were retired; the playbook says so. Trends, reviewed today, loads all eight tabs with 14 sources fresh; only the Social tab's Bluesky and Reddit cards stay unavailable (a login for Bluesky is an open owner action).",
+   "review": "trends",
+   "verify_rows": 566,
+   "changes": [
+    {
+     "dashboard": "Compute & Chips",
+     "slug": "compute-chips",
+     "tab": "demand",
+     "what": "demand verify rows cleared",
+     "commit": "e4cb5db",
+     "by": "session:compute-chips"
+    }
+   ],
+   "next": [
+    "Luxury weekly log (asked)"
    ],
    "asks": [
     "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",

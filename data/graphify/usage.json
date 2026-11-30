@@ -609,23 +609,137 @@
   {
    "date": "2026-11-23",
    "session": "dev-agent",
-   "input": 5,
-   "cache_write": 211283,
-   "cache_read": 575230,
-   "output": 1473,
+   "input": 51,
+   "cache_write": 237798,
+   "cache_read": 6978907,
+   "output": 11854,
    "lookups": 0,
    "source": "transcript"
   },
   {
    "date": "2026-11-23",
    "session": "luxury",
-   "input": 1095472,
-   "cache_write": 4456475,
-   "cache_read": 49422507,
-   "output": 156124,
-   "cost_usd": 58.23,
+   "input": 1045483,
+   "cache_write": 135168,
+   "cache_read": 18955873,
+   "output": 100389,
+   "cost_usd": 6.09,
    "source": "totals",
-   "since": "2026-11-12T08:29"
+   "since": "2026-11-23T07:42"
+  },
+  {
+   "date": "2026-11-24",
+   "session": "demographics",
+   "input": 529,
+   "cache_write": 814630,
+   "cache_read": 4624528,
+   "output": 4038,
+   "cost_usd": 7.52,
+   "source": "totals",
+   "since": "2026-11-11T14:27"
+  },
+  {
+   "date": "2026-11-24",
+   "session": "dev-agent",
+   "input": 43,
+   "cache_write": 534843,
+   "cache_read": 5658046,
+   "output": 9511,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-11-24",
+   "session": "robotaxi",
+   "input": 525,
+   "cache_write": 1274317,
+   "cache_read": 5942108,
+   "output": 4580,
+   "cost_usd": 11.48,
+   "source": "totals",
+   "since": "2026-11-05T15:43"
+  },
+  {
+   "date": "2026-11-25",
+   "session": "dev-agent",
+   "input": 30,
+   "cache_write": 295417,
+   "cache_read": 4799584,
+   "output": 7211,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-11-26",
+   "session": "ai-models",
+   "input": 416365,
+   "cache_write": 1120216,
+   "cache_read": 17703468,
+   "output": 73902,
+   "cost_usd": 23.57,
+   "source": "totals",
+   "since": "2026-11-17T07:41"
+  },
+  {
+   "date": "2026-11-26",
+   "session": "dev-agent",
+   "input": 30,
+   "cache_write": 314038,
+   "cache_read": 5058023,
+   "output": 7351,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-11-27",
+   "session": "dev-agent",
+   "input": 28,
+   "cache_write": 331881,
+   "cache_read": 4949619,
+   "output": 6318,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-11-28",
+   "session": "ai-stocks",
+   "input": 1064,
+   "cache_write": 655184,
+   "cache_read": 10741798,
+   "output": 21434,
+   "cost_usd": 7.82,
+   "source": "totals",
+   "since": "2026-11-06T07:51"
+  },
+  {
+   "date": "2026-11-28",
+   "session": "dev-agent",
+   "input": 34,
+   "cache_write": 351398,
+   "cache_read": 6364734,
+   "output": 7572,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-11-29",
+   "session": "dev-agent",
+   "input": 30,
+   "cache_write": 367674,
+   "cache_read": 5831619,
+   "output": 6062,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-11-30",
+   "session": "dev-agent",
+   "input": 4,
+   "cache_write": 370277,
+   "cache_read": 475509,
+   "output": 1130,
+   "lookups": 0,
+   "source": "transcript"
   }
  ],
  "snapshots": {
@@ -649,12 +763,12 @@
   },
   "robotaxi": {
    "id": "session_015aqbbZFdfXcibzEC7yT94z",
-   "as_of": "2026-11-05T15:43:47.254545Z",
-   "input": 2887416,
-   "cache_write": 5004327,
-   "cache_read": 103747088,
-   "output": 441068,
-   "cost_usd": 66.8809621
+   "as_of": "2026-11-24T23:17:23.389189Z",
+   "input": 2887941,
+   "cache_write": 6278644,
+   "cache_read": 109689196,
+   "output": 445648,
+   "cost_usd": 78.3576197
   },
   "btc-cycles": {
    "id": "session_01AgBzbLd5WvgunSFvXxYQJW",
@@ -676,12 +790,12 @@
   },
   "demographics": {
    "id": "session_017FZw3HVNpap7DPqmrSzp9Y",
-   "as_of": "2026-11-11T14:27:49.034119Z",
-   "input": 564229,
-   "cache_write": 2405128,
-   "cache_read": 44493756,
-   "output": 159477,
-   "cost_usd": 30.690945965
+   "as_of": "2026-11-24T23:17:32.454865Z",
+   "input": 564758,
+   "cache_write": 3219758,
+   "cache_read": 49118284,
+   "output": 163515,
+   "cost_usd": 38.2157676
   },
   "debt-rates": {
    "id": "session_01DjiLHK9jLscwzRAtBrW7hR",
@@ -690,7 +804,7 @@
    "cache_write": 6199382,
    "cache_read": 167783973,
    "output": 356106,
-   "cost_usd": 88.79898493
+   "cost_usd": 88.7989849
   },
   "climate": {
    "id": "session_016qhyE8K2Ta61cxezGrnnSf",
@@ -766,12 +880,12 @@
   },
   "ai-stocks": {
    "id": "session_01Hguru3NTcATdNFZJk1KsMC",
-   "as_of": "2026-11-06T07:51:49.056749Z",
-   "input": 754,
-   "cache_write": 578090,
-   "cache_read": 30511415,
-   "output": 134268,
-   "cost_usd": 13.415379
+   "as_of": "2026-11-28T08:16:22.363771Z",
+   "input": 1818,
+   "cache_write": 1233274,
+   "cache_read": 41253213,
+   "output": 155702,
+   "cost_usd": 21.2381466
   },
   "daily-check": {
    "id": "session_01Hguru4ZnmwKFghzbQZHzmL",
@@ -793,21 +907,21 @@
   },
   "luxury": {
    "id": "session_01Hguru15vQ5yfAZ9A1uCCyE",
-   "as_of": "2026-11-23T07:42:13.142710Z",
-   "input": 4878564,
-   "cache_write": 7372589,
-   "cache_read": 133392465,
-   "output": 853067,
-   "cost_usd": 157.543152
+   "as_of": "2026-11-23T08:02:58.398406Z",
+   "input": 5924047,
+   "cache_write": 7507757,
+   "cache_read": 152348338,
+   "output": 953456,
+   "cost_usd": 163.6305163
   },
   "ai-models": {
    "id": "session_01Hguru1tHBCffh5BwqSs3mk",
-   "as_of": "2026-11-17T07:41:18.197473Z",
-   "input": 761221,
-   "cache_write": 1710425,
-   "cache_read": 17457294,
-   "output": 225353,
-   "cost_usd": 46.19468333
+   "as_of": "2026-11-26T08:01:35.891455Z",
+   "input": 1177586,
+   "cache_write": 2830641,
+   "cache_read": 35160762,
+   "output": 299255,
+   "cost_usd": 69.7654534
   },
   "options": {
    "id": "session_01Hguru26F1zDdmAxFa5sdbA",
@@ -817,9 +931,18 @@
    "cache_read": 40370239,
    "output": 165488,
    "cost_usd": 46.8197659
+  },
+  "altcoins": {
+   "id": "session_01AgBzbLd5WvgunSFvXxYQJW",
+   "as_of": "2026-11-28T08:27:46.752929Z",
+   "input": 3557783,
+   "cache_write": 9678502,
+   "cache_read": 267978702,
+   "output": 747812,
+   "cost_usd": 206.3322554
   }
  },
  "saving_per_lookup": 112958,
  "saving_measured": "2026-10-31",
- "updated": "2026-11-23 07:49 UTC"
+ "updated": "2026-11-30 07:46 UTC"
 }

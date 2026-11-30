@@ -7,7 +7,9 @@ moves the roadmap forward, reviews one dashboard for improvements, and writes a 
 
 Repo: `/home/user/dashboards` (GitHub `mcmarcocheung98-max/dashboards`, Railway deploys every push to `main`).
 Live site: https://dashboards-production-bde6.up.railway.app. This container cannot reach it directly: use the `show-json` and
-`live-check` workflows through the GitHub MCP tools.
+`live-check` workflows through `gh api` (REST only; the GitHub MCP tools were retired on 30 Nov 2026). Start a run with
+`gh api -X POST repos/mcmarcocheung98-max/dashboards/actions/workflows/<file>.yml/dispatches -f ref=main [-f inputs[url]=<full URL>]`,
+find it with `actions/runs?event=workflow_dispatch&per_page=4`, and read a job's log with `actions/jobs/<id>/logs`.
 
 ## 1. Set up (2 minutes)
 
