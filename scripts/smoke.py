@@ -189,8 +189,12 @@ def chromium_path() -> str | None:
     import os
     if os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE"):
         return os.environ["PLAYWRIGHT_CHROMIUM_EXECUTABLE"]
-    found = sorted(Path("/opt/pw-browsers").glob("chromium-*/chrome-linux/chrome"), key=lambda q: int(q.parts[3].split("-")[1]) if q.parts[3].split("-")[1].isdigit() else 0)
-    return str(found[-1]) if found else None
+    found = sorted([*Path("/opt/pw-browsers").glob("chromium-*/chrome-linux/chrome"), *Path("/opt/pw-browsers").glob("chromium-*/chrome-linux64/chrome")],
+                   key=lambda q: int(q.parts[3].split("-")[1]) if q.parts[3].split("-")[1].isdigit() else 0)
+    if found:
+        return str(found[-1])
+    plain = Path("/opt/pw-browsers/chromium")       # some images ship one unversioned launcher
+    return str(plain) if plain.is_file() else None
 
 
 def main() -> int:
