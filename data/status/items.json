@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -543,10 +543,11 @@
   {
    "id": "luxury-weekly-1130",
    "owner": "session:luxury",
-   "status": "waiting",
+   "status": "done",
    "since": "2026-11-30",
    "title": "Luxury: weekly liquidity log for 30 Nov; retail.csv and auctions.csv verify rows",
-   "detail": "Briefed 30 Nov."
+   "detail": "Briefed 30 Nov. Done 30 Nov: weekly log 70a3e2e (3 readings; stale bag snapshots and a wrong Daytona page skipped), retail.csv 20f9bd2 (verify 33 to 29; three 2026 list prices corrected).",
+   "done": "2026-12-01"
   }
  ],
  "roadmap": [
@@ -1279,6 +1280,22 @@
     "date": "2026-11-29",
     "minutes": 28,
     "runs": 7
+   }
+  },
+  {
+   "date": "2026-12-01",
+   "run": "scheduled",
+   "result": "ok",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK, no retries. Health: known failures only, plus one Nasdaq series stale on China vs US Tech. Local tests 489 passed. Unsourced rows 561. Newsletter built, not sent. Signals 68 of 83 wired, 18 crossed.",
+   "fixed": [
+    "smoke.py Chromium lookup (ae78903)",
+    "AGENT.md: running smoke without the chart CDN"
+   ],
+   "handed": [],
+   "actions": {
+    "date": "2026-11-30",
+    "minutes": 88,
+    "runs": 16
    }
   }
  ],
@@ -2902,6 +2919,50 @@
    ],
    "next": [
     "Luxury weekly log (asked)"
+   ],
+   "asks": [
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "approve or skip r-shared-fresh (AI Stocks' FRED keeps failing on and off)",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "approve or skip r-climate-disasters, r-watch-recalibrate, r-private-signals",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback"
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "title": "AI setup score leaves washout; every tab loads; Prediction Markets reviewed",
+   "summary": "The AI Stocks setup score rose out of its washout band, with the basket recovering to 21.8% below its high; breadth is still 0%. The live check passed all 312 tabs with known failures only (Bluesky and Reddit 403, Yahoo 429, AI Stocks' FRED, one TCGdex card, Ember, Cboe chains handled) and one new stale Nasdaq series on China vs US Tech. Luxury's weekly log and retail price corrections landed; unsourced rows are 561. The page check now finds the browser in newer containers (ae78903) and the playbook says how to run it where the chart library's CDN is blocked. Prediction Markets, reviewed today, loads all six tabs with 41 sources fresh.",
+   "review": "prediction-markets",
+   "verify_rows": 561,
+   "changes": [
+    {
+     "dashboard": "Luxury",
+     "slug": "luxury",
+     "tab": "liquidity",
+     "what": "weekly log 30 Nov; retail.csv list prices sourced and three corrected",
+     "commit": "70a3e2e, 20f9bd2",
+     "by": "session:luxury"
+    },
+    {
+     "dashboard": "Compute & Chips",
+     "slug": "compute-chips",
+     "tab": "gpus",
+     "what": "train_models and GPU price verify rows checked",
+     "commit": "9b9eadc, 9cfc627",
+     "by": "session:compute-chips"
+    },
+    {
+     "dashboard": "Site",
+     "slug": "status",
+     "tab": "-",
+     "what": "smoke finds Chromium under chrome-linux64/",
+     "commit": "ae78903",
+     "by": "dev"
+    }
+   ],
+   "next": [
+    "China vs US Tech: one Nasdaq series stale (watch)"
    ],
    "asks": [
     "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",

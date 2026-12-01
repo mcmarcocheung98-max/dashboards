@@ -32,7 +32,9 @@ find it with `actions/runs?event=workflow_dispatch&per_page=4`, and read a job's
 ## 3. Fix
 
 Anything broken that is clear and local (a parser broken by a renamed column, a typo, an obvious test failure, a signal reading
-nonsense): fix, run the tests and `python scripts/smoke.py --only <slug>`, `graphify update .`, commit `fix(<slug>): …`, push.
+nonsense): fix, run the tests and `python scripts/smoke.py --only <slug>` (in a container where the chart library's CDN is blocked, fetch it once with
+`npm pack lightweight-charts@4.2.0` into the scratchpad, unpack it, and add `--lwc <dir>/package/dist/lightweight-charts.standalone.production.js`;
+Python's `playwright` may also need `pip install playwright`; the pre-installed Chromium is found on its own), `graphify update .`, commit `fix(<slug>): …`, push.
 
 ## 4. Develop: move the roadmap forward
 
