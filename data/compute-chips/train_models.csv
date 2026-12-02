@@ -1,7 +1,7 @@
 date,model,epoch_name,flop,source,note
 # training compute in FLOP (floating-point operations), Epoch AI's estimates. When Epoch's live file has a model called epoch_name, its figure replaces the one here.
 2012-09-30,AlexNet,AlexNet,4.7e17,https://epoch.ai/data/notable-ai-models,checked 2026-11-30: matches Epoch's live file (4.7e17)
-2019-11-05,GPT-2 (1.5B),GPT-2 (1542M),1.9e20,https://epoch.ai/data/notable-ai-models,not matched in Epoch's live file under this name and not in the site's 1e22+ list; verify
+2019-11-05,GPT-2 (1.5B),GPT-2 (1.5B),1.9e21,https://epoch.ai/models/gpt-2-1-5b,"checked 2026-12-02: Epoch's model page lists it as 'GPT-2 (1.5B)' at 1.9e21 (5 Nov 2019); was 1.9e20 under 'GPT-2 (1542M)', so name and figure fixed"
 2020-05-28,GPT-3,GPT-3 175B (davinci),3.14e23,https://epoch.ai/data/notable-ai-models,checked 2026-11-30: matches Epoch's live file (3.14e23; 28 May 2020)
 2023-03-14,GPT-4,GPT-4 (Mar 2023),2.1e25,https://epoch.ai/data/notable-ai-models,checked 2026-11-30: Epoch lists it as 'GPT-4 (Mar 2023)' (2.1e25); name fixed so the live figure is used
 2024-07-23,Llama 3.1 405B,Llama 3.1-405B,3.8e25,https://epoch.ai/data/notable-ai-models,checked 2026-11-30: matches Epoch's live file (3.8e25; 23 Jul 2024)
