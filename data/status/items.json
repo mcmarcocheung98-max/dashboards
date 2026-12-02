@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -1296,6 +1296,19 @@
     "date": "2026-11-30",
     "minutes": 88,
     "runs": 16
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "run": "scheduled",
+   "result": "ok",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK, no retries. Health: known failures only (Bluesky and Reddit 403, Yahoo 429, AI Stocks' FRED, Ember 14 bytes, Cboe chains handled), single stale entries on Trends, BTC Cycles and Debt & Rates. Local tests 489 passed. Unsourced rows 549. Newsletter built, not sent. Signals 68 of 83 wired, 19 crossed.",
+   "fixed": [],
+   "handed": [],
+   "actions": {
+    "date": "2026-12-01",
+    "minutes": 46,
+    "runs": 8
    }
   }
  ],
@@ -2963,6 +2976,34 @@
    ],
    "next": [
     "China vs US Tech: one Nasdaq series stale (watch)"
+   ],
+   "asks": [
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "approve or skip r-shared-fresh (AI Stocks' FRED keeps failing on and off)",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "approve or skip r-climate-disasters, r-watch-recalibrate, r-private-signals",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback"
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "title": "AI basket back above its bear line; VIX under 20; markets price a December Fed move; China vs US Tech reviewed",
+   "summary": "The AI Stocks basket recovered to within 20% of its high, so the bear-market watch point no longer reads crossed; breadth is 15%. VIX closed at 19.3, crossing its 'back below 20 after being above 30' watch point. Kalshi prices a 1% chance of no change at the next Fed decision. The live check passed all 312 tabs with known failures only, plus single stale entries on Trends (arXiv), BTC Cycles (CoinGecko, GitHub raw) and Debt & Rates (Treasury). Unsourced rows are 549 as Compute & Chips keeps clearing its files. China vs US Tech, reviewed today, loads all seven tabs with 34 sources fresh, and yesterday's stale Nasdaq series recovered; its Models, Research, EV and Chips tabs are cards and tables without charts.",
+   "review": "china-us-tech",
+   "verify_rows": 549,
+   "changes": [
+    {
+     "dashboard": "Compute & Chips",
+     "slug": "compute-chips",
+     "tab": "power",
+     "what": "capacity-share and UK demand verify rows checked",
+     "commit": "e1d676b, 4a1e841",
+     "by": "session:compute-chips"
+    }
+   ],
+   "next": [
+    "Watch the AI basket's breadth (15%) for the 60% recovery watch point"
    ],
    "asks": [
     "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
