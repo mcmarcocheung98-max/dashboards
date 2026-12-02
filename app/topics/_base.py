@@ -121,6 +121,18 @@ def _retry_after(e: Exception) -> float | None:
     return min(max(s, 60.0), COOL_MAX_S)
 
 
+def _read_snap(p: Path) -> str:
+    """A snapshot exactly as written: newline="" keeps \r and \r\n, which text mode would fold into \n and so corrupt a binary
+    download kept as latin-1 text (an xlsx came back 30% shorter and failed as BadZipFile; found by the AI session, 2 Dec 2026)."""
+    with open(p, encoding="utf-8", newline="") as f:
+        return f.read()
+
+
+def _write_snap(p: Path, text: str) -> None:
+    with open(p, "w", encoding="utf-8", newline="") as f:
+        f.write(text)
+
+
 def fetch(url: str, ttl: float = DAY, *, curl: bool = False, headers: dict | None = None, timeout: int = 60, min_bytes: int = 50, binary: bool = False,
           post: dict | None = None, key: str | None = None, mirrors: tuple[str, ...] = (), reduce=None) -> str:
     """The text at `url`, cached in memory for `ttl` seconds and kept on disk; the disk copy is served (and STALE[key] set) when the
@@ -160,7 +172,7 @@ def fetch(url: str, ttl: float = DAY, *, curl: bool = False, headers: dict | Non
                     COOLDOWN[host] = time.time() + wait
                 continue
             SNAP_DIR.mkdir(parents=True, exist_ok=True)
-            snap.write_text(text, encoding="utf-8")
+            _write_snap(snap, text)
             STALE.pop(key, None)
             STALE.pop(base, None)
             h.update(ok=time.time(), error=None)
@@ -170,7 +182,7 @@ def fetch(url: str, ttl: float = DAY, *, curl: bool = False, headers: dict | Non
             STALE[key] = snap.stat().st_mtime
             if key != base:
                 STALE[base] = snap.stat().st_mtime
-            return snap.read_text(encoding="utf-8")
+            return _read_snap(snap)
         raise err
     return _cached(f"topic:{key}", ttl, go)
 
@@ -195,7 +207,7 @@ def cached_only(url: str) -> str:
     if snap.exists():
         if time.time() - snap.stat().st_mtime > 2 * DAY:
             STALE[url] = snap.stat().st_mtime
-        return snap.read_text(encoding="utf-8")
+        return _read_snap(snap)
     raise LookupError("not fetched yet")
 
 

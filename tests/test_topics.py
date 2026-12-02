@@ -70,6 +70,25 @@ def test_fetch_serves_the_snapshot_when_the_source_is_down(snapdir, monkeypatch)
     assert out == {"k": None, "k_error": "ConnectionError"}
 
 
+def test_fetch_snapshot_keeps_carriage_returns(snapdir, monkeypatch):
+    """A binary download kept as latin-1 text, or a CSV with CRLF line ends, comes back from the snapshot byte for byte: text mode
+    used to fold \r and \r\n into \n, so an xlsx served from its snapshot failed as BadZipFile."""
+    body = "PK\x03\x04" + "\r\n\r\x00\xff" * 20 + "a,b\r\n1,2\r\n"
+    calls = []
+
+    def dl(url, *a, **k):
+        calls.append(url)
+        if len(calls) > 1:
+            raise ConnectionError("down")
+        return body
+    monkeypatch.setattr(B, "_download", dl)
+    url = "https://example.test/book.xlsx"
+    assert B.fetch(url, ttl=0, binary=True) == body
+    assert B.fetch(url, ttl=0, binary=True) == body     # source down: the snapshot, unchanged
+    assert url in B.STALE
+    assert B.cached_only("https://example.test/book.xlsx") == body
+
+
 def test_manual_series_and_rows(tmp_path, monkeypatch):
     monkeypatch.setattr(B, "MANUAL_DIR", tmp_path)
     (tmp_path / "t").mkdir()
