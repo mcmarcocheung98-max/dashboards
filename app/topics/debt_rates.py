@@ -1092,9 +1092,28 @@ def _layout_now() -> dict:
             return {"status": r.status_code, "type": r.headers.get("content-type", ""), "length": r.headers.get("content-length"), "start": body.decode("latin-1")[:300]}
         except Exception as e:
             return {"error": f"{type(e).__name__}: {str(e)[:160]}"}
+    # Treasury's rate pages: status and every link that mentions csv, xml or the yield curves, to find the CSV address after a site change
+    th = "https://home.treasury.gov"
+    tsy_pages = {"tsy page daily rates": th + "/resource-center/data-chart-center/interest-rates/daily-treasury-rates",
+                 "tsy page textview": th + f"/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value={y}",
+                 "tsy page xml": th + f"/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value={y}",
+                 "tsy page archives": th + "/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives",
+                 "tsy page stats": th + "/policy-issues/financing-the-government/interest-rate-statistics"}
+
+    def links(u):
+        import re
+        try:
+            r = requests.get(u, headers=UA, timeout=25)
+            hrefs = sorted(set(re.findall(r'(?:href|src|action)=["\']?([^"\' >]+)', r.text)))
+            keep = [h for h in hrefs if re.search(r"csv|xml|yield|rate|json|api", h, re.I)][:80]
+            return {"status": r.status_code, "url": r.url, "bytes": len(r.content), "type": r.headers.get("content-type", ""),
+                    "start": r.text[:200], "links": keep}
+        except Exception as e:
+            return {"error": f"{type(e).__name__}: {str(e)[:160]}"}
     with ThreadPoolExecutor(max_workers=8) as ex:
         out = dict(zip(urls, ex.map(one, urls.values())))
         out.update(zip(heads, ex.map(two, heads.values())))
+        out.update(zip(tsy_pages, ex.map(links, tsy_pages.values())))
         return out
 
 
