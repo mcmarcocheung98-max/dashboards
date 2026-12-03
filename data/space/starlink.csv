@@ -1,11 +1,11 @@
 date,value,source,note
-2021-06-30,69420,https://x.com/elonmusk,Musk post on beta users (about 69k); from memory; verify
-2022-02-14,250000,https://www.starlink.com/updates,company letter: 250k subscribers by Feb 2022; from memory; verify
-2022-12-19,1000000,https://x.com/Starlink,Starlink: 1 million active subscribers; from memory; verify
-2023-09-27,2000000,https://x.com/Starlink,Starlink: 2 million customers; from memory; verify
-2024-05-15,3000000,https://x.com/Starlink,Starlink: 3 million customers; from memory; verify
-2024-09-18,4000000,https://x.com/Starlink,Starlink: 4 million customers; from memory; verify
-2024-12-31,4600000,https://www.starlink.com/updates,SpaceX 2024 progress report: 4.6 million customers; from memory; verify
-2025-06-30,6000000,https://x.com/Starlink,Starlink: 6 million customers; from memory; verify
-2025-08-15,7000000,https://x.com/Starlink,Starlink: 7 million customers; from memory; verify
-2025-11-15,8000000,https://x.com/Starlink,Starlink: 8 million customers; from memory; verify
+2021-06-25,69420,https://www.benzinga.com/news/21/06/21737855/elon-musk-says-starlink-has-breached-strategically-important-threshold-of-69-420-simultaneously-acti,"checked 2026-12-03: Musk post 25 Jun 2021, 'simultaneously active users just exceeded ... 69,420 last night' (active users, not paying subscribers); date was 2021-06-30"
+2022-02-14,250000,https://www.digitaltrends.com/space/elon-musk-starlink-250k-customers/,"checked 2026-12-03: Musk post 14 Feb 2022, 'Over 250k Starlink user terminals' (terminals, may not all be paying); source was a company letter"
+2022-12-19,1000000,https://www.satellitetoday.com/connectivity/2022/12/19/spacex-starlink-internet-service-surpasses-1m-subscribers/,"checked 2026-12-03: Starlink post 19 Dec 2022, 'more than 1,000,000 active subscribers'; as entered"
+2023-09-23,2000000,https://teslanorth.com/2023/09/23/starlink-2-million,"checked 2026-12-03: Starlink post 23 Sep 2023, '2M+ active customers'; date was 2023-09-27"
+2024-05-20,3000000,https://www.teslarati.com/starlink-celebrates-3-million-customers-99-countries,"checked 2026-12-03: Starlink and Musk posts 20 May 2024, 'more than 3M people ... nearly 100 countries'; date was 2024-05-15"
+2024-09-26,4000000,https://techcrunch.com/2024/09/26/starlink-will-hit-4-million-subscribers-this-week-spacex-president-says,"checked 2026-12-03: SpaceX confirmed 4 million customers on X 26 Sep 2024 (Shotwell said 'this week' on 24 Sep); date was 2024-09-18"
+2024-12-31,4600000,https://www.starlink.com/public-files/starlinkProgressReport_2024.pdf,"checked 2026-12-03: Starlink 2024 progress report, 'from 2 million to more than 4.6 million in 2024' (no as-of day, so year end); as entered"
+2025-06-10,6000000,https://broadbandbreakfast.com/starlink-expands-subscribers-and-speeds/,"checked 2026-12-03: Starlink post 10 Jun 2025, 'more than 6M people ... 140 countries'; date was 2025-06-30"
+2025-08-27,7000000,https://teslanorth.com/2025/08/28/starlink-hits-7-million-users-worldwide-expands-to-150-countries,"checked 2026-12-03: Starlink post on Wednesday 27 Aug 2025 (article 28 Aug), 'more than 7M people ... ~150 countries'; date was 2025-08-15"
+2025-11-05,8000000,https://broadbandbreakfast.com/with-8-million-users-globally-starlink-likely-seventh-largest-fixed-u-s-isp/,"checked 2026-12-03: Starlink post 5 Nov 2025, 'more than 8M active customers'; date was 2025-11-15"
