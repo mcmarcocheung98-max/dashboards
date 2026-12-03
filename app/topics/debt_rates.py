@@ -51,8 +51,15 @@ MTS9 = (FISCAL + "v1/accounting/mts/mts_table_9?fields=record_date,classificatio
         "&filter=record_date:gte:2014-10-01&page%5Bsize%5D=10000")
 AVG_RATE = (FISCAL + "v2/accounting/od/avg_interest_rates?fields=record_date,security_desc,avg_interest_rate_amt"
             "&filter=security_desc:eq:Total%20Marketable&page%5Bsize%5D=10000")
-TSY = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{y}/all"
-       "?type={kind}&field_tdr_date_value={y}&page&_format=csv")
+# Treasury moved its rate pages to a new site on 1 Dec 2026 (the old daily-treasury-rates.csv/<year>/all view answers 404). The data is now
+# static files listed in a manifest: archive CSVs per decade to 2023, one CSV a year from 2024, and a current-month CSV.
+TSY_HOME = "https://home.treasury.gov"
+TSY_MANIFEST = TSY_HOME + "/api/rates/manifest.json"
+TSY_DIR = TSY_HOME + "/resource-center/data-chart-center/interest-rates"
+TSY = TSY_DIR + "/daily-treasury-rate-archives/{base}-{span}.csv"
+TSY_MONTH = TSY_DIR + "/current-month/{slug}/csv/current-month.csv"
+TSY_KIND = {"daily_treasury_yield_curve": ("par-yield-curve-rates", "par-yield-curve"),
+            "daily_treasury_real_yield_curve": ("par-real-yield-curve-rates", "par-real-yield-curve")}
 TSY_FROM = {"daily_treasury_yield_curve": 2000, "daily_treasury_real_yield_curve": 2003}
 BOE = ("https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/{y}&Dateto=now"
        "&SeriesCodes={code}&CSVF=TN&UsingCodes=Y&Filter=N&title={code}&VPD=Y")
@@ -159,6 +166,8 @@ def parse_treasury_csv(text: str) -> dict[str, pd.Series]:
     d = pd.read_csv(StringIO(text))
     d.columns = [str(c).strip() for c in d.columns]
     t = pd.to_datetime(d[d.columns[0]], format="%m/%d/%Y", errors="coerce")
+    if t.isna().mean() > 0.5:                    # the new archive files may write ISO dates
+        t = pd.to_datetime(d[d.columns[0]], errors="coerce")
     out = {}
     for key, names in (("10y", ("10 yr", "10 year")), ("2y", ("2 yr", "2 year"))):
         col = next((c for c in d.columns if c.lower() in names), None)
@@ -334,18 +343,47 @@ def avg_rate() -> pd.Series:
     return s.dropna().sort_index()
 
 
+def treasury_files(kind: str, manifest: dict | None = None) -> list[tuple[str, int]]:
+    """(url, last year covered) for every archive CSV from TSY_FROM on: the shortest spans the manifest lists (decades to 2023, then single
+    years), else the layout seen on 2026-12-03. The current-month CSV comes last, so its rows win."""
+    base, slug = TSY_KIND[kind]
+    now, start = pd.Timestamp.now().year, TSY_FROM[kind]
+    spans = []
+    pre = "/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/" + base + "-"
+    for a in (manifest or {}).get("artifacts") or []:
+        m = re.fullmatch(re.escape(pre) + r"(\d{4})(?:-(\d{4}))?\.csv", str(a.get("path", "")))
+        if m:
+            lo, hi = int(m.group(1)), int(m.group(2) or m.group(1))
+            if hi >= start and hi - lo <= 10:
+                spans.append((lo, hi))
+    if not spans:
+        lo = start
+        while lo <= 2023:
+            hi = min(2023, lo // 10 * 10 + 9)
+            spans.append((lo, hi))
+            lo = hi + 1
+        spans += [(y, y) for y in range(2024, now + 1)]
+    out = [(TSY.format(base=base, span=str(lo) if lo == hi else f"{lo}-{hi}"), hi) for lo, hi in sorted(set(spans))]
+    return out + [(TSY_MONTH.format(slug=slug), now)]
+
+
 def treasury(kind: str) -> dict[str, pd.Series]:
-    """Every year's CSV from TSY_FROM to this year; past years change rarely, so they are kept a month."""
+    """Every archive CSV from TSY_FROM to this year (see treasury_files); past years change rarely, so they are kept a month."""
     from concurrent.futures import ThreadPoolExecutor
     now = pd.Timestamp.now().year
+    try:
+        manifest = fetch_json(TSY_MANIFEST, TTL, timeout=30, min_bytes=100)
+    except Exception:
+        manifest = None
 
-    def one(y):
+    def one(item):
+        url, hi = item
         try:
-            return parse_treasury_csv(fetch(TSY.format(y=y, kind=kind), TTL if y >= now - 1 else 30 * DAY, timeout=45, min_bytes=100))
+            return parse_treasury_csv(fetch(url, TTL if hi >= now - 1 else 30 * DAY, timeout=45, min_bytes=100))
         except Exception:
             return {}
     with ThreadPoolExecutor(max_workers=4) as ex:
-        parts = list(ex.map(one, range(TSY_FROM[kind], now + 1)))
+        parts = list(ex.map(one, treasury_files(kind, manifest)))
     out = {}
     for k in sorted({k for p in parts for k in p}):
         ss = [p[k] for p in parts if k in p and len(p[k])]
@@ -729,7 +767,7 @@ def _yields_now() -> dict:
                                                               ("UK 10-year index-linked", month_end(boe("uk10_real", 2000))))},
                    "us2": lambda: _pts(month_end(treasury("daily_treasury_yield_curve").get("2y", pd.Series(dtype=float))), 3),
                    "us_curve": us_curve},
-                  sources=[TSY.format(y=pd.Timestamp.now().year, kind="daily_treasury_yield_curve"), BOE.format(y=2000, code=BOE_CODES["uk10"][0])])
+                  sources=[TSY_MONTH.format(slug=TSY_KIND["daily_treasury_yield_curve"][1]), BOE.format(y=2000, code=BOE_CODES["uk10"][0])])
     out["missing"] = missing
     out["cites"] = {n: manual_sources(SLUG, n) for n in ("cn_10y", "hk_10y")}
     nom = out.get("nominal") or {}
@@ -1065,7 +1103,8 @@ def _layout_now() -> dict:
     y = pd.Timestamp.now().year
     urls = {"imf debt": IMF.format(ind="GGXWDG_NGDP"), "imf revenue (FM)": IMF.format(ind="GGR_G01_GDP_PT"), "penny": PENNY.replace("10000", "2"),
             "mts9": MTS9.replace("10000", "3"), "avg rate": AVG_RATE.replace("10000", "2"),
-            "tsy nominal": TSY.format(y=y, kind="daily_treasury_yield_curve"), "tsy real": TSY.format(y=y, kind="daily_treasury_real_yield_curve"),
+            "tsy manifest": TSY_MANIFEST, "tsy nominal": TSY.format(base="par-yield-curve-rates", span=y),
+            "tsy real": TSY.format(base="par-real-yield-curve-rates", span=y), "tsy month": TSY_MONTH.format(slug="par-yield-curve"),
             "nyfed": NYFED.format(end=f"{y}-01-10").replace("2000-01-01", f"{y}-01-01"),
             "hkma efbn": HKMA.format(path=HK_EFBN, offset=0).replace("pagesize=100", "pagesize=2"), "hkma hibor": HKMA.format(path=HK_HIBOR, offset=0).replace("pagesize=100", "pagesize=2")}
     urls.update({f"boe {c}": BOE.format(y=y, code=c) for cs in BOE_CODES.values() for c in cs})

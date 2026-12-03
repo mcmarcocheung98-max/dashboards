@@ -18,7 +18,7 @@ Data for each tab: `/api/debt-rates/<debt|interest|yields|policy|stress>`. `/api
 | Interest | General government net interest, % GDP and % revenue | IMF Fiscal Monitor: `GGXONLB_G01_GDP_PT` − `GGXCNL_G01_GDP_PT`, ÷ `GGR_G01_GDP_PT`, from `imf.csv` | **copy** | twice a year |
 | Interest | UK, Hong Kong, China: interest vs defence vs education | `spending.csv` | **hand-entered** | yearly, after each budget / outturn |
 | Interest | CBO projections: net interest vs defense, % GDP | `cbo.csv` | **hand-entered** | each CBO Budget and Economic Outlook |
-| Yields | 10-year yields: US, UK, HK, China | US: home.treasury.gov par curve CSV (one file a year since 2000); UK: BoE IADB `IUDMNPY` (falls back to `IUDMNZC`); HK: `hk_10y.csv` (EFN 10-year to 2015 copied from the HKMA EFBN API, then HKGB); China: `cn_10y.csv` | US/UK yes; HK and China **from CSV** | daily / as entered |
+| Yields | 10-year yields: US, UK, HK, China | US: home.treasury.gov par curve archive CSVs (decade files to 2023, then one a year, plus the current month; listed in `/api/rates/manifest.json`; the old `daily-treasury-rates.csv/<year>/all` view has answered 404 since Treasury's site change on 1 Dec 2026); UK: BoE IADB `IUDMNPY` (falls back to `IUDMNZC`); HK: `hk_10y.csv` (EFN 10-year to 2015 copied from the HKMA EFBN API, then HKGB); China: `cn_10y.csv` | US/UK yes; HK and China **from CSV** | daily / as entered |
 | Yields | Real 10-year: US TIPS, UK index-linked | Treasury real yield curve CSV; BoE IADB `IUDMRZC` (falls back to `IUDMRPY`) | yes | daily |
 | Policy | Fed range and EFFR | NY Fed API (`effr/search.json`); `fed_target.csv` before the API's range data | API yes; pre-2016 **hand-entered** | daily |
 | Policy | Bank Rate | BoE IADB `IUDBEDR` | yes | on change |

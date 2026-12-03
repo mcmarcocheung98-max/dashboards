@@ -180,11 +180,15 @@ def buybacks_json() -> dict:
 
 def fake_fetch(url, ttl=0, **k):
     if "treasury.gov/resource-center" in url:
-        y = int(url.split("daily-treasury-rates.csv/")[1][:4])
-        text = treasury_csv(y, "real_yield" in url)
-        if not text:
+        real = "real-yield" in url
+        if "current-month" in url:
+            return treasury_csv(NOW.year, real)
+        span = url.rsplit("-rates-", 1)[1][:-4].split("-")
+        texts = [treasury_csv(y, real) for y in range(int(span[0]), int(span[-1]) + 1)]
+        texts = [x for x in texts if x]
+        if not texts:
             raise ConnectionError("fixture: no such year")
-        return text
+        return texts[0] + "".join("\n" + x.split("\n", 1)[1] for x in texts[1:])
     if "bankofengland" in url:
         code = url.split("SeriesCodes=")[1].split("&")[0]
         return boe_csv(code, int(url.split("Datefrom=01/Jan/")[1][:4]))
@@ -544,3 +548,19 @@ def test_live_yields_and_rates():
     assert D.ons("receipts").iloc[-1] > 10000
     assert len(D.nyfed()) > 1000
     assert len(D.hkma(D.HK_EFBN, "efn_10y")) > 50                    # HKMA refuses Railway; the page reads data/debt-rates/hk_10y.csv
+
+
+def test_treasury_files_follow_the_manifest_and_skip_long_spans():
+    pre = "/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-"
+    m = {"artifacts": [{"path": pre + s + ".csv"} for s in ("1990-1999", "1990-2023", "2000-2009", "2010-2019", "2020-2023", "2024", "2025")]
+         + [{"path": pre + "2024.xml"}]}
+    names = [u.rsplit("/", 1)[1] for u, _ in D.treasury_files("daily_treasury_yield_curve", m)]
+    assert names == ["par-yield-curve-rates-2000-2009.csv", "par-yield-curve-rates-2010-2019.csv", "par-yield-curve-rates-2020-2023.csv",
+                     "par-yield-curve-rates-2024.csv", "par-yield-curve-rates-2025.csv", "current-month.csv"]
+    real = [u.rsplit("/", 1)[1] for u, _ in D.treasury_files("daily_treasury_real_yield_curve")]
+    assert real[0] == "par-real-yield-curve-rates-2003-2009.csv" and real[-2] == f"par-real-yield-curve-rates-{pd.Timestamp.now().year}.csv"
+
+
+def test_treasury_csv_reads_iso_dates():
+    s = D.parse_treasury_csv("Date,2 Yr,10 Yr\n2026-12-02,3.5,4.1\n2026-12-01,3.6,4.2")
+    assert s["10y"].index[-1] == pd.Timestamp("2026-12-02") and s["10y"].iloc[-1] == 4.1
