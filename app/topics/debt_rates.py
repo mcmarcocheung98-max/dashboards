@@ -1098,7 +1098,10 @@ def _layout_now() -> dict:
                  "tsy page textview": th + f"/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value={y}",
                  "tsy page xml": th + f"/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value={y}",
                  "tsy page archives": th + "/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives",
-                 "tsy page stats": th + "/policy-issues/financing-the-government/interest-rate-statistics"}
+                 "tsy page stats": th + "/policy-issues/financing-the-government/interest-rate-statistics",
+                 "tsy page dev notice": th + "/developer-notice-xml-changes",
+                 "tsy page xml files": th + "/data/interest-rate-statistics/interest-rate-xml",
+                 "tsy textview js": th + "/resource-center/data-chart-center/interest-rates/TextView/assets/dfu-textview.min.b97907ad3fc13472517db7177ccfa48742220bfb1503a27eec452ed868a191a7.js"}
 
     def links(u):
         import re
@@ -1106,8 +1109,11 @@ def _layout_now() -> dict:
             r = requests.get(u, headers=UA, timeout=25)
             hrefs = sorted(set(re.findall(r'(?:href|src|action)=["\']?([^"\' >]+)', r.text)))
             keep = [h for h in hrefs if re.search(r"csv|xml|yield|rate|json|api", h, re.I)][:80]
+            text = re.sub(r"<[^>]+>", " ", r.text) if "html" in r.headers.get("content-type", "") else r.text
+            snips = [re.sub(r"\s+", " ", text[max(0, m.start() - 150):m.end() + 150])
+                     for m in re.finditer(r"\.csv|_format|fetch\(|/api/|\.xml|\.json|https?://[\w.-]+/[\w/.-]*(?:rate|yield|data)", text, re.I)][:30]
             return {"status": r.status_code, "url": r.url, "bytes": len(r.content), "type": r.headers.get("content-type", ""),
-                    "start": r.text[:200], "links": keep}
+                    "start": r.text[:200], "links": keep, "snips": snips}
         except Exception as e:
             return {"error": f"{type(e).__name__}: {str(e)[:160]}"}
     with ThreadPoolExecutor(max_workers=8) as ex:
