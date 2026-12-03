@@ -27,9 +27,11 @@ FRED, Yahoo and Stooq are not used: from Railway they time out, return 429 or ar
 
 **`milestones.csv` was checked on 9 Nov 2026.** Each row cites a page that was opened and states the date (Wikipedia, SpaceNews, gov.uk); its note says `checked 2026-11-09`. That check corrected four dates (the Falcon 9 landing, the SaxaVord licence, the HK payload specialist month) and two descriptions (Mengtian completing Tiangong, the Golden Bauhinia launch). It also added 2025–26 milestones. The last `verify` row, PolyU's sampling system on Chang'e 6, was cleared on 13 Nov 2026 from PolyU's own media release (7 Jun 2024): its date moved from the 25 Jun return to 3 Jun, when the system collected and sealed the samples. Rows added later should cite their page and say `checked <date>`.
 
-**`cost.csv`, `starlink.csv` and `economy.csv` were entered from memory and say `verify` in every note.** Check each against its cited page, then fix the value or drop `verify`. Least certain:
+**`cost.csv`: the eight CSIS per-kg rows were checked on 3 Dec 2026** against the CSIS dataset (2021 USD; the CSIS page only draws it as a chart, so the values were read from its Our World in Data export). Four were wrong: Space Shuttle 65,400 (was 54,500), Ariane 5 10,200 (was 9,100), Atlas V 8,100 (was 13,000), Delta IV Heavy 11,600 (was 14,000); Electron 23,100 (was 23,000) now cites CSIS too. The price and capacity columns of Falcon 9, Falcon Heavy and Electron are list figures, not re-checked. Ariane 6 and the Starship goal are not in the CSIS set and stay `verify`.
 
-- the CSIS per-kg figures for Ariane 5, Atlas V and Delta IV Heavy, and the Ariane 6 price;
+**`starlink.csv` and `economy.csv` were entered from memory and say `verify` in every note.** Check each against its cited page, then fix the value or drop `verify`. Least certain:
+
+- the Ariane 6 price in `cost.csv`;
 - Starlink subscriber dates (the June 2021, mid-2025 and November 2025 rows) and anything after November 2025, which is not entered yet;
 - Space Foundation totals before 2021 (the 2017 method change), the OECD budget figure and the UK Size and Health years.
 
