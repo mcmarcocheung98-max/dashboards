@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -548,6 +548,14 @@
    "title": "Luxury: weekly liquidity log for 30 Nov; retail.csv and auctions.csv verify rows",
    "detail": "Briefed 30 Nov. Done 30 Nov: weekly log 70a3e2e (3 readings; stale bag snapshots and a wrong Daytona page skipped), retail.csv 20f9bd2 (verify 33 to 29; three 2026 list prices corrected).",
    "done": "2026-12-01"
+  },
+  {
+   "id": "debt-treasury-404-1203",
+   "owner": "session:debt-rates",
+   "status": "waiting",
+   "since": "2026-12-03",
+   "title": "Debt & Rates: Treasury daily yield CSVs answer 404 since 1 Dec 16:53 (51 stale)",
+   "detail": "All years 2000-2026; asked to find the new endpoint or confirm an outage."
   }
  ],
  "roadmap": [
@@ -1309,6 +1317,23 @@
     "date": "2026-12-01",
     "minutes": 46,
     "runs": 8
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "run": "scheduled",
+   "result": "problems",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK, no retries. Health: Debt & Rates 51 stale (Treasury 404 since 1 Dec), Pokémon 17 stale (TCGdex SSL since 1 Dec); known items elsewhere. Local tests 490 passed. Unsourced rows 545. Newsletter built, not sent. Signals 68 of 83 wired, 19 crossed.",
+   "fixed": [
+    "a32c051 binary snapshots (2 Dec)"
+   ],
+   "handed": [
+    "session:debt-rates (Treasury 404)"
+   ],
+   "actions": {
+    "date": "2026-12-02",
+    "minutes": 66,
+    "runs": 12
    }
   }
  ],
@@ -3004,6 +3029,43 @@
    ],
    "next": [
     "Watch the AI basket's breadth (15%) for the 60% recovery watch point"
+   ],
+   "asks": [
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "approve or skip r-shared-fresh (AI Stocks' FRED keeps failing on and off)",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "approve or skip r-climate-disasters, r-watch-recalibrate, r-private-signals",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "title": "Treasury's yield files return 404; AI basket just past its bear line again; Compute & Chips reviewed",
+   "summary": "The live check passed all 312 tabs, but two dashboards serve saved copies since 1 Dec around 16:52 UTC: Debt & Rates has 51 stale sources because every Treasury daily yield CSV answers 404 (handed to its session), and Pokémon Cards has 16 TCGdex cards stale after an SSL error at the same minute. The AI basket slipped back to 20.3% below its high, just past the bear line, while breadth rose above 20% so the washout point is no longer crossed; VIX 18.4. Yesterday's shared fix keeps binary saved copies intact (a32c051). Unsourced rows are 545. Compute & Chips, reviewed today, loads all eight tabs with 21 sources fresh; its one stale source is Ember's yearly CSV, answering 14 bytes since 2 Nov.",
+   "review": "compute-chips",
+   "verify_rows": 545,
+   "changes": [
+    {
+     "dashboard": "Site",
+     "slug": "status",
+     "tab": "-",
+     "what": "snapshots read back byte for byte (binary saved copies no longer corrupted)",
+     "commit": "a32c051",
+     "by": "dev"
+    },
+    {
+     "dashboard": "Compute & Chips",
+     "slug": "compute-chips",
+     "tab": "gpus",
+     "what": "last gpus.csv and GPT-2 compute verify rows checked",
+     "commit": "41fdc92, 24528a4",
+     "by": "session:compute-chips"
+    }
+   ],
+   "next": [
+    "Debt & Rates: Treasury 404 (asked)",
+    "Pokémon: TCGdex SSL errors since 1 Dec; recheck tomorrow"
    ],
    "asks": [
     "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
