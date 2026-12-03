@@ -29,10 +29,11 @@ FRED, Yahoo and Stooq are not used: from Railway they time out, return 429 or ar
 
 **`cost.csv`: the eight CSIS per-kg rows were checked on 3 Dec 2026** against the CSIS dataset (2021 USD; the CSIS page only draws it as a chart, so the values were read from its Our World in Data export). Four were wrong: Space Shuttle 65,400 (was 54,500), Ariane 5 10,200 (was 9,100), Atlas V 8,100 (was 13,000), Delta IV Heavy 11,600 (was 14,000); Electron 23,100 (was 23,000) now cites CSIS too. The price and capacity columns of Falcon 9, Falcon Heavy and Electron are list figures, not re-checked. Ariane 6 and the Starship goal are not in the CSIS set and stay `verify`.
 
-**`starlink.csv` and `economy.csv` were entered from memory and say `verify` in every note.** Check each against its cited page, then fix the value or drop `verify`. Least certain:
+**`starlink.csv`: all ten rows were checked on 3 Dec 2026** against the dated Starlink, SpaceX or Musk post each cites (via the news report that quotes it, or the 2024 progress report). Every value stood; seven dates moved to the day of the post: 69,420 to 25 Jun 2021 (simultaneously active users, not subscribers), 2M to 23 Sep 2023, 3M to 20 May 2024, 4M to 26 Sep 2024, 6M to 10 Jun 2025, 7M to 27 Aug 2025 and 8M to 5 Nov 2025. The Feb 2022 250k figure is user terminals, per Musk's post. Milestones after 8M are not entered yet.
+
+**`economy.csv` was entered from memory and says `verify` in every note.** Check each row against its cited page, then fix the value or drop `verify`. Least certain:
 
 - the Ariane 6 price in `cost.csv`;
-- Starlink subscriber dates (the June 2021, mid-2025 and November 2025 rows) and anything after November 2025, which is not entered yet;
 - Space Foundation totals before 2021 (the 2017 method change), the OECD budget figure and the UK Size and Health years.
 
 Add a row to `milestones.csv` with `kind=launch`, `place=UK` and `site=SaxaVord` (or another UK site) when a UK vertical launch happens: the UK checklist row and the "days since" reading follow from it.
