@@ -1,6 +1,6 @@
 date,series,value,source,note
 # fallback only: Ember's yearly file replaces these rows for every year it covers
-2014-01-01,US,3860,https://www.eia.gov/electricity/annual/,"total US end use incl. direct use; EIA Electric Power Annual Table 2.2 now starts at 2015 (3,900 TWh), 2014 not found on 2026-11-28; verify"
+2014-01-01,US,3903,https://www.eia.gov/TOTALENERGY/data/monthly/pdf/sec7_19.pdf,"EIA Monthly Energy Review Table 7.6, 2014 Total End Use 3,903,274 million kWh (retail sales 3,764,700 + direct use 138,574) (was 3860; Electric Power Annual Table 2.2 now starts at 2015); checked 2026-12-03"
 2018-01-01,US,4003,https://www.eia.gov/electricity/annual/html/epa_02_02.html,"EIA Electric Power Annual Table 2.2, Total Electric Industry, Total End Use (sales + direct use) 4,003,088,992 MWh (was 4000); checked 2026-11-28"
 2023-01-01,US,4011,https://www.eia.gov/electricity/annual/html/epa_02_02.html,"EIA Electric Power Annual Table 2.2, Total End Use 4,011,171,517 MWh (was 4000; LBNL's 176 TWh = 4.4%); checked 2026-11-28"
 2024-01-01,US,4110,https://www.eia.gov/electricity/annual/html/epa_02_02.html,"EIA Electric Power Annual Table 2.2, Total End Use 4,110,422,353 MWh (was 4100); checked 2026-11-28"
