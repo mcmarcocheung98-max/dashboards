@@ -33,7 +33,9 @@ FRED, Yahoo and Stooq are not used: from Railway they time out, return 429 or ar
 
 **`economy.csv`: the eleven Space Foundation global totals (2014–2024) were checked on 4 Dec 2026** against the Space Foundation release for each year's Space Report. Each year now shows the latest total the Space Foundation published, so the line is one vintage: four years were later revised and changed here, 2014 to 329 (first 330), 2019 to 428 (first 423.8), 2021 to 505 (first 469) and 2022 to 531 (first 546). The other seven stand as entered. 2020 and 2023 have no restated total, though the next year's growth rate implies about 430 and 569. No release mentions a 2017 method change, so that note was dropped. Each note gives the first figure and its release.
 
-The other `economy.csv` rows were entered from memory and still say `verify`: the WEF/McKinsey 2035 projection, the OECD budget figure and the UK Size and Health years. Check each against its cited page, then fix the value or drop `verify`.
+**`economy.csv`: the UK Space Agency income rows were checked on 4 Dec 2026** against the Size and Health reports on gov.uk. The four entered values were each edition's headline in its own year's prices (2016/17 £14.8bn, 2018/19 £16.4bn, 2020/21 £17.5bn, 2021/22 £18.9bn), all correct as headlines but on four different price bases, so the line overstated growth. They now come from one table, the Size and Health 2024 report (published 16 Jul 2025), in constant 2022/23 prices: 18.7, 19.9, 20.6, 20.4, and the new 2022/23 point 18.6 (down 8.9% in real terms, including a £418m reassessment of space-related revenue). The series name says `2022/23 prices`. Each note gives the old headline.
+
+The other `economy.csv` rows were entered from memory and still say `verify`: the WEF/McKinsey 2035 projection and the OECD budget figure. Check each against its cited page, then fix the value or drop `verify`.
 
 Add a row to `milestones.csv` with `kind=launch`, `place=UK` and `site=SaxaVord` (or another UK site) when a UK vertical launch happens: the UK checklist row and the "days since" reading follow from it.
 
