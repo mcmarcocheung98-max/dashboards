@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -552,10 +552,11 @@
   {
    "id": "debt-treasury-404-1203",
    "owner": "session:debt-rates",
-   "status": "waiting",
+   "status": "done",
    "since": "2026-12-03",
    "title": "Debt & Rates: Treasury daily yield CSVs answer 404 since 1 Dec 16:53 (51 stale)",
-   "detail": "All years 2000-2026; asked to find the new endpoint or confirm an outage."
+   "detail": "All years 2000-2026; asked to find the new endpoint or confirm an outage. Treasury moved its yield files; 1ffed25 reads the new archive CSVs. 4 Dec: Debt & Rates 35 fresh, 0 stale; 10-year real yield 2.91.",
+   "done": "2026-12-04"
   }
  ],
  "roadmap": [
@@ -1334,6 +1335,19 @@
     "date": "2026-12-02",
     "minutes": 66,
     "runs": 12
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "run": "scheduled",
+   "result": "ok",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK, no retries. Health: Debt & Rates clean after 1ffed25; Pokémon clean; known failures elsewhere (Bluesky and Reddit 403, Yahoo 429, AI Stocks' FRED, Ember, Cboe chains handled). Local tests 492 passed. Unsourced rows 526. Newsletter built, not sent. Signals 68 of 83 wired, 19 crossed.",
+   "fixed": [],
+   "handed": [],
+   "actions": {
+    "date": "2026-12-03",
+    "minutes": 97,
+    "runs": 24
    }
   }
  ],
@@ -3066,6 +3080,42 @@
    "next": [
     "Debt & Rates: Treasury 404 (asked)",
     "Pokémon: TCGdex SSL errors since 1 Dec; recheck tomorrow"
+   ],
+   "asks": [
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "approve or skip r-shared-fresh (AI Stocks' FRED keeps failing on and off)",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "approve or skip r-climate-disasters, r-watch-recalibrate, r-private-signals",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback"
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "title": "Treasury yields back on Debt & Rates; AI basket out of bear territory; Longevity reviewed",
+   "summary": "Treasury moved its daily yield files on 1 Dec; the Debt & Rates session found the new archive CSVs the same morning (1ffed25) and the dashboard is clean again (35 fresh, 0 stale), with the US 10-year real yield at 2.91%. Pokémon's TCGdex cards recovered on their own. The AI basket is back within 20% of its high (breadth 15%, VIX 18.5). The live check passed all 312 tabs; health shows known failures only. Actions use was 97 minutes on 3 Dec, the highest this month, mostly tests and the Debt & Rates session's eleven show-json probes; still free on the public repo. Unsourced rows are 526 after Space checked its Starlink and launch-cost rows. Longevity, reviewed today, loads all six tabs with 96 sources fresh; its 146 unsourced rows still wait on the owner's go in its session.",
+   "review": "longevity",
+   "verify_rows": 526,
+   "changes": [
+    {
+     "dashboard": "Debt & Rates",
+     "slug": "debt-rates",
+     "tab": "yields",
+     "what": "US Treasury yields read from the new archive CSVs",
+     "commit": "1ffed25",
+     "by": "session:debt-rates"
+    },
+    {
+     "dashboard": "Space",
+     "slug": "space",
+     "tab": "cost",
+     "what": "CSIS cost-per-kg and Starlink subscriber verify rows checked",
+     "commit": "8590064, 54e49aa",
+     "by": "session:space"
+    }
+   ],
+   "next": [
+    "Monday 7 Dec: token totals, verify count, Luxury weekly log"
    ],
    "asks": [
     "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
