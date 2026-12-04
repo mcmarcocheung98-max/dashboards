@@ -31,9 +31,9 @@ FRED, Yahoo and Stooq are not used: from Railway they time out, return 429 or ar
 
 **`starlink.csv`: all ten rows were checked on 3 Dec 2026** against the dated Starlink, SpaceX or Musk post each cites (via the news report that quotes it, or the 2024 progress report). Every value stood; seven dates moved to the day of the post: 69,420 to 25 Jun 2021 (simultaneously active users, not subscribers), 2M to 23 Sep 2023, 3M to 20 May 2024, 4M to 26 Sep 2024, 6M to 10 Jun 2025, 7M to 27 Aug 2025 and 8M to 5 Nov 2025. The Feb 2022 250k figure is user terminals, per Musk's post. Milestones after 8M are not entered yet.
 
-**`economy.csv` was entered from memory and says `verify` in every note.** Check each row against its cited page, then fix the value or drop `verify`. Least certain:
+**`economy.csv`: the eleven Space Foundation global totals (2014–2024) were checked on 4 Dec 2026** against the Space Foundation release for each year's Space Report. Each year now shows the latest total the Space Foundation published, so the line is one vintage: four years were later revised and changed here, 2014 to 329 (first 330), 2019 to 428 (first 423.8), 2021 to 505 (first 469) and 2022 to 531 (first 546). The other seven stand as entered. 2020 and 2023 have no restated total, though the next year's growth rate implies about 430 and 569. No release mentions a 2017 method change, so that note was dropped. Each note gives the first figure and its release.
 
-- Space Foundation totals before 2021 (the 2017 method change), the OECD budget figure and the UK Size and Health years.
+The other `economy.csv` rows were entered from memory and still say `verify`: the WEF/McKinsey 2035 projection, the OECD budget figure and the UK Size and Health years. Check each against its cited page, then fix the value or drop `verify`.
 
 Add a row to `milestones.csv` with `kind=launch`, `place=UK` and `site=SaxaVord` (or another UK site) when a UK vertical launch happens: the UK checklist row and the "days since" reading follow from it.
 
