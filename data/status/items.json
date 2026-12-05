@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -557,6 +557,14 @@
    "title": "Debt & Rates: Treasury daily yield CSVs answer 404 since 1 Dec 16:53 (51 stale)",
    "detail": "All years 2000-2026; asked to find the new endpoint or confirm an outage. Treasury moved its yield files; 1ffed25 reads the new archive CSVs. 4 Dec: Debt & Rates 35 fresh, 0 stale; 10-year real yield 2.91.",
    "done": "2026-12-04"
+  },
+  {
+   "id": "btc-mstr-nav-404-1205",
+   "owner": "session:altcoins",
+   "status": "waiting",
+   "since": "2026-12-05",
+   "title": "BTC Cycles: mstr-nav-tracker history.json answers 404 since 1 Dec (1 alert); two CoinGecko coins stale",
+   "detail": "Third-party GitHub repo likely moved or deleted; asked to find it, replace the source, or label the saved copy and mark it handled."
   }
  ],
  "roadmap": [
@@ -1348,6 +1356,21 @@
     "date": "2026-12-03",
     "minutes": 97,
     "runs": 24
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "run": "scheduled",
+   "result": "problems",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK, one retry (Graphify about, dark). Health: BTC Cycles 1 alert (MSTR NAV file 404 since 1 Dec), two CoinGecko coins stale; known failures elsewhere. Local tests 492 passed. Unsourced rows 509. Newsletter built, not sent. Signals 68 of 83 wired, 21 crossed.",
+   "fixed": [],
+   "handed": [
+    "session:altcoins (MSTR NAV 404)"
+   ],
+   "actions": {
+    "date": "2026-12-04",
+    "minutes": 62,
+    "runs": 11
    }
   }
  ],
@@ -3119,6 +3142,35 @@
    ],
    "asks": [
     "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "approve or skip r-shared-fresh (AI Stocks' FRED keeps failing on and off)",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "approve or skip r-climate-disasters, r-watch-recalibrate, r-private-signals",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback"
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "title": "AI basket falls back to -23% with no stock above its 50-day; an MSTR data repo disappears; Options reviewed",
+   "summary": "Friday's session pushed the AI Stocks basket back to 23.4% below its high, with none of its members above their 50-day average, and VIX rose back above 20. Prediction-market volume on the watchlist doubled against its 30-day average, and the Chinese tech basket again leads the US one by 20 points over 90 days. The live check passed all 312 tabs (one retry on the Graphify about tab). New: BTC Cycles raises one alert because a third-party GitHub file with MSTR's NAV history has answered 404 since 1 Dec; handed to its session. Unsourced rows are 509 as Space keeps checking its economy rows. Options, reviewed today, loads all seven tabs; its chains are still the labelled 19 Nov saved copy while Cboe blocks automated requests, which is the open owner decision on a data source.",
+   "review": "options",
+   "verify_rows": 509,
+   "changes": [
+    {
+     "dashboard": "Space",
+     "slug": "space",
+     "tab": "industry",
+     "what": "Space Foundation global totals and UK sector income rows checked",
+     "commit": "9e275e7, 2ddb41b",
+     "by": "session:space"
+    }
+   ],
+   "next": [
+    "BTC Cycles: MSTR NAV source (asked)",
+    "Monday 7 Dec: token totals, verify count, Luxury weekly log"
+   ],
+   "asks": [
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed; the chains have been a saved copy since 19 Nov",
     "approve or skip r-shared-fresh (AI Stocks' FRED keeps failing on and off)",
     "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
     "approve or skip r-climate-disasters, r-watch-recalibrate, r-private-signals",
