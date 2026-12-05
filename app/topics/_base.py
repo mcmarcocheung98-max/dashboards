@@ -211,6 +211,40 @@ def cached_only(url: str) -> str:
     raise LookupError("not fetched yet")
 
 
+class StaleServed(RuntimeError):
+    """fetch could not download and served its last snapshot instead (fetch itself does not raise when a snapshot exists)."""
+
+
+PLAIN_UA = {"User-Agent": "dashboards/1.0 (+https://github.com/mcmarcocheung98-max/dashboards)"}   # FRED answers a plain client at once where the browser UA stalls
+
+
+def fresh(url: str, *, key: str | None = None, **kw) -> str:
+    """BACKGROUND only: fetch, but raise StaleServed when the download failed and fetch fell back to its snapshot, so the caller can try
+    its next route (and mark the failure handled) instead of taking the old copy for a success. The memory copy is dropped first, so a
+    retry really downloads. Moved here from luxury.py (roadmap r-shared-fresh, approved 5 Dec 2026)."""
+    from ..cache import _cache
+    k = key or url
+    _cache.pop(f"topic:{k}", None)
+    text = fetch(url, DAY, key=key, **kw)
+    if k in STALE:
+        raise StaleServed(f"download failed; served the snapshot of {time.strftime('%Y-%m-%d', time.gmtime(STALE[k]))} "
+                          f"({(HEALTH.get(k) or {}).get('error') or 'no error kept'})")
+    return text
+
+
+def fred_csv(url: str, *, timeout: int = 30, min_bytes: int = 300, **kw) -> str:
+    """BACKGROUND only: a FRED CSV through curl (HTTP/1.1), then, when curl fails or only the old snapshot came back, through requests with a
+    plain user-agent. Raises (StaleServed or the download error) when neither route downloaded, even if a snapshot was served, so every
+    FRED reader gets Luxury's fallback: from 18 Nov FRED answered the server again only on the second route."""
+    try:
+        return fresh(url, curl=True, timeout=timeout, min_bytes=min_bytes, **kw)
+    except Exception as e:
+        try:
+            return fresh(url, curl=False, timeout=timeout, min_bytes=min_bytes, headers=PLAIN_UA, **kw)
+        except Exception:
+            raise e
+
+
 def fetch_csv(url: str, ttl: float = DAY, **kw) -> pd.DataFrame:
     from io import StringIO
     read = {k: kw.pop(k) for k in list(kw) if k in ("sep", "skiprows", "header", "names", "usecols", "dtype", "engine")}

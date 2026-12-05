@@ -595,7 +595,7 @@ def fill_market() -> dict:
             B.SNAP_DIR.mkdir(parents=True, exist_ok=True)
             mark.write_text(str(time.time()))
             try:
-                parse_vix(fetch(FRED_VIX, DAY, curl=True, timeout=FRED_TIMEOUT, min_bytes=500))
+                parse_vix(B.fred_csv(FRED_VIX, timeout=FRED_TIMEOUT, min_bytes=500))
                 res["fred"] = "ok"
             except Exception as e2:
                 res["fred"] = type(e2).__name__
@@ -1448,8 +1448,8 @@ def parse_fred(text: str, sid: str) -> pd.Series:
 
 
 def fred_series(sid: str) -> pd.Series:
-    """BACKGROUND / tests: download a FRED series (curl, HTTP/1.1: see _base._download), cut to the midterm windows."""
-    return parse_fred(fetch(FRED_CSV.format(sid=sid), DAY, curl=True, timeout=FRED_TIMEOUT, min_bytes=500, reduce=midterm_windows), sid)
+    """BACKGROUND / tests: download a FRED series (curl, then requests: B.fred_csv), cut to the midterm windows; raises when FRED did not answer."""
+    return parse_fred(B.fred_csv(FRED_CSV.format(sid=sid), timeout=FRED_TIMEOUT, min_bytes=500, reduce=midterm_windows), sid)
 
 
 def fred_kept(sid: str) -> tuple[pd.Series, str | None]:
@@ -1496,7 +1496,7 @@ def fill_midterms() -> dict:
             except Exception as e:
                 if (FRED_SEED / f"{sid}.csv").exists():                 # the page reads the seed and the ETFs: no alert for this
                     handled(FRED_CSV.format(sid=sid), "FRED does not answer the server; history from the committed copy, the current cycle from SPY and QQQ")
-                return sid, type(e).__name__
+                return sid, "stale" if isinstance(e, B.StaleServed) else type(e).__name__
         with ThreadPoolExecutor(max_workers=4) as ex:
             res = dict(ex.map(one, (MARKET_SERIES, SP500_SERIES, *PROXY_SERIES)))
         _cache.pop(f"topic:{SLUG}:midterms", None)

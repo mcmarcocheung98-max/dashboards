@@ -76,7 +76,7 @@ _CTX_RUNNING = threading.Lock()
 HANDLED_BY = {"ecb": (ECB_FX, "the ECB does not answer the server; exchange rates from FRED's copy"),
               "ons": (ONS_CPI, "ONS does not answer the server; UK CPI from FRED's copy"),
               "nasdaq_spx": (NASDAQ_SPX_KEY, "Nasdaq does not answer the server; the S&P 500 from FRED's copy")}
-PLAIN_UA = {"User-Agent": "dashboards/1.0 (+https://github.com/mcmarcocheung98-max/dashboards)"}   # FRED answers a plain client at once where the browser UA stalls
+PLAIN_UA = B.PLAIN_UA
 NASDAQ_HEADERS = {"Accept": "application/json, text/plain, */*", "Origin": "https://www.nasdaq.com", "Referer": "https://www.nasdaq.com/"}
 WIKI_MONTHLY = "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/{title}/monthly/2015070100/{b}"
 WIKI_HEALTH = "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia"
@@ -182,33 +182,12 @@ def parse_ons(text: str) -> pd.Series:
     return pd.Series(out).sort_index()
 
 
-class StaleServed(RuntimeError):
-    """fetch could not download and served its last snapshot instead (it does not raise when a snapshot exists)."""
-
-
-def fresh(url: str, *, key: str | None = None, **kw) -> str:
-    """BACKGROUND only: fetch, but raise StaleServed when the download failed and fetch fell back to its snapshot, so a caller can try
-    its next route and mark the failure handled. The memory copy is dropped first, so a retry really downloads."""
-    from ..cache import _cache
-    k = key or url
-    _cache.pop(f"topic:{k}", None)
-    text = fetch(url, DAY, key=key, **kw)
-    if k in B.STALE:
-        raise StaleServed(f"download failed; served the snapshot of {pd.Timestamp(B.STALE[k], unit='s').date()} ({(B.HEALTH.get(k) or {}).get('error') or 'no error kept'})")
-    return text
+StaleServed, fresh = B.StaleServed, B.fresh        # shared since r-shared-fresh (5 Dec 2026)
 
 
 def fred_download(key: str) -> pd.Series:
-    """BACKGROUND only: FRED's CSV through curl, then (when curl fails or only the old snapshot came back) requests with a plain user-agent;
-    raises when neither downloaded, even if a snapshot was served."""
-    url = FRED.format(id=FRED_IDS[key])
-    try:
-        return parse_fred(fresh(url, curl=True, timeout=CONTEXT_TIMEOUT, min_bytes=300))
-    except Exception as e:
-        try:
-            return parse_fred(fresh(url, curl=False, timeout=CONTEXT_TIMEOUT, min_bytes=300, headers=PLAIN_UA))
-        except Exception:
-            raise e
+    """BACKGROUND only: FRED's CSV through curl, then requests with a plain user-agent (B.fred_csv); raises when neither downloaded."""
+    return parse_fred(B.fred_csv(FRED.format(id=FRED_IDS[key]), timeout=CONTEXT_TIMEOUT, min_bytes=300))
 
 
 def fred_kept(key: str) -> tuple[pd.Series, str | None]:

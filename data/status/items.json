@@ -830,14 +830,16 @@
    "withdrawn": "2026-11-20"
   },
   {
-   "status": "proposed",
+   "status": "done",
    "by": "agent",
-   "horizon": "now",
+   "horizon": "done",
    "size": "small",
    "id": "r-shared-fresh",
    "title": "Move Luxury's fresh()/StaleServed into _base so every FRED reader (AI Stocks first) can fall back like Luxury does",
-   "detail": "AI Stocks still shows three FRED sources failing (curl exit 28 since 18 Nov 17:25) and serves its snapshot silently, so its requests fallback never runs. Luxury fixed the same trap in 7f29680 and now downloads FRED again. Proposed: put fresh() in _base, use it in ai_stocks (and options/debt-rates where they read FRED), one push per dashboard via its session. If it works, r-fred-via-actions can be withdrawn.",
-   "why": "AI Stocks has served its FRED series from an old snapshot since at least 7 Nov; Luxury's identical fix brought FRED back on 18 Nov at no runner cost."
+   "detail": "AI Stocks still shows three FRED sources failing (curl exit 28 since 18 Nov 17:25) and serves its snapshot silently, so its requests fallback never runs. Luxury fixed the same trap in 7f29680 and now downloads FRED again. Proposed: put fresh() in _base, use it in ai_stocks (and options/debt-rates where they read FRED), one push per dashboard via its session. If it works, r-fred-via-actions can be withdrawn. Approved and built 5 Dec: _base.StaleServed, fresh() and fred_csv() (curl, then requests with a plain user-agent); Luxury uses the shared copies; AI Stocks' midterm series and its VIX fallback go through fred_csv. No other module reads FRED.",
+   "why": "AI Stocks has served its FRED series from an old snapshot since at least 7 Nov; Luxury's identical fix brought FRED back on 18 Nov at no runner cost.",
+   "approved": "2026-12-05",
+   "done": "2026-12-05"
   }
  ],
  "log": [

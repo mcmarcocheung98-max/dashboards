@@ -1959,3 +1959,27 @@ def test_mstr_history_survives_the_dataset_going_away(snapdir, monkeypatch):
     with pytest.raises(LookupError):
         F.mstr_history()
 
+
+
+def test_fred_csv_tries_requests_when_curl_only_served_the_snapshot(snapdir, monkeypatch):
+    """r-shared-fresh: a FRED download whose curl route fails falls back to requests with a plain user-agent; when both fail it raises
+    StaleServed instead of passing the old snapshot off as a success."""
+    url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=TEST"
+    body = "observation_date,TEST\n" + "".join(f"2024-01-{d:02d},{d}\n" for d in range(1, 29))
+    routes = []
+
+    def dl(u, timeout, curl, headers, *a, **k):
+        routes.append("curl" if curl else "requests")
+        if len(routes) == 1:
+            return body                                    # first download: snapshot kept
+        if curl:
+            raise RuntimeError("curl exit 28, HTTP 000")
+        if routes.count("requests") == 1:
+            return body.replace(",28\n", ",29\n")           # requests answers
+        raise ConnectionError("down")
+    monkeypatch.setattr(B, "_download", dl)
+    assert B.fred_csv(url) == body
+    assert B.fred_csv(url).endswith(",29\n") and routes[1:] == ["curl", "requests"]
+    with pytest.raises(B.StaleServed):
+        B.fred_csv(url)                                    # both routes down: the snapshot is not a success
+    assert url in B.STALE
