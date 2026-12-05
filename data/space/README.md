@@ -35,7 +35,7 @@ FRED, Yahoo and Stooq are not used: from Railway they time out, return 429 or ar
 
 **`economy.csv`: the UK Space Agency income rows were checked on 4 Dec 2026** against the Size and Health reports on gov.uk. The four entered values were each edition's headline in its own year's prices (2016/17 £14.8bn, 2018/19 £16.4bn, 2020/21 £17.5bn, 2021/22 £18.9bn), all correct as headlines but on four different price bases, so the line overstated growth. They now come from one table, the Size and Health 2024 report (published 16 Jul 2025), in constant 2022/23 prices: 18.7, 19.9, 20.6, 20.4, and the new 2022/23 point 18.6 (down 8.9% in real terms, including a £418m reassessment of space-related revenue). The series name says `2022/23 prices`. Each note gives the old headline.
 
-The other `economy.csv` rows were entered from memory and still say `verify`: the WEF/McKinsey 2035 projection and the OECD budget figure. Check each against its cited page, then fix the value or drop `verify`.
+**`economy.csv`: the last two rows were checked on 5 Dec 2026.** The OECD government budget point is now 75 (was 103): The Space Economy in Figures (Dec 2023, p.15) says OECD government space budgets reached an estimated USD 75 billion in 2022, 0.1% of OECD GDP; it gives no worldwide total, so the series now says `OECD countries`. The WEF/McKinsey 2035 projection stands at $1.8 trillion (WEF release, 8 Apr 2024), up from $630 billion in 2023 on a wider definition than the Space Foundation total, so it is shown as a lone point. `economy.csv` has no `verify` rows left.
 
 Add a row to `milestones.csv` with `kind=launch`, `place=UK` and `site=SaxaVord` (or another UK site) when a UK vertical launch happens: the UK checklist row and the "days since" reading follow from it.
 
