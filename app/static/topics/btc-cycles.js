@@ -327,7 +327,10 @@ const VIEWS = {
       { label: () => "Purchases recorded", value: t => [num(pk(t, K.purchases, t => upto(t).length))] },
       { label: () => "Last purchase", value: t => { const u = t == null ? null : upto(t); return [t == null ? K.last_purchase || "–" : u.length ? u[u.length - 1].date : "–"]; } },
     ], { latest: "Latest (" + (d.as_of || "–") + ")" }),
-      note(d.note || ""), note("Prices: " + (d.price_source || "–") + "."), asOf(d), stale(d));
+      note(d.note || ""), note("Prices: " + (d.price_source || "–") + "."),
+      d.holdings_as_of && (Date.now() / 1000 - Date.parse(d.holdings_as_of + "T00:00:00Z") / 1000) > 21 * 86400 ? el("div", { class: "warn", style: "margin-top:6px" },
+        "Holdings and share counts were last updated on " + d.holdings_as_of + " (" + (d.history_source || "saved copy") + "). Purchases since then are not counted, so BTC held, mNAV and BTC per share understate them until a row is added.") : null,
+      asOf(d), stale(d));
     const held = card("BTC held", ...linesChart([{ name: "BTC held", points: d.held }], v => num(v), { small: true }));
     const px = card("MSTR vs BTC, both rebased to Aug 2020 (log)", ...linesChart([{ name: "MSTR", points: d.mstr_rebased }, { name: "BTC", points: d.btc_rebased, color: css("--hold"), dashed: true }], v => xf(v), { log: true }));
     const mn = card("MSTR vs the value of its bitcoin: premium (overvalued) and discount (undervalued)", ...premiumChart(d),

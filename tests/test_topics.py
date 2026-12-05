@@ -1932,3 +1932,30 @@ def test_btc_fill_retries_a_coin_served_from_its_saved_copy(snapdir, monkeypatch
     down["on"] = False
     assert C.fill_coins(pause_on_limit=0)["SUI"] == "ok" and len(calls) > n and C.CG_CHART.format(id="sui") not in B.STALE      # asked again at the next fill
     cache._cache.clear(); B.STALE.clear(); B.COOLDOWN.clear()
+
+
+def test_mstr_history_survives_the_dataset_going_away(snapdir, monkeypatch):
+    """The public MSTR dataset answered 404 from 1 Dec 2026: the committed file extends the saved copy and stands in where there is none."""
+    from app.topics import btc_flows as F
+    snapdir.mkdir(parents=True, exist_ok=True)
+    f = snapdir / "mstr_history.csv"
+    monkeypatch.setattr(F, "MSTR_FILE", f)
+    monkeypatch.setattr(F, "fetch_json", lambda url, ttl, **k: _mstr_json())
+    live = F.mstr_history()
+    assert F.mstr_file() is None and len(live) > 10
+    last = live.index[-1]
+    d1, d2 = (last + pd.Timedelta(days=7)).date(), (last + pd.Timedelta(days=14)).date()
+    f.write_text(f"# rows after the dataset's last day, from Strategy's 8-K filings\nd,mstr,btc,hold,basic,dil,debt,pref,cash,source\n"
+                 f"{live.index[0].date()},1,1,1,1,1,,,,ignored: the dataset covers this day\n{d1},,,{float(live.hold.iloc[-1]) + 500},,,,,,https://example.com/8k\n{d2},,,,{float(live.basic.iloc[-1]) + 1000},,,,,https://example.com/8k2\n")
+    h = F.mstr_history()
+    assert len(h) == len(live) + 2 and h.hold.iloc[0] == live.hold.iloc[0]                  # only rows after the dataset's last day are added
+    assert h.hold.iloc[-1] == live.hold.iloc[-1] + 500 and h.basic.iloc[-1] == live.basic.iloc[-1] + 1000 and h.basic.iloc[-2] == live.basic.iloc[-1]   # carried forward
+    dump = F._mstr_dump()
+    assert dump["n"] == len(h) and dump["header"].startswith("d,mstr,btc,hold,basic") and dump["rows"][-1].startswith(str(d2)) and len(dump["rows"]) == len(h)
+    monkeypatch.setattr(F, "fetch_json", lambda url, ttl, **k: (_ for _ in ()).throw(ConnectionError("404")))
+    alone = F.mstr_history()                                                                 # no dataset, no saved copy: the file alone
+    assert len(alone) == 3 and alone.hold.iloc[-1] == live.hold.iloc[-1] + 500
+    f.unlink()
+    with pytest.raises(LookupError):
+        F.mstr_history()
+

@@ -178,3 +178,9 @@ Local preview: `python -m app.server`, then open `/btc-cycles`.
   forgets a saved-copy answer so every fill asks again, waits out a 429 once (up to 20 minutes) instead of running through the
   remaining coins while blocked, and marks the source as handled in `/api/health` (the coin tables already show the saved copy's date).
   `memecoins.fill` has the same pattern and is not changed here.
+- 5 Dec 2026, MSTR history: `github.com/jefferych1/mstr-nav-tracker` (holdings, share counts, debt, preferreds, cash) has answered 404
+  on every branch and path since 1 Dec 2026; the repo is deleted or private. No fork was used. The page now reads the server's saved
+  copy, then any later rows of `data/btc-cycles/mstr_history.csv` (columns `d, mstr, btc, hold, basic, dil, debt, pref, cash, source`;
+  a hand-entered row needs only what changed, e.g. `hold` after a purchase announcement, cited to Strategy's 8-K; the rest carries
+  forward), and the file alone where there is no saved copy. The MSTR tab warns when holdings are more than three weeks old.
+  `/api/btc-cycles/mstr-history-dump` prints the frame as CSV lines so the saved copy can be committed.

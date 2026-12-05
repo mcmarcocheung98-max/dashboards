@@ -241,11 +241,60 @@ def _etf_now() -> dict:
 
 
 # ------------------------------------------------------------------ Strategy (MSTR)
+MSTR_FILE = DATA_DIR / "btc-cycles" / "mstr_history.csv"       # the dataset as last saved, plus rows added by hand from Strategy's filings
+MSTR_COLS = ("mstr", "btc", "hold", "basic", "dil", "debt", "pref", "cash")
+
+
+def mstr_file() -> pd.DataFrame | None:
+    """The committed history (d, mstr, btc, hold, basic, dil, debt, pref, cash, source), or None when there is no file. Lines starting
+    with # are comments. A hand-entered row needs only the columns that changed (hold, basic, dil ...): the rest carry forward."""
+    if not MSTR_FILE.exists():
+        return None
+    rows = [r for r in csv.DictReader(l for l in MSTR_FILE.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")) if r.get("d")]
+    if not rows:
+        return None
+    d = pd.DataFrame(rows)
+    d["date"] = pd.to_datetime(d["d"]).dt.normalize()
+    d = d.drop_duplicates("date", keep="last").set_index("date").sort_index()
+    for c in MSTR_COLS:
+        d[c] = pd.to_numeric(d[c], errors="coerce") if c in d else np.nan
+    return d
+
+
 def mstr_history() -> pd.DataFrame:
-    j = fetch_json(MSTR_HISTORY, TTL, min_bytes=1000)
-    pts = pd.DataFrame(j["points"])
-    pts["date"] = pd.to_datetime(pts["d"]).dt.normalize()
-    return pts.drop_duplicates("date", keep="last").set_index("date").sort_index()
+    """Strategy's holdings and share counts by date. The public dataset (github.com/jefferych1/mstr-nav-tracker) answered 404 from
+    1 Dec 2026, so the frame is: the dataset when it answers (or the server's saved copy of it), then any later rows of the committed
+    file; the file alone where there is neither. Holdings and share counts carry forward between rows."""
+    live = None
+    try:
+        pts = pd.DataFrame(fetch_json(MSTR_HISTORY, TTL, min_bytes=1000)["points"])
+        pts["date"] = pd.to_datetime(pts["d"]).dt.normalize()
+        live = pts.drop_duplicates("date", keep="last").set_index("date").sort_index()
+    except Exception:
+        pass
+    f = mstr_file()
+    if live is None and f is None:
+        raise LookupError("no MSTR history: the dataset does not answer and data/btc-cycles/mstr_history.csv is missing")
+    if live is None:
+        h = f
+    elif f is None:
+        h = live
+    else:
+        h = pd.concat([live, f[f.index > live.index[-1]]]).sort_index()
+    for c in ("hold", "basic", "dil"):
+        if c in h:
+            h[c] = pd.to_numeric(h[c], errors="coerce").ffill()
+    if MSTR_HISTORY in B.STALE:
+        B.handled(MSTR_HISTORY, "the dataset is gone (404 since 1 Dec 2026): the page uses its saved copy plus data/btc-cycles/mstr_history.csv and says so")
+    return h
+
+
+def _mstr_dump() -> dict:
+    """Not a tab: the history frame as CSV lines, one per row, so the server's saved copy can be read from a log and committed."""
+    h = mstr_history()
+    cols = [c for c in MSTR_COLS if c in h]
+    fmt = lambda v: "" if v is None or (isinstance(v, float) and not np.isfinite(v)) else (f"{v:.0f}" if abs(v) >= 1e6 else f"{v:g}")
+    return {"header": "d," + ",".join(cols), "n": len(h), "rows": [str(t.date()) + "," + ",".join(fmt(float(v)) if pd.notna(v) else "" for v in r) for t, r in zip(h.index, h[cols].to_numpy())]}
 
 
 def corr_beta(a: pd.Series, b: pd.Series, n: int = 90) -> tuple[pd.Series, pd.Series]:
@@ -415,11 +464,16 @@ def _mstr_now() -> dict:
         cards.append(item)
     out["treasuries"] = cards
     out["stale"] = stale_info([MSTR_HISTORY])
+    out["holdings_as_of"] = str(h["hold"].dropna().index[-1].date())
+    f = mstr_file()
+    out["history_source"] = ("saved copy of the public dataset" if MSTR_HISTORY in B.STALE else "public dataset" if f is None or h.index[-1] not in f.index else "committed file") + \
+        ("; rows after it hand-entered from Strategy's filings" if f is not None and MSTR_HISTORY in B.STALE and len(f[f.index > pd.Timestamp(out["stale"].get(MSTR_HISTORY, "2100-01-01"))]) else "")
     return out
 
 
 def j_note() -> str:
-    return ("Holdings and share counts: public dataset built from Strategy's SEC filings and purchase announcements (forward-filled between "
+    return ("Holdings and share counts: a public dataset built from Strategy's SEC filings and purchase announcements, which stopped answering on 1 Dec 2026; "
+            "the page uses its last saved copy and rows added by hand in data/btc-cycles/mstr_history.csv (forward-filled between "
             "updates; some periods are weekly, so several purchases can appear as one). Cost basis = BTC added × BTC close that day: approximate; "
             "Strategy's own reported cost basis is the authority.")
 
@@ -428,4 +482,4 @@ def _cached_ep(name, fn, ttl=6 * 3600):
     return lambda: _cached(f"topic:{SLUG}:{name}", ttl, fn)
 
 
-ENDPOINTS = {"etf": _cached_ep("etf", _etf_now), "mstr": _cached_ep("mstr", _mstr_now)}
+ENDPOINTS = {"etf": _cached_ep("etf", _etf_now), "mstr": _cached_ep("mstr", _mstr_now), "mstr-history-dump": _mstr_dump}
