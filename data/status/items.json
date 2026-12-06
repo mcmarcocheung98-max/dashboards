@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -561,10 +561,11 @@
   {
    "id": "btc-mstr-nav-404-1205",
    "owner": "session:altcoins",
-   "status": "waiting",
+   "status": "done",
    "since": "2026-12-05",
    "title": "BTC Cycles: mstr-nav-tracker history.json answers 404 since 1 Dec (1 alert); two CoinGecko coins stale",
-   "detail": "Third-party GitHub repo likely moved or deleted; asked to find it, replace the source, or label the saved copy and mark it handled."
+   "detail": "Third-party GitHub repo likely moved or deleted; asked to find it, replace the source, or label the saved copy and mark it handled. bb8f48c/eb6e3b4: the deleted dataset is replaced by the server's saved copy committed as data/btc-cycles/mstr_history.csv (to 30 Nov); 404 marked handled, BTC Cycles 0 alerts. Holdings now need a hand-entered row after each Strategy 8-K.",
+   "done": "2026-12-06"
   }
  ],
  "roadmap": [
@@ -1373,6 +1374,21 @@
     "date": "2026-12-04",
     "minutes": 62,
     "runs": 11
+   }
+  },
+  {
+   "date": "2026-12-06",
+   "run": "scheduled",
+   "result": "ok",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK, no retries. Health: AI Stocks 59 fresh, 0 failing (FRED answering); BTC Cycles 0 alerts; Debt & Rates 80 fresh; known items elsewhere (Bluesky and Reddit 403, Yahoo 429, Ember 14 bytes, Cboe chains handled). Local tests 494 passed. Unsourced rows 497. Newsletter built, not sent. Signals 68 of 83 wired, 20 crossed.",
+   "fixed": [
+    "r-shared-fresh (e4293d4)"
+   ],
+   "handed": [],
+   "actions": {
+    "date": "2026-12-05",
+    "minutes": 78,
+    "runs": 16
    }
   }
  ],
@@ -3174,6 +3190,50 @@
    "asks": [
     "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed; the chains have been a saved copy since 19 Nov",
     "approve or skip r-shared-fresh (AI Stocks' FRED keeps failing on and off)",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "approve or skip r-climate-disasters, r-watch-recalibrate, r-private-signals",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "title": "FRED answering AI Stocks after the shared fix; MSTR history rehomed; AI Models reviewed",
+   "summary": "r-shared-fresh, approved yesterday, is live (e4293d4): FRED readers now try a second route when curl only serves the old copy, and this morning AI Stocks shows no failing FRED source for the first time in weeks (59 fresh). BTC Cycles' MSTR history no longer depends on the deleted GitHub dataset: the server's saved copy is committed to the repo and the alert is cleared, but Strategy's holdings now need a hand-entered row after each 8-K. Treasury had moved its rate pages to a new site; Debt & Rates reads the new manifest (80 fresh). The live check passed all 312 tabs with no retries. Unsourced rows are 497 as Pokémon checks its events and Pikachu rows. AI Models, reviewed today, loads all seven tabs with 11 sources fresh.",
+   "review": "ai-models",
+   "verify_rows": 497,
+   "changes": [
+    {
+     "dashboard": "Site",
+     "slug": "status",
+     "tab": "-",
+     "what": "shared fresh() and fred_csv(): FRED readers try requests when curl only served the snapshot (r-shared-fresh)",
+     "commit": "e4293d4",
+     "by": "dev"
+    },
+    {
+     "dashboard": "BTC Cycles",
+     "slug": "btc-cycles",
+     "tab": "mstr",
+     "what": "MSTR history from a committed file instead of a deleted dataset",
+     "commit": "bb8f48c, eb6e3b4",
+     "by": "session:altcoins"
+    },
+    {
+     "dashboard": "Pokémon Cards",
+     "slug": "pokemon-cards",
+     "tab": "events",
+     "what": "events and Pikachu verify rows checked",
+     "commit": "58f0775, ddef0c7",
+     "by": "session:pokemon-cards"
+    }
+   ],
+   "next": [
+    "Monday 7 Dec: token totals, verify count, Luxury weekly log"
+   ],
+   "asks": [
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
     "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
     "approve or skip r-climate-disasters, r-watch-recalibrate, r-private-signals",
     "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
