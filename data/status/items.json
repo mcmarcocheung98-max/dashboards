@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -566,6 +566,14 @@
    "title": "BTC Cycles: mstr-nav-tracker history.json answers 404 since 1 Dec (1 alert); two CoinGecko coins stale",
    "detail": "Third-party GitHub repo likely moved or deleted; asked to find it, replace the source, or label the saved copy and mark it handled. bb8f48c/eb6e3b4: the deleted dataset is replaced by the server's saved copy committed as data/btc-cycles/mstr_history.csv (to 30 Nov); 404 marked handled, BTC Cycles 0 alerts. Holdings now need a hand-entered row after each Strategy 8-K.",
    "done": "2026-12-06"
+  },
+  {
+   "id": "luxury-weekly-1207",
+   "owner": "session:luxury",
+   "status": "waiting",
+   "since": "2026-12-07",
+   "title": "Luxury: weekly liquidity log for 7 Dec; auctions.csv verify rows",
+   "detail": "Briefed 7 Dec."
   }
  ],
  "roadmap": [
@@ -1389,6 +1397,23 @@
     "date": "2026-12-05",
     "minutes": 78,
     "runs": 16
+   }
+  },
+  {
+   "date": "2026-12-07",
+   "run": "scheduled",
+   "result": "ok",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK, no retries. Health: AI Stocks 90 fresh, 0 failing; Climate one NOAA file stale; known items elsewhere. Local tests 494 passed after two date-bound Debt & Rates fixtures were fixed. Unsourced rows 479. Token totals collected (17 sessions). Newsletter built, not sent. Signals 68 of 83 wired, 19 crossed.",
+   "fixed": [
+    "tests/test_debt_rates.py fixture dates"
+   ],
+   "handed": [
+    "session:luxury (weekly log)"
+   ],
+   "actions": {
+    "date": "2026-12-06",
+    "minutes": 64,
+    "runs": 11
    }
   }
  ],
@@ -3230,6 +3255,42 @@
    ],
    "next": [
     "Monday 7 Dec: token totals, verify count, Luxury weekly log"
+   ],
+   "asks": [
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "approve or skip r-climate-disasters, r-watch-recalibrate, r-private-signals",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback"
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "title": "FRED steady on AI Stocks for a second day; two date-bound tests fixed; Demographics reviewed",
+   "summary": "AI Stocks shows 90 sources fresh and no FRED failure for the second morning running, so the shared FRED fallback (r-shared-fresh) is holding. Two Debt & Rates tests failed today only because their fixture hard-coded a 9 December meeting that now tied with the 'next meeting in two days' fixture; the fixture dates are now relative to today and the suite is green (494). The live check passed all 312 tabs with known failures only, plus one NOAA CO2 file stale on Climate. Unsourced rows are 479 as Pokémon checks its basket and Psyduck rows; Luxury holds about half of what is left and has its weekly log brief. Token totals collected for 17 sessions. Demographics, reviewed today, loads all six tabs with its four sources fresh.",
+   "review": "demographics",
+   "verify_rows": 479,
+   "changes": [
+    {
+     "dashboard": "Debt & Rates",
+     "slug": "debt-rates",
+     "tab": "odds",
+     "what": "test fixture dates relative to today (no code change)",
+     "commit": "this push",
+     "by": "dev"
+    },
+    {
+     "dashboard": "Pokémon Cards",
+     "slug": "pokemon-cards",
+     "tab": "prices",
+     "what": "vintage basket and Psyduck verify rows checked",
+     "commit": "96238e0, d60bb1c",
+     "by": "session:pokemon-cards"
+    }
+   ],
+   "next": [
+    "Luxury weekly log (asked)"
    ],
    "asks": [
     "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",

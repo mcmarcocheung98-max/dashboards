@@ -734,10 +734,113 @@
   {
    "date": "2026-11-30",
    "session": "dev-agent",
+   "input": 47,
+   "cache_write": 409298,
+   "cache_read": 10700957,
+   "output": 11294,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-12-01",
+   "session": "dev-agent",
+   "input": 17,
+   "cache_write": 424415,
+   "cache_read": 3826232,
+   "output": 4800,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-12-02",
+   "session": "dev-agent",
+   "input": 42,
+   "cache_write": 888885,
+   "cache_read": 9994269,
+   "output": 9284,
+   "lookups": 1,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-12-03",
+   "session": "dev-agent",
+   "input": 23,
+   "cache_write": 468709,
+   "cache_read": 5200311,
+   "output": 6085,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-12-04",
+   "session": "dev-agent",
+   "input": 17,
+   "cache_write": 484448,
+   "cache_read": 4308074,
+   "output": 4666,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-12-05",
+   "session": "ai",
+   "input": 619,
+   "cache_write": 2872365,
+   "cache_read": 41241743,
+   "output": 34933,
+   "cost_usd": 31.93,
+   "source": "totals",
+   "since": "2026-11-11T13:41"
+  },
+  {
+   "date": "2026-12-05",
+   "session": "altcoins",
+   "input": 1063,
+   "cache_write": 1640581,
+   "cache_read": 13475376,
+   "output": 17025,
+   "cost_usd": 29.63,
+   "source": "totals",
+   "since": "2026-11-28T08:27"
+  },
+  {
+   "date": "2026-12-05",
+   "session": "debt-rates",
+   "input": 12515,
+   "cache_write": 620168,
+   "cache_read": 11296353,
+   "output": 25495,
+   "cost_usd": 7.73,
+   "source": "totals",
+   "since": "2026-11-11T18:19"
+  },
+  {
+   "date": "2026-12-05",
+   "session": "dev-agent",
+   "input": 72,
+   "cache_write": 1541273,
+   "cache_read": 18348554,
+   "output": 17157,
+   "lookups": 1,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-12-06",
+   "session": "dev-agent",
+   "input": 17,
+   "cache_write": 550257,
+   "cache_read": 4833787,
+   "output": 4730,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-12-07",
+   "session": "dev-agent",
    "input": 4,
-   "cache_write": 370277,
-   "cache_read": 475509,
-   "output": 1130,
+   "cache_write": 554405,
+   "cache_read": 659645,
+   "output": 613,
    "lookups": 0,
    "source": "transcript"
   }
@@ -754,12 +857,12 @@
   },
   "ai": {
    "id": "session_01V4gwm4gpbgR2T3g3neGZfo",
-   "as_of": "2026-11-11T13:41:23.373044Z",
-   "input": 714120,
-   "cache_write": 8644285,
-   "cache_read": 114020768,
-   "output": 224774,
-   "cost_usd": 95.7444369
+   "as_of": "2026-12-05T18:01:00.932144Z",
+   "input": 714739,
+   "cache_write": 11516650,
+   "cache_read": 155262511,
+   "output": 259707,
+   "cost_usd": 127.6728415
   },
   "robotaxi": {
    "id": "session_015aqbbZFdfXcibzEC7yT94z",
@@ -795,16 +898,16 @@
    "cache_write": 3219758,
    "cache_read": 49118284,
    "output": 163515,
-   "cost_usd": 38.2157676
+   "cost_usd": 38.215767565
   },
   "debt-rates": {
    "id": "session_01DjiLHK9jLscwzRAtBrW7hR",
-   "as_of": "2026-11-11T18:19:47.489639Z",
-   "input": 103664,
-   "cache_write": 6199382,
-   "cache_read": 167783973,
-   "output": 356106,
-   "cost_usd": 88.7989849
+   "as_of": "2026-12-05T18:00:58.112787Z",
+   "input": 116179,
+   "cache_write": 6819550,
+   "cache_read": 179080326,
+   "output": 381601,
+   "cost_usd": 96.52511983
   },
   "climate": {
    "id": "session_016qhyE8K2Ta61cxezGrnnSf",
@@ -934,15 +1037,15 @@
   },
   "altcoins": {
    "id": "session_01AgBzbLd5WvgunSFvXxYQJW",
-   "as_of": "2026-11-28T08:27:46.752929Z",
-   "input": 3557783,
-   "cache_write": 9678502,
-   "cache_read": 267978702,
-   "output": 747812,
-   "cost_usd": 206.3322554
+   "as_of": "2026-12-05T18:01:05.289021Z",
+   "input": 3558846,
+   "cache_write": 11319083,
+   "cache_read": 281454078,
+   "output": 764837,
+   "cost_usd": 235.9661306
   }
  },
  "saving_per_lookup": 112958,
  "saving_measured": "2026-10-31",
- "updated": "2026-11-30 07:46 UTC"
+ "updated": "2026-12-07 07:45 UTC"
 }

@@ -126,13 +126,13 @@ def poly_json() -> list:
         return {"question": f"Will the Fed {label}?", "groupItemTitle": label, "outcomes": '["Yes", "No"]', "outcomePrices": json.dumps([str(yes), str(round(1 - yes, 4))]),
                 "clobTokenIds": json.dumps([f"tok-{label}", f"no-{label}"]), "volume": "12345.6", "closed": closed, "active": True}
     nxt = (NOW + pd.Timedelta(days=2)).strftime("%Y-%m-%dT00:00:00Z")
-    return [{"title": "How many Fed rate cuts in 2026?", "slug": "how-many-fed-rate-cuts-in-2026", "endDate": "2026-12-31T00:00:00Z", "volume": "9000000",
+    return [{"title": "How many Fed rate cuts in 2026?", "slug": "how-many-fed-rate-cuts-in-2026", "endDate": (NOW + pd.Timedelta(days=300)).strftime("%Y-%m-%dT00:00:00Z"), "volume": "9000000",
              "markets": [mk("No cuts", 0.01), mk("3 cuts", 0.6), mk("4 cuts", 0.3), mk("old", 0.5, closed=True)]},
             {"title": "Fed decision in October?", "slug": "fed-decision-in-october", "endDate": nxt, "volume": "5000000",
              "markets": [mk("25 bps decrease", 0.83), mk("No change", 0.16), mk("50+ bps decrease", 0.01)]},
             {"title": "Hike 25 bps flips No change for October Fed?", "slug": "flips", "endDate": nxt, "volume": "3752",
              "markets": [mk("Yes", 0.01)]},
-            {"title": "Fed decision in December?", "slug": "fed-decision-in-december", "endDate": "2026-12-09T00:00:00Z", "volume": "800000",
+            {"title": "Fed decision in December?", "slug": "fed-decision-in-december", "endDate": (NOW + pd.Timedelta(days=50)).strftime("%Y-%m-%dT00:00:00Z"), "volume": "800000",
              "markets": [mk("No change", 0.6), mk("25 bps decrease", 0.4)]}]
 
 
@@ -146,7 +146,7 @@ def kalshi_json() -> dict:
         return {"event_ticker": f"KXFED-{tag}", "title": f"Fed funds rate after {tag} meeting?", "markets": [
             {"floor_strike": k, "strike_type": "greater", "last_price_dollars": f"{p:.4f}", "yes_bid_dollars": "0", "yes_ask_dollars": "0",
              "volume_fp": "1000.5", "close_time": close} for k, p in above]}
-    return {"events": [ev("26DEC", "2026-12-09T18:55:00Z", [(3.5, 0.99), (3.75, 0.97), (4.0, 0.75), (4.25, 0.05)]),
+    return {"events": [ev("26DEC", (NOW + pd.Timedelta(days=50)).strftime("%Y-%m-%dT18:55:00Z"), [(3.5, 0.99), (3.75, 0.97), (4.0, 0.75), (4.25, 0.05)]),
                        ev("26OCT", (NOW + pd.Timedelta(days=2)).strftime("%Y-%m-%dT18:55:00Z"), [(3.5, 0.99), (3.75, 0.98), (4.0, 0.07), (4.25, 0.01)])]}
 
 
