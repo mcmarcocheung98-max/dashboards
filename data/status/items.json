@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -570,10 +570,11 @@
   {
    "id": "luxury-weekly-1207",
    "owner": "session:luxury",
-   "status": "waiting",
+   "status": "done",
    "since": "2026-12-07",
    "title": "Luxury: weekly liquidity log for 7 Dec; auctions.csv verify rows",
-   "detail": "Briefed 7 Dec."
+   "detail": "Briefed 7 Dec. Done 7 Dec: weekly log 1f3c94b (9 readings; disagreeing or stale snapshots skipped), auctions.csv e566245 (verify 16 to 13; one mislabelled Birkin row removed).",
+   "done": "2026-12-08"
   }
  ],
  "roadmap": [
@@ -1414,6 +1415,19 @@
     "date": "2026-12-06",
     "minutes": 64,
     "runs": 11
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "run": "scheduled",
+   "result": "ok",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK, no retries. Health: AI Stocks 90 fresh, 0 failing; BTC Cycles four CoinGecko coins stale; known items elsewhere. Local tests 494 passed. Unsourced rows 473. Newsletter built, not sent. Signals 68 of 83 wired, 19 crossed.",
+   "fixed": [],
+   "handed": [],
+   "actions": {
+    "date": "2026-12-07",
+    "minutes": 66,
+    "runs": 14
    }
   }
  ],
@@ -3291,6 +3305,42 @@
    ],
    "next": [
     "Luxury weekly log (asked)"
+   ],
+   "asks": [
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "approve or skip r-climate-disasters, r-watch-recalibrate, r-private-signals",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "title": "AI basket slips to -25% before the Fed; China tech 25 points ahead; BTC Cycles reviewed",
+   "summary": "The AI Stocks basket slipped to 24.9% below its high ahead of tomorrow's Fed decision (Kalshi gives no change about 1%), and the Chinese tech basket now leads the US one by 24.8 points over 90 days; prediction-market volume doubled again. AI Stocks shows no FRED failure for a third morning. The live check passed all 312 tabs with known failures only. Luxury's weekly log and auctions clean-up landed; unsourced rows are 473 as Pokémon finished its sealed-product rows. BTC Cycles, reviewed today, loads all five tabs with 117 sources fresh; its MSTR tab now reads the committed history file, and four CoinGecko coins are briefly stale after rate limits.",
+   "review": "btc-cycles",
+   "verify_rows": 473,
+   "changes": [
+    {
+     "dashboard": "Luxury",
+     "slug": "luxury",
+     "tab": "liquidity",
+     "what": "weekly log 7 Dec; auctions.csv verify 16 to 13",
+     "commit": "1f3c94b, e566245",
+     "by": "session:luxury"
+    },
+    {
+     "dashboard": "Pokémon Cards",
+     "slug": "pokemon-cards",
+     "tab": "prices",
+     "what": "sealed basket verify rows checked",
+     "commit": "041cede, 04c7fec",
+     "by": "session:pokemon-cards"
+    }
+   ],
+   "next": [
+    "Fed decision 9 Dec: Debt & Rates and Prediction Markets"
    ],
    "asks": [
     "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
