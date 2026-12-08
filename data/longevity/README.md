@@ -29,9 +29,9 @@ FRED, Yahoo and Stooq are not used: from Railway they time out, return 429 or ar
 
 ## Hand-entered rows: all marked `verify`
 
-The machine that built this dashboard could not reach any of the sources. **Every hand-entered row was entered from memory and says `verify` in its note.** Check each against its cited page, then fix the value or drop `verify`. Least certain:
+The machine that built this dashboard could not reach any of the sources. **Every hand-entered row was entered from memory and says `verify` in its note.** Check each against its cited page, then fix the value or drop `verify`. Done so far: `fda_novel.csv`, all sixteen years checked 8 Dec 2026 (2010–2015 from FDA's Novel Drugs Summary 2015, 2016–2025 from CDER's New Drug Therapy Approvals 2025 report, 2023 from its own FDA page); every value stood. Least certain:
 
-- the FDA's 2025 novel approval count (46), and the 2025 cell and gene therapy dates;
+- the 2025 cell and gene therapy dates;
 - ONS UK life expectancy for 2018–20 and England healthy life expectancy for 2020–22;
 - Hong Kong life expectancy for 2022 (a Covid year) and China's 2015–2024 NHC figures;
 - the ONS dementia share of deaths and the November 2025 KFF poll figures;

@@ -222,7 +222,7 @@ def test_seed_files():
             pd.Timestamp(r["date"])
             float(r["value"])
             assert r["source"].startswith("http"), (name, r)
-            assert "verify" in r["note"] or "placeholder" in r["note"], (name, r)     # nothing here was checked against the page yet
+            assert any(w in r["note"] for w in ("verify", "placeholder", "checked")), (name, r)     # a row is either still to check or says when it was checked
     for name in ("cgt", "milestones", "causes_hk"):
         for r in B.manual_rows("longevity", name):
             pd.Timestamp(r["date"])
