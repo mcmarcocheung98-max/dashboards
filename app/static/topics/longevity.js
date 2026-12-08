@@ -102,7 +102,7 @@ const VIEWS = {
       note("Hand-entered from the companies' annual reports (data/longevity/products.csv). Weight-loss brands (Wegovy, Zepbound) against the diabetes brands (Ozempic, Mounjaro): 5 years: which grows faster; 10 years: when sales peak as generics arrive.")) : null;
     const up = Object.keys(UP).length ? card("Who takes them: surveys",
       table(["Survey", "Latest", "Before", "When"], Object.entries(UP).map(([k, v]) => el("tr", {}, el("td", {}, k), el("td", {}, f1(v.value)), el("td", {}, f1(v.prev)), el("td", {}, (v.date || "").slice(0, 7))))),
-      note("KFF and Gallup (US), press estimates (UK); no comparable surveys for Hong Kong or China yet. 5 years: uptake doubling every year or two; 10 years: does US obesity keep falling from its 2022 peak? 20 years: whether diabetes and heart-disease deaths follow."),
+      note("KFF and Gallup (US), the Smoking Toolkit Study (Great Britain); no comparable surveys for Hong Kong or China yet. 5 years: uptake doubling every year or two; 10 years: does US obesity keep falling from its 2022 peak? 20 years: whether diabetes and heart-disease deaths follow."),
       cite(d.cited)) : null;
     const rows = card("Hand-entered figures", rowsTable(d.rows || []), note("Kept in data/longevity/products.csv and uptake.csv. Rows marked 'verify' were entered from memory."));
     return [head, items, rev, el("div", { class: "grid2" }, lq, up), prod, rows];
