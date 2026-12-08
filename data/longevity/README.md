@@ -19,7 +19,7 @@ Five tabs. Data at `/api/longevity/<lifespan|causes|glp1|approvals|markets>`. `/
 | GLP-1 | NHS England items dispensed and net ingredient cost: semaglutide, tirzepatide, liraglutide, dulaglutide | NHSBSA Prescription Cost Analysis, monthly tables `PCA_YYYYMM` from January 2021, summed by `BNF_CHEMICAL_SUBSTANCE` with CKAN `datastore_search_sql` (`opendata.nhsbsa.net`) | yes | monthly, about 2 months behind |
 | GLP-1 | Eli Lilly revenue (USD; annual and quarterly), Novo Nordisk revenue (DKK; annual) | SEC EDGAR companyconcept: Lilly `us-gaap/Revenues` (2007 on; Lilly has no `RevenueFromContractWithCustomerExcludingAssessedTax` concept), Novo `ifrs-full/Revenue` from the 20-F | yes | quarterly / yearly |
 | GLP-1 | Brand sales: Mounjaro, Zepbound (USD bn), Ozempic, Wegovy (DKK bn) | company annual reports | hand-entered: `products.csv` | yearly |
-| GLP-1 | Uptake surveys (KFF, Gallup), UK private use estimate | as cited per row | hand-entered: `uptake.csv` | as published |
+| GLP-1 | Uptake surveys (KFF, Gallup), Great Britain past-year use (Smoking Toolkit Study, UCL) | as cited per row | hand-entered: `uptake.csv` | as published |
 | Approvals | FDA CDER novel drug approvals per year | FDA "Novel Drug Approvals" pages | hand-entered: `fda_novel.csv` | yearly (add each January) |
 | Approvals | Cell and gene therapy approvals | FDA CBER approved products list, MHRA | hand-entered: `cgt.csv` (`date,name,agency,kind,source,note`) | as approved |
 | Approvals | Regulatory milestones (FDA, MHRA, NICE, NHS England, NMPA) | as cited per row | hand-entered: `milestones.csv` (`date,agency,event,source,note`) | as they happen |
@@ -29,12 +29,12 @@ FRED, Yahoo and Stooq are not used: from Railway they time out, return 429 or ar
 
 ## Hand-entered rows: all marked `verify`
 
-The machine that built this dashboard could not reach any of the sources. **Every hand-entered row was entered from memory and says `verify` in its note.** Check each against its cited page, then fix the value or drop `verify`. Done so far: `fda_novel.csv`, all sixteen years checked 8 Dec 2026 (2010–2015 from FDA's Novel Drugs Summary 2015, 2016–2025 from CDER's New Drug Therapy Approvals 2025 report, 2023 from its own FDA page); every value stood. Least certain:
+The machine that built this dashboard could not reach any of the sources. **Every hand-entered row was entered from memory and says `verify` in its note.** Check each against its cited page, then fix the value or drop `verify`. Done so far: `fda_novel.csv`, all sixteen years checked 8 Dec 2026 (2010–2015 from FDA's Novel Drugs Summary 2015, 2016–2025 from CDER's New Drug Therapy Approvals 2025 report, 2023 from its own FDA page); every value stood. `uptake.csv`, all nine rows checked 8 Dec 2026 (KFF May 2024 and November 2025 polls, Gallup's October 2025 obesity article, UCL's January 2026 release): every US value stood, Gallup's 2024 weight-loss point moved to March (a Q1 survey), and the UK press estimate (1.5m) became the Smoking Toolkit Study's 1.6m Great Britain adults in the past year. Least certain:
 
 - the 2025 cell and gene therapy dates;
 - ONS UK life expectancy for 2018–20 and England healthy life expectancy for 2020–22;
 - Hong Kong life expectancy for 2022 (a Covid year) and China's 2015–2024 NHC figures;
-- the ONS dementia share of deaths and the November 2025 KFF poll figures;
+- the ONS dementia share of deaths;
 - 2025 brand sales are not entered yet (Mounjaro, Zepbound, Ozempic, Wegovy): add them from the 2025 annual reports.
 
 `causes_hk.csv` has two empty placeholder rows (not drawn). Fill it from the Centre for Health Protection's table of age-standardised death rates by leading cause.
