@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -575,6 +575,14 @@
    "title": "Luxury: weekly liquidity log for 7 Dec; auctions.csv verify rows",
    "detail": "Briefed 7 Dec. Done 7 Dec: weekly log 1f3c94b (9 readings; disagreeing or stale snapshots skipped), auctions.csv e566245 (verify 16 to 13; one mislabelled Birkin row removed).",
    "done": "2026-12-08"
+  },
+  {
+   "id": "pokemon-pricecharting-1209",
+   "owner": "session:pokemon-cards",
+   "status": "waiting",
+   "since": "2026-12-09",
+   "title": "Pokémon: six PriceCharting pages stale since a 429 on 6 Dec (6 alerts)",
+   "detail": "Asked to retry at the next fill, mark handled and label saved copies, as BTC Cycles did in 1026220."
   }
  ],
  "roadmap": [
@@ -1428,6 +1436,21 @@
     "date": "2026-12-07",
     "minutes": 66,
     "runs": 14
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "run": "scheduled",
+   "result": "problems",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK, no retries. Health: Pokémon 6 alerts (PriceCharting 429 since 6 Dec); AI Stocks 95 fresh, 0 failing; known items elsewhere. Local tests 494 passed. Unsourced rows 436. Newsletter built, not sent. Signals 68 of 83 wired, 18 crossed.",
+   "fixed": [],
+   "handed": [
+    "session:pokemon-cards (PriceCharting)"
+   ],
+   "actions": {
+    "date": "2026-12-08",
+    "minutes": 52,
+    "runs": 11
    }
   }
  ],
@@ -3341,6 +3364,35 @@
    ],
    "next": [
     "Fed decision 9 Dec: Debt & Rates and Prediction Markets"
+   ],
+   "asks": [
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "approve or skip r-climate-disasters, r-watch-recalibrate, r-private-signals",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "title": "Fed day: markets price a cut; China tech 28 points ahead; PriceCharting alerts on Pokémon; Pokémon reviewed",
+   "summary": "Today is the Fed decision; the board still prices a move (no change about 1% on Kalshi), and prediction-market volume on the watchlist doubled again to 5.3m. The Chinese tech basket now leads the US one by 27.8 points over 90 days; the AI basket is 24.5% below its high, with breadth off zero. China's EV share of new car sales rose to 60.4%. The live check passed all 312 tabs; new: Pokémon Cards has 6 alerts because six PriceCharting pages have not been re-fetched since a 429 on 6 Dec, handed to its session. AI Stocks has gone four mornings without a FRED failure. Unsourced rows fell to 436 as Longevity began clearing its 146 (FDA approvals, GLP-1 uptake, healthy life expectancy). Pokémon Cards, reviewed today, loads all eleven tabs with 273 sources fresh.",
+   "review": "pokemon-cards",
+   "verify_rows": 436,
+   "changes": [
+    {
+     "dashboard": "Longevity",
+     "slug": "longevity",
+     "tab": "approvals",
+     "what": "FDA novel approvals, GLP-1 uptake and healthy-life verify rows checked",
+     "commit": "37fa7ba, 1f948eb, d915622",
+     "by": "session:longevity"
+    }
+   ],
+   "next": [
+    "Pokémon: PriceCharting retry (asked)",
+    "Debt & Rates and Prediction Markets after today's Fed decision"
    ],
    "asks": [
     "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
