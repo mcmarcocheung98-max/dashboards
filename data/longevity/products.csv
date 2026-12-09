@@ -1,16 +1,16 @@
 date,series,value,source,note
-2022-12-31,Mounjaro (USD bn),0.48,https://investor.lilly.com/financial-information/quarterly-results,Lilly annual worldwide revenue; from memory; verify
-2023-12-31,Mounjaro (USD bn),5.16,https://investor.lilly.com/financial-information/quarterly-results,Lilly annual worldwide revenue; from memory; verify
-2024-12-31,Mounjaro (USD bn),11.54,https://investor.lilly.com/financial-information/quarterly-results,Lilly annual worldwide revenue; from memory; verify
-2023-12-31,Zepbound (USD bn),0.18,https://investor.lilly.com/financial-information/quarterly-results,Lilly annual worldwide revenue; from memory; verify
-2024-12-31,Zepbound (USD bn),4.93,https://investor.lilly.com/financial-information/quarterly-results,Lilly annual worldwide revenue; from memory; verify
-2019-12-31,Ozempic (DKK bn),11.2,https://www.novonordisk.com/investors/financial-results.html,Novo Nordisk annual report sales; from memory; verify
-2020-12-31,Ozempic (DKK bn),19.8,https://www.novonordisk.com/investors/financial-results.html,Novo Nordisk annual report sales; from memory; verify
-2021-12-31,Ozempic (DKK bn),33.7,https://www.novonordisk.com/investors/financial-results.html,Novo Nordisk annual report sales; from memory; verify
-2022-12-31,Ozempic (DKK bn),59.8,https://www.novonordisk.com/investors/financial-results.html,Novo Nordisk annual report sales; from memory; verify
-2023-12-31,Ozempic (DKK bn),95.7,https://www.novonordisk.com/investors/financial-results.html,Novo Nordisk annual report sales; from memory; verify
-2024-12-31,Ozempic (DKK bn),120.3,https://www.novonordisk.com/investors/financial-results.html,Novo Nordisk annual report sales; from memory; verify
-2021-12-31,Wegovy (DKK bn),1.4,https://www.novonordisk.com/investors/financial-results.html,Novo Nordisk annual report sales; from memory; verify
-2022-12-31,Wegovy (DKK bn),4.9,https://www.novonordisk.com/investors/financial-results.html,Novo Nordisk annual report sales; from memory; verify
-2023-12-31,Wegovy (DKK bn),31.3,https://www.novonordisk.com/investors/financial-results.html,Novo Nordisk annual report sales; from memory; verify
-2024-12-31,Wegovy (DKK bn),58.2,https://www.novonordisk.com/investors/financial-results.html,Novo Nordisk annual report sales; from memory; verify
+2022-12-31,Mounjaro (USD bn),0.48,https://investor.lilly.com/news-releases/news-release-details/lilly-reports-strong-fourth-quarter-2023-financial-results-and,Lilly annual worldwide revenue; checked 9 Dec 2026: Q4 2023 release full-year table $482.5m
+2023-12-31,Mounjaro (USD bn),5.16,https://investor.lilly.com/news-releases/news-release-details/lilly-reports-strong-fourth-quarter-2023-financial-results-and,"Lilly annual worldwide revenue; checked 9 Dec 2026: Q4 2023 release full-year table $5,163.1m"
+2024-12-31,Mounjaro (USD bn),11.54,https://investor.lilly.com/node/51906,"Lilly annual worldwide revenue; checked 9 Dec 2026: Q4 2024 release full-year table $11,540.1m"
+2023-12-31,Zepbound (USD bn),0.18,https://investor.lilly.com/news-releases/news-release-details/lilly-reports-strong-fourth-quarter-2023-financial-results-and,Lilly annual worldwide revenue; checked 9 Dec 2026: Q4 2023 release full-year table $175.8m
+2024-12-31,Zepbound (USD bn),4.93,https://investor.lilly.com/node/51906,"Lilly annual worldwide revenue; checked 9 Dec 2026: Q4 2024 release full-year table $4,925.7m"
+2019-12-31,Ozempic (DKK bn),11.2,https://www.sec.gov/Archives/edgar/data/353278/000162828021001337/caq42020.htm,"Novo Nordisk annual sales; checked 9 Dec 2026: full-year 2020 announcement sales split DKK 11,237m"
+2020-12-31,Ozempic (DKK bn),21.2,https://www.sec.gov/Archives/edgar/data/353278/000162828021001337/caq42020.htm,"Novo Nordisk annual sales; checked 9 Dec 2026: full-year 2020 announcement sales split DKK 21,211m (was 19.8)"
+2021-12-31,Ozempic (DKK bn),33.7,https://sec.gov/Archives/edgar/data/353278/000162828023001872/caq42022.htm,"Novo Nordisk annual sales; checked 9 Dec 2026: full-year 2022 announcement sales split DKK 33,705m"
+2022-12-31,Ozempic (DKK bn),59.8,https://sec.gov/Archives/edgar/data/353278/000162828023001872/caq42022.htm,"Novo Nordisk annual sales; checked 9 Dec 2026: full-year 2022 announcement sales split DKK 59,750m"
+2023-12-31,Ozempic (DKK bn),95.7,https://www.sec.gov/Archives/edgar/data/353278/000162828025003924/caq42024.htm,"Novo Nordisk annual sales; checked 9 Dec 2026: full-year 2024 announcement sales split DKK 95,718m"
+2024-12-31,Ozempic (DKK bn),120.3,https://www.sec.gov/Archives/edgar/data/353278/000162828025003924/caq42024.htm,"Novo Nordisk annual sales; checked 9 Dec 2026: full-year 2024 announcement sales split DKK 120,342m"
+2021-12-31,Wegovy (DKK bn),1.4,https://sec.gov/Archives/edgar/data/353278/000162828023001872/caq42022.htm,"Novo Nordisk annual sales; checked 9 Dec 2026: full-year 2022 announcement sales split DKK 1,386m"
+2022-12-31,Wegovy (DKK bn),6.2,https://sec.gov/Archives/edgar/data/353278/000162828023001872/caq42022.htm,"Novo Nordisk annual sales; checked 9 Dec 2026: full-year 2022 announcement sales split DKK 6,188m (was 4.9)"
+2023-12-31,Wegovy (DKK bn),31.3,https://www.sec.gov/Archives/edgar/data/353278/000162828025003924/caq42024.htm,"Novo Nordisk annual sales; checked 9 Dec 2026: full-year 2024 announcement sales split DKK 31,343m"
+2024-12-31,Wegovy (DKK bn),58.2,https://www.sec.gov/Archives/edgar/data/353278/000162828025003924/caq42024.htm,"Novo Nordisk annual sales; checked 9 Dec 2026: full-year 2024 announcement sales split DKK 58,206m"
