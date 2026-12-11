@@ -732,7 +732,8 @@ def _layout_now() -> dict:
 
 def borough_profile() -> dict[str, dict]:
     """data/housing/borough_profile.csv -> {code: {km_to_centre, zone, green_pct, nightlife, amenities}} for the profile fit. km is computed,
-    green_pct is the GLUD 2005 greenspace share; zone, nightlife and amenities are estimates marked verify in the file."""
+    green_pct is the GLUD 2005 greenspace share, zone the median fare zone of the borough's stations (stations.csv); nightlife and amenities are estimates
+    marked verify in the file."""
     import csv
     from ._base import MANUAL_DIR
     f = MANUAL_DIR / "housing" / "borough_profile.csv"

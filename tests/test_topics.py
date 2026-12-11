@@ -1189,6 +1189,22 @@ def test_housing_calc_payload(snapdir, monkeypatch):
     assert c["rows"][0]["rent_1bed"] == 1300 + 140 * 5 and len(H.borough_profile()) == 33
 
 
+def test_housing_profile_zone_is_station_median():
+    """borough_profile.csv zone = median station zone from stations.csv (two-zone stations count as the half between), to the nearest half."""
+    import csv, statistics
+    from collections import defaultdict
+    from app.topics._base import MANUAL_DIR
+    rows = lambda f: [r for r in csv.DictReader((MANUAL_DIR / "housing" / f).open(encoding="utf-8")) if not r[next(iter(r))].startswith("#")]
+    zones = defaultdict(list)
+    for r in rows("stations.csv"):
+        assert 1 <= int(r["zone_low"]) <= int(r["zone_high"]) <= 6 and r["source"].startswith("https://")
+        zones[r["borough"]].append((int(r["zone_low"]) + int(r["zone_high"])) / 2)
+    prof = rows("borough_profile.csv")
+    assert len(prof) == 33 and {p["borough"] for p in prof} == set(zones)
+    for p in prof:
+        assert float(p["zone"]) == round(statistics.median(zones[p["borough"]]) * 2) / 2, p["borough"]
+
+
 def test_housing_signals(snapdir, monkeypatch):
     H = housing_mocks(monkeypatch)
     import json
