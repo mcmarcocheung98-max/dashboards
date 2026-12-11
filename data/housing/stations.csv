@@ -1,0 +1,543 @@
+borough,station,zone_low,zone_high,list,source
+# One row per National Rail, Overground, Elizabeth line or Underground station in a London borough, as the Wikipedia lists give them (List of London railway stations: local authority and fare zone; List of London Underground stations: local authority and zone), read 11 Dec 2026. A station in two zones has zone_low < zone_high. list = which list(s) it appears in; a station on both appears once per borough. DLR and tram stops are not counted. borough_profile.csv zone = the median of (zone_low + zone_high) / 2 over a borough's stations, rounded to the nearest half; tests/test_topics.py checks the two files agree.,,,,,
+Barking and Dagenham,Barking,4,4,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Barking and Dagenham,Barking Riverside,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Barking and Dagenham,Becontree,5,5,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Barking and Dagenham,Dagenham Dock,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Barking and Dagenham,Dagenham East,5,5,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Barking and Dagenham,Dagenham Heathway,5,5,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Barking and Dagenham,Upney,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Barnet,Brent Cross,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Barnet,Brent Cross West,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Barnet,Burnt Oak,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Barnet,Colindale,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Barnet,Cricklewood,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Barnet,East Finchley,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Barnet,Edgware,5,5,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Barnet,Finchley Central,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Barnet,Golders Green,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Barnet,Hendon,3,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Barnet,Hendon Central,3,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Barnet,High Barnet,5,5,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Barnet,Mill Hill Broadway,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Barnet,Mill Hill East,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Barnet,New Barnet,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Barnet,New Southgate,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Barnet,Oakleigh Park,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Barnet,Totteridge & Whetstone,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Barnet,West Finchley,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Barnet,Woodside Park,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Bexley,Albany Park,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bexley,Barnehurst,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bexley,Belvedere,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bexley,Bexley,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bexley,Bexleyheath,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bexley,Crayford,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bexley,Erith,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bexley,Falconwood,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bexley,Sidcup,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bexley,Slade Green,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bexley,Welling,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Brent,Alperton,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Brent,Brondesbury,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Brent,Brondesbury Park,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Brent,Dollis Hill,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Brent,Harlesden,3,3,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Brent,Kensal Green,2,2,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Brent,Kensal Rise,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Brent,Kenton,4,4,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Brent,Kilburn,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Brent,Kilburn High Road,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Brent,Kilburn Park,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Brent,Kingsbury,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Brent,Neasden,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Brent,North Wembley,4,4,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Brent,Northwick Park,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Brent,Preston Road,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Brent,Queen's Park,2,2,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Brent,Queensbury,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Brent,South Kenton,4,4,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Brent,Stonebridge Park,3,3,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Brent,Sudbury & Harrow Road,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Brent,Sudbury Town,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Brent,Wembley Central,4,4,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Brent,Wembley Park,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Brent,Wembley Stadium,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Brent,Willesden Green,2,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Brent,Willesden Junction,2,3,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Bromley,Anerley,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,Beckenham Junction,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,Bickley,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,Birkbeck,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,Bromley North,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,Bromley South,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,Chelsfield,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,Chislehurst,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,Clock House,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,Crystal Palace,3,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,Eden Park,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,Elmers End,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,Elmstead Woods,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,Hayes,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,Kent House,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,Knockholt,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,New Beckenham,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,Orpington,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,Penge East,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,Penge West,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,Petts Wood,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,Ravensbourne,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,Shortlands,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,St Mary Cray,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,Sundridge Park,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Bromley,West Wickham,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Camden,Belsize Park,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Camden,Camden Road,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Camden,Camden Town,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Camden,Chalk Farm,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Camden,Chancery Lane,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Camden,Euston,1,1,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Camden,Euston Square,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Camden,Finchley Road,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Camden,Finchley Road & Frognal,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Camden,Goodge Street,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Camden,Gospel Oak,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Camden,Hampstead,2,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Camden,Hampstead Heath,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Camden,Holborn,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Camden,Kentish Town,2,2,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Camden,Kentish Town West,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Camden,King's Cross,1,1,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Camden,King's Cross St Pancras,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Camden,Mornington Crescent,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Camden,Russell Square,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Camden,South Hampstead,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Camden,St Pancras,1,1,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Camden,Swiss Cottage,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Camden,Tottenham Court Road,1,1,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Camden,Warren Street,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Camden,West Hampstead,2,2,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Camden,West Hampstead Thameslink,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+City of London,Aldgate,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+City of London,Bank,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+City of London,Barbican,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+City of London,Blackfriars,1,1,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+City of London,Cannon Street,1,1,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+City of London,Chancery Lane,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+City of London,City Thameslink,1,1,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+City of London,Fenchurch Street,1,1,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+City of London,Liverpool Street,1,1,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+City of London,Mansion House,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+City of London,Monument,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+City of London,Moorgate,1,1,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+City of London,St Paul's,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Croydon,Coulsdon South,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Croydon,Coulsdon Town,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Croydon,East Croydon,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Croydon,Kenley,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Croydon,Norbury,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Croydon,Norwood Junction,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Croydon,Purley,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Croydon,Purley Oaks,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Croydon,Reedham,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Croydon,Riddlesdown,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Croydon,Sanderstead,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Croydon,Selhurst,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Croydon,South Croydon,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Croydon,Thornton Heath,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Croydon,Waddon,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Croydon,West Croydon,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Croydon,Woodmansterne,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Ealing,Acton Central,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Ealing,Acton Main Line,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Ealing,Acton Town,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Ealing,Castle Bar Park,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Ealing,Chiswick Park,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Ealing,Drayton Green,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Ealing,Ealing Broadway,3,3,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Ealing,Ealing Common,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Ealing,Greenford,4,4,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Ealing,Hanger Lane,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Ealing,Hanwell,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Ealing,North Acton,2,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Ealing,North Ealing,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Ealing,Northfields,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Ealing,Northolt Park,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Ealing,Park Royal,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Ealing,Perivale,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Ealing,South Acton,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Ealing,South Ealing,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Ealing,South Greenford,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Ealing,Southall,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Ealing,Sudbury Town,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Ealing,West Acton,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Ealing,West Ealing,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Enfield,Arnos Grove,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Enfield,Brimsdown,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Enfield,Bush Hill Park,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Enfield,Cockfosters,5,5,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Enfield,Crews Hill,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Enfield,Edmonton Green,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Enfield,Enfield Chase,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Enfield,Enfield Lock,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Enfield,Enfield Town,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Enfield,Gordon Hill,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Enfield,Grange Park,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Enfield,Hadley Wood,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Enfield,Meridian Water,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Enfield,Oakwood,5,5,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Enfield,Palmers Green,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Enfield,Ponders End,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Enfield,Silver Street,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Enfield,Southbury,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Enfield,Southgate,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Enfield,Turkey Street,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Enfield,Winchmore Hill,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Greenwich,Abbey Wood,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Greenwich,Charlton,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Greenwich,Eltham,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Greenwich,Greenwich,2,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Greenwich,Kidbrooke,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Greenwich,Maze Hill,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Greenwich,Mottingham,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Greenwich,New Eltham,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Greenwich,North Greenwich,2,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Greenwich,Plumstead,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Greenwich,Westcombe Park,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Greenwich,Woolwich,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Greenwich,Woolwich Arsenal,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Greenwich,Woolwich Dockyard,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hackney,Clapton,2,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hackney,Dalston Junction,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hackney,Dalston Kingsland,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hackney,Hackney Central,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hackney,Hackney Downs,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hackney,Haggerston,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hackney,Homerton,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hackney,Hoxton,1,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hackney,London Fields,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hackney,Manor House,2,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hackney,Old Street,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hackney,Rectory Road,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hackney,Shoreditch High Street,1,1,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hackney,Stoke Newington,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hammersmith and Fulham,Barons Court,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hammersmith and Fulham,East Acton,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hammersmith and Fulham,Fulham Broadway,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hammersmith and Fulham,Goldhawk Road,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hammersmith and Fulham,Hammersmith Circle/H&C,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hammersmith and Fulham,Hammersmith District/Piccadilly,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hammersmith and Fulham,Imperial Wharf,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hammersmith and Fulham,Parsons Green,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hammersmith and Fulham,Putney Bridge,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hammersmith and Fulham,Ravenscourt Park,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hammersmith and Fulham,Shepherd's Bush,2,2,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hammersmith and Fulham,Shepherd's Bush Market,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hammersmith and Fulham,Stamford Brook,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hammersmith and Fulham,West Kensington,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hammersmith and Fulham,White City,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hammersmith and Fulham,Wood Lane,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Haringey,Alexandra Palace,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Haringey,Bounds Green,3,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Haringey,Bowes Park,3,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Haringey,Bruce Grove,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Haringey,Harringay,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Haringey,Harringay Green Lanes,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Haringey,Highgate,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Haringey,Hornsey,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Haringey,Northumberland Park,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Haringey,Seven Sisters,3,3,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Haringey,South Tottenham,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Haringey,Stamford Hill,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Haringey,Tottenham Hale,3,3,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Haringey,Turnpike Lane,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Haringey,White Hart Lane,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Haringey,Wood Green,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Harrow,Canons Park,5,5,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Harrow,Harrow & Wealdstone,5,5,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Harrow,Harrow-on-the-Hill,5,5,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Harrow,Hatch End,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Harrow,Headstone Lane,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Harrow,North Harrow,5,5,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Harrow,Pinner,5,5,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Harrow,Rayners Lane,5,5,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Harrow,South Harrow,5,5,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Harrow,Stanmore,5,5,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Harrow,Sudbury Hill,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Harrow,Sudbury Hill Harrow,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Harrow,West Harrow,5,5,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Havering,Elm Park,6,6,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Havering,Emerson Park,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Havering,Gidea Park,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Havering,Harold Wood,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Havering,Hornchurch,6,6,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Havering,Rainham,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Havering,Romford,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Havering,Upminster,6,6,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Havering,Upminster Bridge,6,6,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hillingdon,Eastcote,5,5,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hillingdon,Hatton Cross,5,6,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hillingdon,Hayes & Harlington,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hillingdon,Heathrow Central,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hillingdon,Heathrow Terminal 4,6,6,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hillingdon,Heathrow Terminal 5,6,6,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hillingdon,Heathrow Terminals 2 & 3,6,6,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hillingdon,Hillingdon,6,6,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hillingdon,Ickenham,6,6,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hillingdon,Northwood,6,6,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hillingdon,Northwood Hills,6,6,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hillingdon,Ruislip,6,6,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hillingdon,Ruislip Gardens,5,5,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hillingdon,Ruislip Manor,6,6,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hillingdon,South Ruislip,5,5,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hillingdon,Uxbridge,6,6,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hillingdon,West Drayton,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hillingdon,West Ruislip,6,6,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hounslow,Boston Manor,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hounslow,Brentford,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hounslow,Chiswick,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hounslow,Feltham,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hounslow,Gunnersbury,3,3,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hounslow,Hounslow,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hounslow,Hounslow Central,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hounslow,Hounslow East,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hounslow,Hounslow West,5,5,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hounslow,Isleworth,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hounslow,Kew Bridge,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hounslow,Osterley,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Hounslow,Syon Lane,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Hounslow,Turnham Green,2,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Islington,Angel,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Islington,Archway,2,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Islington,Arsenal,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Islington,Caledonian Road,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Islington,Caledonian Road & Barnsbury,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Islington,Canonbury,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Islington,Crouch Hill,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Islington,Drayton Park,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Islington,Essex Road,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Islington,Farringdon,1,1,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Islington,Finsbury Park,2,2,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Islington,Highbury & Islington,2,2,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Islington,Holloway Road,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Islington,Old Street,1,1,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Islington,Tufnell Park,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Islington,Upper Holloway,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Kensington and Chelsea,Earl's Court,1,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Kensington and Chelsea,Gloucester Road,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Kensington and Chelsea,High Street Kensington,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Kensington and Chelsea,Holland Park,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Kensington and Chelsea,Kensington (Olympia),2,2,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Kensington and Chelsea,Knightsbridge,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Kensington and Chelsea,Ladbroke Grove,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Kensington and Chelsea,Latimer Road,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Kensington and Chelsea,Notting Hill Gate,1,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Kensington and Chelsea,Sloane Square,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Kensington and Chelsea,South Kensington,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Kensington and Chelsea,West Brompton,2,2,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Kingston upon Thames,Berrylands,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Kingston upon Thames,Chessington North,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Kingston upon Thames,Chessington South,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Kingston upon Thames,Kingston,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Kingston upon Thames,Malden Manor,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Kingston upon Thames,New Malden,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Kingston upon Thames,Norbiton,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Kingston upon Thames,Surbiton,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Kingston upon Thames,Tolworth,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lambeth,Brixton,2,2,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Lambeth,Clapham Common,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Lambeth,Clapham High Street,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lambeth,Clapham North,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Lambeth,Gipsy Hill,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lambeth,Herne Hill,2,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lambeth,Lambeth North,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Lambeth,Loughborough Junction,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lambeth,Oval,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Lambeth,Stockwell,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Lambeth,Streatham,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lambeth,Streatham Common,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lambeth,Streatham Hill,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lambeth,Tulse Hill,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lambeth,Vauxhall,1,2,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Lambeth,Wandsworth Road,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lambeth,Waterloo,1,1,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Lambeth,Waterloo East,1,1,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lambeth,West Norwood,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lewisham,Beckenham Hill,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lewisham,Bellingham,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lewisham,Blackheath,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lewisham,Brockley,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lewisham,Catford,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lewisham,Catford Bridge,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lewisham,Crofton Park,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lewisham,Deptford,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lewisham,Forest Hill,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lewisham,Grove Park,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lewisham,Hither Green,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lewisham,Honor Oak Park,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lewisham,Ladywell,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lewisham,Lee,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lewisham,Lewisham,2,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lewisham,Lower Sydenham,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lewisham,New Cross,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lewisham,New Cross Gate,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lewisham,St Johns,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Lewisham,Sydenham,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Merton,Colliers Wood,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Merton,Haydons Road,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Merton,Mitcham Eastfields,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Merton,Mitcham Junction,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Merton,Morden,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Merton,Morden South,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Merton,Motspur Park,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Merton,Raynes Park,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Merton,South Merton,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Merton,South Wimbledon,3,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Merton,St Helier,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Merton,Tooting,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Merton,Wimbledon,3,3,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Merton,Wimbledon Chase,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Merton,Wimbledon Park,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Newham,Canning Town,2,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Newham,Custom House,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Newham,East Ham,3,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Newham,Forest Gate,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Newham,Manor Park,3,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Newham,Maryland,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Newham,Plaistow,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Newham,Stratford,2,3,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Newham,Upton Park,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Newham,Wanstead Park,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Newham,West Ham,3,3,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Newham,Woodgrange Park,3,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Redbridge,Barkingside,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Redbridge,Chadwell Heath,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Redbridge,Fairlop,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Redbridge,Gants Hill,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Redbridge,Goodmayes,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Redbridge,Grange Hill,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Redbridge,Hainault,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Redbridge,Ilford,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Redbridge,Newbury Park,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Redbridge,Redbridge,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Redbridge,Roding Valley,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Redbridge,Seven Kings,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Redbridge,Snaresbrook,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Redbridge,South Woodford,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Redbridge,Wanstead,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Redbridge,Woodford,4,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Richmond upon Thames,Barnes,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Richmond upon Thames,Barnes Bridge,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Richmond upon Thames,Fulwell,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Richmond upon Thames,Hampton,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Richmond upon Thames,Hampton Wick,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Richmond upon Thames,Kew Gardens,3,4,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Richmond upon Thames,Mortlake,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Richmond upon Thames,North Sheen,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Richmond upon Thames,Richmond,4,4,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Richmond upon Thames,St Margarets,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Richmond upon Thames,Strawberry Hill,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Richmond upon Thames,Teddington,6,6,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Richmond upon Thames,Twickenham,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Richmond upon Thames,Whitton,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Southwark,Bermondsey,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Southwark,Borough,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Southwark,Canada Water,2,2,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Southwark,Denmark Hill,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Southwark,East Dulwich,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Southwark,Elephant & Castle,1,2,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Southwark,Kennington,1,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Southwark,London Bridge,1,1,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Southwark,North Dulwich,2,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Southwark,Nunhead,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Southwark,Peckham Rye,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Southwark,Queens Road Peckham,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Southwark,Rotherhithe,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Southwark,South Bermondsey,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Southwark,Southwark,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Southwark,Surrey Quays,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Southwark,Sydenham Hill,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Southwark,West Dulwich,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Sutton,Belmont,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Sutton,Carshalton,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Sutton,Carshalton Beeches,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Sutton,Cheam,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Sutton,Hackbridge,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Sutton,Sutton,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Sutton,Sutton Common,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Sutton,Wallington,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Sutton,West Sutton,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Tower Hamlets,Aldgate East,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Tower Hamlets,Bethnal Green,2,2,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Tower Hamlets,Bow Road,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Tower Hamlets,Bromley-by-Bow,2,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Tower Hamlets,Cambridge Heath,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Tower Hamlets,Canary Wharf,2,2,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Tower Hamlets,Hackney Wick,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Tower Hamlets,Limehouse,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Tower Hamlets,Mile End,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Tower Hamlets,Shadwell,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Tower Hamlets,Shoreditch High Street,1,1,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Tower Hamlets,Stepney Green,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Tower Hamlets,Tower Hill,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Tower Hamlets,Wapping,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Tower Hamlets,Whitechapel,2,2,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Waltham Forest,Blackhorse Road,3,3,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Waltham Forest,Chingford,5,5,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Waltham Forest,Highams Park,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Waltham Forest,Lea Bridge,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Waltham Forest,Leyton,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Waltham Forest,Leyton Midland Road,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Waltham Forest,Leytonstone,3,4,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Waltham Forest,Leytonstone High Road,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Waltham Forest,St James Street,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Waltham Forest,Walthamstow Central,3,3,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Waltham Forest,Walthamstow Queen's Road,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Waltham Forest,Wood Street,4,4,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Wandsworth,Balham,3,3,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Wandsworth,Battersea Park,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Wandsworth,Battersea Power Station,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Wandsworth,Clapham Junction,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Wandsworth,Clapham South,2,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Wandsworth,Earlsfield,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Wandsworth,East Putney,2,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Wandsworth,Nine Elms,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Wandsworth,Putney,2,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Wandsworth,Queenstown Road (Battersea),2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Wandsworth,Southfields,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Wandsworth,Tooting Bec,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Wandsworth,Tooting Broadway,3,3,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Wandsworth,Wandsworth Common,3,3,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Wandsworth,Wandsworth Town,2,2,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Westminster,Baker Street,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Bayswater,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Bond Street,1,1,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Charing Cross,1,1,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Covent Garden,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Edgware Road Bakerloo,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Edgware Road H&C/District/Circle,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Embankment,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Great Portland Street,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Green Park,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Hyde Park Corner,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Lancaster Gate,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Leicester Square,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Maida Vale,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Marble Arch,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Marylebone,1,1,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Oxford Circus,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Paddington,1,1,rail,https://en.wikipedia.org/wiki/List_of_London_railway_stations
+Westminster,Paddington Bakerloo/Circle/District,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Paddington H&C/Circle,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Piccadilly Circus,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Pimlico,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Queensway,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Regent's Park,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Royal Oak,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,St James's Park,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,St John's Wood,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Temple,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Victoria,1,1,rail+tube,https://en.wikipedia.org/wiki/List_of_London_railway_stations https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Warwick Avenue,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Westbourne Park,2,2,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
+Westminster,Westminster,1,1,tube,https://en.wikipedia.org/wiki/List_of_London_Underground_stations
