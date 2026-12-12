@@ -89,7 +89,8 @@ const VIEWS = {
       { label: "Traded that day", points: it.volume, fmt: money }, { label: "Liquidity", points: it.liq, fmt: money }],
       [kpi("24h change", chg(p.d1), cls(p.d1)), kpi("7-day change", chg(p.d7), cls(p.d7))]);
     const picker = el("div", { class: "seg", style: "flex-wrap:wrap" }, ...items.map(i => el("button", { class: i.key === pickMarket ? "on" : "", onclick: () => { pickMarket = i.key; render(); } }, i.label)));
-    const odds = card("Odds history: " + it.label + " (Polymarket, % chance)", picker,
+    const saved = it.hist_saved ? el("div", { class: "warn", style: "margin-bottom:6px" }, "Price history: saved copy to " + it.hist_saved + " (Polymarket's history source did not answer).") : null;
+    const odds = card("Odds history: " + it.label + " (Polymarket, % chance)" + (it.hist_saved ? ", saved copy to " + it.hist_saved : ""), picker, saved,
       p.title ? el("div", { class: "muted", style: "margin-bottom:6px" }, "Matched: ", link(p.title, p.url), p.end ? " · closes " + p.end : "") : el("div", { class: "muted" }, "No open Polymarket market matches this row right now."),
       ...(enough(it.hist) ? linesChart([{ name: "Yes price", points: it.hist, color: css("--s1") }], v => pc(v, 1), { hlines: [50] }) : [el("div", { class: "muted" }, "No price history.")]),
       note("Daily closing price of the Yes share from Polymarket's CLOB, read as the market's chance. " + (it.note || "")));
@@ -143,7 +144,7 @@ const VIEWS = {
     const blocks = R.map(r => {
       const lines = r.watch.filter(w => enough(w.hist));
       return card(r.label,
-        lines.length ? linesChart(lines.map(w => ({ name: w.label, points: w.hist })), v => pc(v, 1), { small: true }) : el("div", { class: "muted" }, "No watchlist market here has a Polymarket price history."),
+        lines.length ? linesChart(lines.map(w => ({ name: w.label + (w.hist_saved ? " (saved copy to " + w.hist_saved + ")" : ""), points: w.hist })), v => pc(v, 1), { small: true }) : el("div", { class: "muted" }, "No watchlist market here has a Polymarket price history."),
         el("div", { class: "scroll" }, el("table", {}, el("tr", {}, ...["Watchlist", ...Object.values(VENUE).map(v => v[0])].map(h => el("th", {}, h))),
           ...r.watch.map(w => el("tr", {}, wrap([w.label]), ...Object.keys(VENUE).map(v => el("td", {}, w[v] ? link(prob(w[v].yes), w[v].url) : "–")))))),
         r.listed.length ? [el("h2", { style: "margin-top:12px" }, "Also listed"), marketTable(r.listed, ["yes", "d1", "vol24", "end"])] : el("div", { class: "muted", style: "margin-top:6px" }, "Nothing else listed under this region's tags."),

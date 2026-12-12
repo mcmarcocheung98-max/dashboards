@@ -3,6 +3,7 @@ payload and READINGS on fixtures shaped like each source (layouts read from the 
 smoke_patch() points the module's fetchers at the same fixtures for scripts/smoke.py."""
 import csv
 import json
+import time
 
 import pandas as pd
 import pytest
@@ -68,6 +69,12 @@ def poly_events() -> list:
         _ev("eth-5k", "Ethereum above $5k?", ["crypto", "ethereum"], [_mk(24, "Ethereum above $5k on Dec 31?", "5k", 0.2, d1=-0.03, vol=3e6, vol24=2e5)]),
         _ev("no-tags", "Something else", [], [_mk(25, "Will something else happen?", "x", 0.3, vol24=4e4)]),
     ]
+
+
+def as_data_api(hist: list) -> dict:
+    """[{t, p}] in the data API's layout (/v2/prices-history, from Dec 2026), one page."""
+    return {"data": [{"timestamp": x["t"], "price": x["p"], "resolution_seconds": 86400} for x in hist],
+            "pagination": {"limit": 10000, "offset": 0, "has_more": False, "next_cursor": None}}
 
 
 def clob_json(token: str) -> dict:
@@ -163,9 +170,10 @@ def fake_fetch_json(url, ttl=0, **k):
             return [e for e in evs if any(t["slug"] == tag for t in e["tags"])]
         off = int(url.split("offset=")[1].split("&")[0])
         return evs if off == 0 else []
-    if "prices-history" in url:
-        assert "startTs=" not in url                   # Polymarket answers 400 to a 40-day window
-        return clob_json(url.split("market=")[1].split("&")[0])
+    if "data-api.polymarket.com/v2/prices-history" in url:
+        return as_data_api(clob_json(url.split("token_id=")[1].split("&")[0])["history"])
+    if "clob.polymarket.com/prices-history" in url:
+        raise ConnectionError("410 Gone: CLOB price history has been retired")      # since 9-10 Dec 2026
     if "kalshi.com" in url:
         return kalshi_json(url.split("series_ticker=")[1].split("&")[0])
     if "manifold.markets" in url:
@@ -503,3 +511,41 @@ def test_biggest_move_leaves_out_markets_that_are_settling(mocked):
 def test_accuracy_lists_retired_watchlist_rows(mocked):
     d = M.ENDPOINTS["accuracy"]()
     assert d["retired"] and d["retired"][0]["outcome"] and d["retired"] == sorted(d["retired"], key=lambda r: r["date"], reverse=True)
+
+
+# ------------------------------------------------------------------ price history (data API from Dec 2026; the CLOB endpoint answers 410)
+def test_history_reads_the_data_api_and_follows_pages():
+    pages = {None: {"data": [{"timestamp": 86400 * 1000 + 3600, "price": 0.2}], "pagination": {"has_more": True, "next_cursor": "abc"}},
+             "abc": {"data": [{"timestamp": 86400 * 1001 + 3600, "price": 0.3}], "pagination": {"has_more": False, "next_cursor": None}}}
+    asked = []
+
+    def fetcher(url, ttl=0, **k):
+        asked.append(url)
+        return pages["abc" if "cursor=abc" in url else None]
+    pts, saved = M.history_raw("123", fetcher=fetcher)
+    assert [p["p"] for p in pts] == [0.2, 0.3] and saved is None and asked[0].startswith("https://data-api.polymarket.com/v2/prices-history?token_id=123")
+    s = M.price_history("123", fetcher=fetcher)
+    assert list(s) == [0.2, 0.3] and s.attrs["saved"] is None
+    assert M.history_points({"history": [{"t": 1, "p": 0.5}]}) == [{"t": 1, "p": 0.5}]       # the retired layout still parses
+
+
+def test_history_falls_back_to_the_saved_clob_copy(mocked):
+    B.SNAP_DIR.mkdir(parents=True, exist_ok=True)
+    old = M.CLOB_HIST.format(token="tok8", fidelity=720)                                     # a copy Debt & Rates saved
+    B._snap(old).write_text(json.dumps(clob_json("tok8")), encoding="utf-8")
+    down = lambda url, ttl=0, **k: (_ for _ in ()).throw(ConnectionError("data API down"))
+    s = M.price_history("tok8", fetcher=down)
+    assert len(s) > 100 and s.attrs["saved"] == time.strftime("%Y-%m-%d")
+    with pytest.raises(ConnectionError):
+        M.price_history("never-saved", fetcher=down)
+
+
+def test_saved_history_is_labelled_on_the_markets_and_regions_payloads(mocked, monkeypatch):
+    B.SNAP_DIR.mkdir(parents=True, exist_ok=True)
+    for tok in ("tok1", "tok4"):
+        B._snap(M.CLOB_HIST.format(token=tok, fidelity=1440)).write_text(json.dumps(clob_json(tok)), encoding="utf-8")
+    real = fake_fetch_json
+    monkeypatch.setattr(M, "fetch_json", lambda url, ttl=0, **k: (_ for _ in ()).throw(ConnectionError("410")) if "prices-history" in url else real(url, ttl, **k))
+    items = {i["key"]: i for i in M.ENDPOINTS["markets"]()["items"]}
+    assert items["fed_next"]["hist"] and items["fed_next"]["hist_saved"] == time.strftime("%Y-%m-%d")
+    assert items["btc_150k"]["hist"] == [] and items["btc_150k"]["hist_saved"] is None             # no saved copy: no line

@@ -2,7 +2,7 @@
 
 overview    biggest movers over 24 hours and 7 days (change in the Yes price, in points of probability), the most traded markets and events,
             and money by category (Polymarket Gamma API: open events by 24-hour volume, plus a few tags for the regions)
-markets     the watchlist (data/prediction-markets/watchlist.csv): each market's daily odds history (Polymarket CLOB prices-history) with the
+markets     the watchlist (data/prediction-markets/watchlist.csv): each market's daily odds history (Polymarket data API prices-history) with the
             volume and liquidity behind it (logged here once a day, since the API has no history of either)
 categories  elections & politics, central banks & macro, crypto, AI & tech, sports, geopolitics: their markets and the money on them
 venues      the same question on Polymarket, Kalshi, Manifold and PredictIt side by side and the gap between them; each venue's price is
@@ -45,7 +45,10 @@ POLY_TAG = GAMMA + "/events?closed=false&tag_slug={tag}&order=volume24hr&ascendi
 POLY_TAGS = ("fed-rates", "economy", "inflation", "uk", "china", "hong-kong", "taiwan", "ai", "geopolitics")   # so smaller regional markets are in the pool
 POLY_CLOSED = GAMMA + "/events?closed=true&order=volume&ascending=false&limit=50&offset={offset}&end_date_min={since}"   # events carry the tags; /markets does not
 CLOB = "https://clob.polymarket.com"
-CLOB_HIST = CLOB + "/prices-history?market={token}&interval=max&fidelity=1440"
+# Daily price history of an outcome token. Polymarket retired CLOB's /prices-history on 9-10 Dec 2026 (410 Gone, pointing at the data
+# API); the data API answers {"data": [{timestamp, price, resolution_seconds}], "pagination": {has_more, next_cursor}} for token_id=.
+PRICE_HIST = "https://data-api.polymarket.com/v2/prices-history?token_id={token}&interval=max&fidelity=1440"
+CLOB_HIST = CLOB + "/prices-history?market={token}&interval=max&fidelity={fidelity}"     # retired: only its saved copies are read
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 KALSHI_SERIES = KALSHI + "/markets?series_ticker={series}&status=open&limit=200"
 MANIFOLD = "https://api.manifold.markets/v0/search-markets?term={term}&filter=open&sort=liquidity&limit=20"
@@ -82,7 +85,7 @@ REGION_TAGS = {"US": {"fed", "fed-rates", "cpi", "inflation", "us-politics", "mi
 REGION_LABEL = {"US": "United States", "UK": "United Kingdom", "HK": "Hong Kong & China"}
 
 SOURCES = [{"name": "Polymarket Gamma API (open and resolved markets, events, tags, volume, liquidity, 24-hour and 7-day price changes)", "url": "https://docs.polymarket.com/", "cadence": "hourly"},
-           {"name": "Polymarket CLOB API (daily price history)", "url": "https://docs.polymarket.com/", "cadence": "hourly"},
+           {"name": "Polymarket data API (daily price history; the CLOB endpoint was retired in Dec 2026)", "url": "https://docs.polymarket.com/market-data/prices-order-books", "cadence": "hourly"},
            {"name": "Kalshi public trade API v2 (markets by series)", "url": "https://docs.kalshi.com/", "cadence": "hourly"},
            {"name": "Manifold API (search; play money, not dollars)", "url": "https://docs.manifold.markets/api", "cadence": "hourly"},
            {"name": "PredictIt market data (all markets)", "url": "https://www.predictit.org/api/marketdata/all/", "cadence": "hourly"},
@@ -194,9 +197,17 @@ def parse_poly_events(events: list) -> tuple[list[dict], list[dict]]:
     return evs, mks
 
 
+def history_points(j) -> list[dict]:
+    """A price history in either layout -> [{t, p}]: the data API's {"data": [{timestamp, price}]} or the retired CLOB {"history": [{t, p}]}."""
+    j = j or {}
+    if isinstance(j.get("data"), list):
+        return [{"t": int(x["timestamp"]), "p": float(x["price"])} for x in j["data"] if x.get("timestamp") is not None and x.get("price") is not None]
+    return [x for x in j.get("history") or [] if "t" in x and "p" in x]
+
+
 def parse_history(j: dict) -> pd.Series:
-    """CLOB prices-history {"history": [{t, p}]} -> daily Series of the Yes price (the last point of each UTC day)."""
-    h = (j or {}).get("history") or []
+    """A price history (either layout) -> daily Series of the Yes price (the last point of each UTC day)."""
+    h = history_points(j)
     s = pd.Series({pd.Timestamp(int(x["t"]), unit="s").normalize(): float(x["p"]) for x in h if "t" in x and "p" in x}, dtype=float)
     return s[~s.index.duplicated(keep="last")].sort_index()
 
@@ -272,7 +283,7 @@ def parse_closed(items: list) -> list[dict]:
 
 
 def price_before(hist: list, closed: int, days: int, tol: int = 3):
-    """The Yes price `days` before `closed` from CLOB history points [{t, p}]: the last point at or before then, if it is no more than
+    """The Yes price `days` before `closed` from history points [{t, p}]: the last point at or before then, if it is no more than
     `tol` days older."""
     at = closed - days * 86400
     pts = sorted((int(x["t"]), float(x["p"])) for x in hist or [] if "t" in x and "p" in x and int(x["t"]) <= at)
@@ -316,8 +327,47 @@ def poly_pool() -> tuple[list[dict], list[dict]]:
     return _cached(f"{SLUG}:pool", TTL, go)
 
 
+def history_raw(token: str, ttl: float = TTL, fetcher=None) -> tuple[list[dict], str | None]:
+    """[{t, p}] for an outcome token from the data API (every page), and None; when the data API fails, the last saved copy of the retired
+    CLOB reply for that token (this dashboard's daily one, or Debt & Rates' 12-hourly one) and the date it was saved. Raises when there is
+    neither."""
+    fetcher = fetcher or get_json
+    first = PRICE_HIST.format(token=quote(str(token)))
+    try:
+        pts, url = [], first
+        for _ in range(10):
+            j = fetcher(url, ttl, min_bytes=10, timeout=30)
+            pts += history_points(j)
+            pg = (j or {}).get("pagination") or {}
+            if not pg.get("has_more") or not pg.get("next_cursor"):
+                break
+            url = first + "&cursor=" + quote(str(pg["next_cursor"]))
+        if not pts:
+            raise ValueError("data API: no price points")
+        return pts, None
+    except Exception:
+        for fid in (1440, 720):
+            old = CLOB_HIST.format(token=token, fidelity=fid)
+            snap = B._snap(old)
+            if snap.exists():
+                try:
+                    return history_points(json.loads(snap.read_text(encoding="utf-8"))), time.strftime("%Y-%m-%d", time.gmtime(snap.stat().st_mtime))
+                except ValueError:
+                    continue
+        raise
+
+
+def price_history(token: str, ttl: float = TTL, fetcher=None) -> pd.Series:
+    """Daily Yes price (0-1) of an outcome token, for any dashboard: the data API, else the saved CLOB copy. `.attrs["saved"]` is the
+    date of that copy (None when live). Debt & Rates can import this for its Fed odds history."""
+    pts, saved = history_raw(token, ttl, fetcher)
+    s = parse_history({"history": pts})
+    s.attrs["saved"] = saved
+    return s
+
+
 def poly_history(token: str) -> pd.Series:
-    return parse_history(get_json(CLOB_HIST.format(token=token), TTL, min_bytes=10, timeout=30))
+    return price_history(token)
 
 
 def kalshi_series(series: str) -> list[dict]:
@@ -491,11 +541,15 @@ def fill_accuracy(max_new: int = ACC_PER_RUN) -> dict:
         if r and r.get("cat") in (None, "other") and c["cat"] != "other":
             r["cat"], fixed = c["cat"], fixed + 1
     todo = [c for c in cands if c["id"] not in have and c["vol"] >= ACC_MIN_VOLUME][:max_new]
-    added = 0
+    added = misses = 0
     for c in todo:
-        try:      # the whole daily history (interval=max): Polymarket answers 400 to a 40-day startTs/endTs window
-            h = (get_json(CLOB_HIST.format(token=c["token"]), 30 * DAY, min_bytes=10, timeout=30) or {}).get("history") or []
+        try:      # the whole daily history (interval=max): a 40-day startTs/endTs window was refused (400) by the old CLOB endpoint
+            h, saved = history_raw(c["token"], 30 * DAY)
+            misses = 0
         except Exception:
+            misses += 1
+            if misses >= 3:                # the history source is down: stop rather than log a failure per market
+                break
             continue
         rec = {k: c[k] for k in ("id", "q", "closed", "outcome", "vol", "cat")} | {"p30": price_before(h, c["closed"], 30), "p7": price_before(h, c["closed"], 7)}
         have[c["id"]] = rec
@@ -560,14 +614,16 @@ def _cat_log(log: dict, series: str) -> dict:
     return {CAT_LABEL.get(k[4:], k[4:]): _pts(s, 0) for (k, ser), s in sorted(log.items()) if k.startswith("cat:") and ser == series}
 
 
-def _hist_of(r: dict) -> list:
+def _hist_of(r: dict) -> dict:
+    """{"hist": daily points in %, "hist_saved": the date of the saved copy they come from, or None when live}."""
     tok = (r.get("poly") or {}).get("token")
     if not tok:
-        return []
+        return {"hist": [], "hist_saved": None}
     try:
-        return _pts(poly_history(tok) * 100, 2)
+        s = poly_history(tok)
+        return {"hist": _pts(s * 100, 2), "hist_saved": s.attrs.get("saved")}
     except Exception:
-        return []
+        return {"hist": [], "hist_saved": None}
 
 
 def _flows(log: dict, key: str) -> dict:
@@ -611,7 +667,7 @@ def _markets_now() -> dict:
     log = read_log()
     items = []
     for r in rows:
-        items.append({**{k: r[k] for k in ("key", "label", "cat", "region", "note", "source")}, "poly": r["poly"], "hist": _hist_of(r), **_flows(log, r["key"])})
+        items.append({**{k: r[k] for k in ("key", "label", "cat", "region", "note", "source")}, "poly": r["poly"], **_hist_of(r), **_flows(log, r["key"])})
     out["items"] = items
     out["missing"] = why
     out["cites"] = manual_sources(SLUG, "watchlist")
@@ -669,7 +725,7 @@ def _regions_now() -> dict:
     regs = []
     for reg, label in REGION_LABEL.items():
         mine = [{**{k: r[k] for k in ("key", "label", "cat", "note")}, "poly": r["poly"], "kalshi": r["kalshi"], "manifold": r["manifold"], "predictit": r["predictit"],
-                 "hist": _hist_of(r)} for r in rows if r["region"] == reg]
+                 **_hist_of(r)} for r in rows if r["region"] == reg]
         listed, seen = [], set()
         for m in sorted((m for m in mks if reg in regions_of(m["tags"]) and m["id"] not in taken and m.get("two")), key=lambda m: -(m["vol24"] or 0)):
             if m["slug"] not in seen:
@@ -715,7 +771,8 @@ def _layout_now() -> dict:
             "kalshi KXFEDDECISION": KALSHI_SERIES.format(series="KXFEDDECISION").replace("limit=200", "limit=1"),
             "manifold search": MANIFOLD.format(term="fed").replace("limit=20", "limit=1"), "predictit all": PREDICTIT}
     if tok:
-        urls["clob history"] = CLOB_HIST.format(token=tok)
+        urls["price history (data API)"] = PRICE_HIST.format(token=tok)
+        urls["clob history (retired 9-10 Dec 2026)"] = CLOB_HIST.format(token=tok, fidelity=1440)
     for r in watchlist():
         if r.get("kalshi") and ":" in r["kalshi"]:
             s = r["kalshi"].split(":", 1)[0].strip()

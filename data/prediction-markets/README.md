@@ -16,12 +16,12 @@ Not investment or betting advice. A price is what traders pay for a share that p
 | Overview | Biggest movers, 24 hours and 7 days | Polymarket Gamma `/events` (open, by 24-hour volume, 3 pages of 100, plus the top 50 under each tag in `POLY_TAGS`): each market's `oneDayPriceChange` / `oneWeekPriceChange`, in points. A mover must have traded $25k in the day ($100k in the week); one market per event | yes | hourly |
 | Overview | Most traded markets and events, last 24 hours | Gamma `volume24hr`, `volumeNum`, `liquidityNum` | yes | hourly |
 | Overview | Traded in the last 24 hours, by category (bars) and over time (lines) | Gamma event tags mapped to six categories (`CATEGORIES` in the module); the line is the daily log | yes; the history is **logged by this server** | daily |
-| Markets | Odds history of each watchlist market | Polymarket CLOB `/prices-history?interval=max&fidelity=1440` (daily) | yes | hourly |
+| Markets | Odds history of each watchlist market | Polymarket data API `/v2/prices-history?token_id=…&interval=max&fidelity=1440` (daily; until 9 Dec 2026 the CLOB `/prices-history`, now retired with 410 Gone). If it fails, the last saved copy of the CLOB reply is drawn and the chart says "saved copy to ‹date›" | yes | hourly |
 | Markets | Money behind the moves: volume traded each day, liquidity | the daily log (Gamma has no history of either: the day's change in all-time volume, and the liquidity read once a day) | **logged** | daily |
 | Categories | Totals and the most traded markets per category; 24-hour volume and liquidity by category over time | Gamma; the daily log | yes / **logged** | hourly / daily |
 | Cross-venue | The same question on Polymarket, Kalshi, Manifold and PredictIt, with the gap (highest minus lowest price, real-money venues and all) | Gamma; Kalshi `trade-api/v2/markets?series_ticker=…` (`last_price_dollars`, or the bid/ask middle; `volume_fp`); Manifold `v0/search-markets` (`probability`; play money); PredictIt `api/marketdata/all/` (`lastTradePrice`) | yes; each venue's price **logged** daily for the history | hourly / daily |
 | US / UK / HK | Watchlist rows by region, their Polymarket histories and other venues, and the most traded other markets under each region's tags | as above; region tags in `REGION_TAGS` | yes | hourly |
-| Accuracy | Calibration (price 30 and 7 days before resolution against how often Yes happened), Brier scores, by category, big misses | Gamma `/events?closed=true` (the 200 most traded closed events of the last year with their markets and tags; resolved Yes/No markets with $50k+ traded and a final price of exactly 1 or 0) and each market's daily CLOB history (`interval=max`; a 40-day start/end window answers 400) | yes: a **paced background job** adds up to 120 markets a run to `resolved.json` on the volume | every 6 hours |
+| Accuracy | Calibration (price 30 and 7 days before resolution against how often Yes happened), Brier scores, by category, big misses | Gamma `/events?closed=true` (the 200 most traded closed events of the last year with their markets and tags; resolved Yes/No markets with $50k+ traded and a final price of exactly 1 or 0) and each market's daily price history from the data API (`interval=max`) | yes: a **paced background job** adds up to 120 markets a run to `resolved.json` on the volume | every 6 hours |
 
 Every chart's card says what it shows. Changes are in points of probability (0.62 → 0.65 is +3 points).
 
@@ -67,6 +67,13 @@ One reading per watchlist market: its Polymarket probability (%), **lean +1 when
 point or more), 0 otherwise. The three biggest moves say "biggest mover: ±x pts in 24 hours" in the note. Read from the cached Markets payload
 only.
 
+## Price history for other dashboards
+
+`price_history(token)` in `app/topics/prediction_markets.py` returns the daily Yes price (0 to 1) of a Polymarket outcome token from the data
+API (`https://data-api.polymarket.com/v2/prices-history?token_id=…`, every page), or, if that fails, from the last saved copy of the retired
+CLOB reply for that token (daily or 12-hourly), with the copy's date in `.attrs["saved"]` (None when live). Debt & Rates can call it in place
+of its own CLOB fetch: `from .prediction_markets import price_history`. The accuracy job stops a run after three history failures in a row.
+
 ## Signals (`SIGNALS()`, approved 3 Nov 2026)
 
 The four approved in `data/signals/watchlist.json`, read from cached data only (the watchlist rows in memory, the daily log, `resolved.json`);
@@ -82,7 +89,7 @@ The four approved in `data/signals/watchlist.json`, read from cached data only (
 ## Pacing and limits
 
 Downloads to the same host wait `PACE` (0.5 s) after the previous one and are cached an hour (a snapshot on the volume is served if a source
-is down). A cold start makes about 15 Gamma calls, one CLOB call per watchlist row, one Kalshi call per series, one Manifold search per row and
+is down). A cold start makes about 15 Gamma calls, one data-API price-history call per watchlist row, one Kalshi call per series, one Manifold search per row and
 one PredictIt call. Kalshi volume is in contracts of $1. Manifold is play money (mana). PredictIt caps positions at $850, so its prices can sit
 apart from the others.
 
