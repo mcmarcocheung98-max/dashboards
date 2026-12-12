@@ -130,6 +130,15 @@ def test_fees_checked_rows():
     assert all(f["verify"] == ("verify" in f["note"].lower()) for f in F.values())
 
 
+def test_auction_sales_checked_rows():
+    """auction_sales.csv rows read against the houses' releases and reports (12 Dec 2026): cleared rows carry no verify, corrected totals stand."""
+    S = {(r["date"], r["house"]): r for r in M.rows("auction_sales")}
+    for k in (("2022-11-05", "Phillips"), ("2023-05-13", "Phillips"), ("2025-12-31", "Phillips"), ("2026-11-09", "Christie's"), ("2026-11-08", "Sotheby's"), ("2026-11-21", "Phillips")):
+        assert not M._verify(S[k]), k
+    assert S[("2023-05-13", "Phillips")]["total"] == "47172380" and S[("2026-11-09", "Christie's")]["total"] == "47824592"
+    assert sum(M._verify(r) for r in S.values()) == 3                       # only the counts no source publishes stay open
+
+
 def test_parsers():
     s = M.parse_fred(FIX["CPIAUCSL"])
     assert len(s) == 142 and s.index[0] == pd.Timestamp("2015-01-01")
