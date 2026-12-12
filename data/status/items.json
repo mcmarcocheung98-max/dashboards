@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-12",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -583,6 +583,14 @@
    "since": "2026-12-09",
    "title": "Pokémon: six PriceCharting pages stale since a 429 on 6 Dec (6 alerts)",
    "detail": "Asked to retry at the next fill, mark handled and label saved copies, as BTC Cycles did in 1026220. 10 Dec: the six pages were fetched again on their own (Pokémon clean, 0 alerts); the retry-and-label fix is still asked so a 429 cannot leave them for three days."
+  },
+  {
+   "id": "pm-polymarket-410-1212",
+   "owner": "session:prediction-markets",
+   "status": "waiting",
+   "since": "2026-12-12",
+   "title": "Prediction Markets: Polymarket prices-history answers 410 Gone since 9-10 Dec (34 alerts); Debt & Rates odds history too",
+   "detail": "Asked to move to Polymarket's replacement endpoint, label saved histories meanwhile, and share the fix with Debt & Rates."
   }
  ],
  "roadmap": [
@@ -1464,6 +1472,27 @@
     "date": "2026-12-09",
     "minutes": 61,
     "runs": 11
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "run": "scheduled",
+   "result": "did_not_run",
+   "summary": "The scheduled run's message reached the session a day late; covered by the 12 Dec run."
+  },
+  {
+   "date": "2026-12-12",
+   "run": "scheduled",
+   "result": "problems",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK, no retries. Health: Prediction Markets 34 alerts (Polymarket prices-history 410 Gone since 9-10 Dec), Debt & Rates 2 stale on the same host; Luxury 37 fresh; known items elsewhere. Local tests 495 passed. Unsourced rows 327. Newsletter built, not sent. Signals 67 of 83 wired, 19 crossed.",
+   "fixed": [],
+   "handed": [
+    "session:prediction-markets (Polymarket 410)"
+   ],
+   "actions": {
+    "date": "2026-12-11",
+    "minutes": 30,
+    "runs": 7
    }
   }
  ],
@@ -3433,6 +3462,51 @@
     }
    ],
    "next": [
+    "Monday 14 Dec: token totals, verify count, Luxury weekly log"
+   ],
+   "asks": [
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "approve or skip r-climate-disasters, r-watch-recalibrate, r-private-signals",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback"
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "title": "Polymarket retires its price-history endpoint (34 alerts); US interest passes 20% of receipts; China tech 33 points ahead",
+   "summary": "The 11 Dec run did not start (the scheduled message reached this session a day late), so this note covers two days. The live check passed all 312 tabs, but Prediction Markets now raises 34 alerts: every Polymarket prices-history call has answered 410 Gone since 9-10 Dec, which looks like a retired endpoint; Debt & Rates' Fed-odds history uses it too. Handed to the Prediction Markets session. New crossings: US net interest reached 20.1% of federal receipts, and VIX term structure inverted again (-0.4). The Chinese tech basket's lead over US tech widened to 32.8 points over 90 days; the AI basket is 24.0% below its high. Unsourced rows fell to 327 as Housing sourced its borough fare zones and green space, Longevity its life expectancy rows and Compute & Chips its GPU specs.",
+   "review": "luxury",
+   "verify_rows": 327,
+   "changes": [
+    {
+     "dashboard": "Housing",
+     "slug": "housing",
+     "tab": "boroughs",
+     "what": "borough fare zone and green space now sourced",
+     "commit": "c53bea8, 3066ae6",
+     "by": "session:housing"
+    },
+    {
+     "dashboard": "Longevity",
+     "slug": "longevity",
+     "tab": "lifespan",
+     "what": "life expectancy verify rows checked",
+     "commit": "e70ad7a",
+     "by": "session:longevity"
+    },
+    {
+     "dashboard": "Compute & Chips",
+     "slug": "compute-chips",
+     "tab": "gpus",
+     "what": "GPU spec figures checked",
+     "commit": "d8014fc",
+     "by": "session:compute-chips"
+    }
+   ],
+   "next": [
+    "Prediction Markets: Polymarket 410 (asked)",
     "Monday 14 Dec: token totals, verify count, Luxury weekly log"
    ],
    "asks": [
