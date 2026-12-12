@@ -119,6 +119,17 @@ def test_items_and_files_have_the_starter_set():
     assert M.items(with_watchlist=True) == M.items()                    # watchlist.csv holds only the comment row so far
 
 
+def test_fees_checked_rows():
+    """fees.csv rows read on their fee pages (12 Dec 2026): cleared rows carry no verify, and the corrected figures stand."""
+    F = {f["platform"]: f for f in M.fees()}
+    assert not any(F[p]["verify"] for p in ("Rebag (consignment)", "Bob's Watches (direct sale)", "Bob's Watches (consignment)"))
+    assert F["Bob's Watches (consignment)"]["seller_pct"] == 15 and F["Bob's Watches (consignment)"]["payout_days"] == 10
+    fp = lambda gross: (0.30 * min(gross, 3000) + 0.15 * max(gross - 3000, 0)) / gross * 100   # Fashionphile's two tiers
+    assert round(fp(10_000), 2) == F["Fashionphile (consignment)"]["seller_pct"] == 19.5 and "17.25% on $20,000" in F["Fashionphile (consignment)"]["seller_text"]
+    assert "9% on $10,000" in F["eBay US"]["seller_text"] and "10.2%" not in F["eBay US"]["seller_text"]   # bags: 9% of the whole sale, not tiered
+    assert all(f["verify"] == ("verify" in f["note"].lower()) for f in F.values())
+
+
 def test_parsers():
     s = M.parse_fred(FIX["CPIAUCSL"])
     assert len(s) == 142 and s.index[0] == pd.Timestamp("2015-01-01")
