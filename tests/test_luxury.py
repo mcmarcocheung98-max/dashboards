@@ -139,6 +139,20 @@ def test_auction_sales_checked_rows():
     assert sum(M._verify(r) for r in S.values()) == 3                       # only the counts no source publishes stay open
 
 
+
+def test_indices_checked_rows():
+    """indices.csv rows read against Rebag's, SACLÀB's and WatchCharts' own pages (12 Dec 2026): every row parses to seven fields,
+    the cleared rows carry no verify, the SACLÀB 2025 point is the combined series."""
+    R = M.rows("indices")
+    assert all(not str(r.get("note", "")).endswith(".html") for r in R)          # the quoted fashionnetwork URL no longer spills into note
+    S = {(r["date"], r["series"]): r for r in R}
+    for d, b in (("2023-12-01", "Chanel"), ("2023-12-01", "Louis Vuitton"), ("2023-12-01", "Hermès")):
+        assert not M._verify(S[(d, f"Rebag Clair: {b} value retention (% of retail)")]), b
+    sac = S[("2025-07-01", "SACLÀB: Chanel Timeless Classic and 2.55 average sold price (EUR, all sizes and ages)")]
+    assert sac["value"] == "4140" and not M._verify(sac)
+    assert S[("2026-12-11", "WatchCharts Rolex Market Index (USD)")]["value"] == "27648"
+    assert sum(M._verify(r) for r in R) == 5                                     # derived past levels and the B25 proxy stay open
+
 def test_parsers():
     s = M.parse_fred(FIX["CPIAUCSL"])
     assert len(s) == 142 and s.index[0] == pd.Timestamp("2015-01-01")
