@@ -115,6 +115,8 @@ A row whose note contains `verify` was entered from an article or a search excer
 
 Launch dates in `items.csv` (checked 18 Nov 2026): the Celine Ava in Triomphe canvas came out in April 2020, at first only in Celine's Asian stores (Hypebae, 29 Apr 2020), so its row moves from September 2021 to 29 Apr 2020. The Saint Laurent Le 5 à 7 launched for the Spring 2021 season (WWD; Bustle), so 1 Feb 2021 stays as an approximate day. The Louis Vuitton Alma BB is still marked `verify`: Louis Vuitton's pages list M46990 now and M53152 before it, but none of them says when the code changed, so the 2024 date is unconfirmed.
 
+Rolex list prices in `retail.csv` (checked 13 Dec 2026): the eleven rows entered from memory were looked for in UK price reports. Two were found and fixed: the Daytona 126500LN 2023 price is £12,700 (was £13,100) and the Explorer 124270 2023 price is £6,100 (was £6,000), both from TWD's UK price history. The other nine (the 2020 lists for the Submariner Date, both GMT-Master IIs, the Daytona, the Datejust 41 and the Day-Date 40; the 2020 Oyster Perpetual 41 and 2021 Explorer launch prices; the 2023 Datejust 41 126334) were not found in any UK source and were removed, so those watches' retail lines now start at their first sourced price and premium-to-retail is blank before it.
+
 ## Upkeep
 
 - A new list price: one row in `retail.csv` dated the day it took effect.
