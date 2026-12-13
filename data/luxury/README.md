@@ -119,6 +119,8 @@ Rolex list prices in `retail.csv` (checked 13 Dec 2026): the eleven rows entered
 
 Rolex list prices from articles in `retail.csv` (checked 13 Dec 2026): of the eight Rolex rows still marked `verify`, five are cleared. The GMT-Master II 126710BLNR 2025 and 2026 Jubilee prices (£9,650, £10,050) match the Pepsi on Jubilee in Oracle of Time's tables. The Oyster Perpetual 41 2026 price (£5,900, the 134300 that replaced the 124300) is in Oracle of Time's Jan 2026 table. The Day-Date 40 228238 June 2026 price (£42,100) is a Rolex retailer's suggested retail price, dated to the 1 Jun 2026 gold round. Three are removed: the Submariner Date 126610LN 2022 rows (£8,050, £8,350), because Loupe gives no years and no dated UK source was found, and the Day-Date 40 2023 row (£35,000), which borrowed the white-gold price although Rolex prices yellow gold lower. The Explorer 124270 £6,600 is confirmed by rolex.com and a Rolex retailer, but when it rose from £6,100 is unknown, so that row keeps `verify date`.
 
+Chanel Classic Flap Medium prices in `retail.csv` (checked 13 Dec 2026): the three rows marked `verify` are cleared. The Oct 2020 £5,550 is in PurseBop's UK table of 24 Oct 2020, so the row moves from 1 Nov to 24 Oct 2020. The Mar 2022 £6,930 is the Medium: Cloversac's UK history of the Medium Classic Flap has £6,930 between £6,630 (Nov 2021) and £7,550 (Sep 2022). The Apr 2026 £9,090 is confirmed by BragMyBag (Medium/Large UK £8,850 before, £9,090 after the 2 Apr 2026 increase), which replaces Streetstylis as the source.
+
 ## Upkeep
 
 - A new list price: one row in `retail.csv` dated the day it took effect.
