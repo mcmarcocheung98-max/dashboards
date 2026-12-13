@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -587,10 +587,19 @@
   {
    "id": "pm-polymarket-410-1212",
    "owner": "session:prediction-markets",
-   "status": "waiting",
+   "status": "done",
    "since": "2026-12-12",
    "title": "Prediction Markets: Polymarket prices-history answers 410 Gone since 9-10 Dec (34 alerts); Debt & Rates odds history too",
-   "detail": "Asked to move to Polymarket's replacement endpoint, label saved histories meanwhile, and share the fix with Debt & Rates."
+   "detail": "Asked to move to Polymarket's replacement endpoint, label saved histories meanwhile, and share the fix with Debt & Rates. Fixed in e64c978: price history from Polymarket's data API, saved CLOB copies as fallback; 13 Dec Prediction Markets 38 fresh, 0 alerts. Debt & Rates' two CLOB sources handed to its session.",
+   "done": "2026-12-13"
+  },
+  {
+   "id": "debt-polymarket-1213",
+   "owner": "session:debt-rates",
+   "status": "waiting",
+   "since": "2026-12-13",
+   "title": "Debt & Rates: Fed-odds history still on the retired Polymarket CLOB endpoint (2 stale)",
+   "detail": "Asked to reuse Prediction Markets' data-API route (e64c978)."
   }
  ],
  "roadmap": [
@@ -1493,6 +1502,21 @@
     "date": "2026-12-11",
     "minutes": 30,
     "runs": 7
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "run": "scheduled",
+   "result": "ok",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK, no retries. Health: Prediction Markets 38 fresh, 0 alerts after e64c978; Debt & Rates 2 stale on the retired Polymarket endpoint; known items elsewhere. Local tests 501 passed. Unsourced rows 314. Newsletter built, not sent. Signals 68 of 83 wired, 18 crossed.",
+   "fixed": [],
+   "handed": [
+    "session:debt-rates (Polymarket)"
+   ],
+   "actions": {
+    "date": "2026-12-12",
+    "minutes": 67,
+    "runs": 20
    }
   }
  ],
@@ -3507,6 +3531,43 @@
    ],
    "next": [
     "Prediction Markets: Polymarket 410 (asked)",
+    "Monday 14 Dec: token totals, verify count, Luxury weekly log"
+   ],
+   "asks": [
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "approve or skip r-climate-disasters, r-watch-recalibrate, r-private-signals",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback"
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Prediction Markets back on Polymarket's data API; VIX term un-inverts; Luxury reviewed",
+   "summary": "Prediction Markets moved its price history to Polymarket's data API within an hour of yesterday's brief (e64c978) and is clean again: 38 fresh, 0 alerts, down from 34. Debt & Rates still reads two Fed-odds histories from the retired endpoint and was handed the same route. VIX term structure is no longer inverted. The live check passed all 312 tabs with known failures only. Unsourced rows are 314 as Luxury checked its auction-sale and price-index rows. Luxury, reviewed today, loads all eight tabs with 37 sources fresh; its verify rows have fallen from 236 to about 220 in a week, most of the rest in the weekly liquidity log, which can only clear as dated readings arrive.",
+   "review": "luxury",
+   "verify_rows": 314,
+   "changes": [
+    {
+     "dashboard": "Prediction Markets",
+     "slug": "prediction-markets",
+     "tab": "markets",
+     "what": "price history from Polymarket's data API; saved CLOB copies as fallback",
+     "commit": "e64c978",
+     "by": "session:prediction-markets"
+    },
+    {
+     "dashboard": "Luxury",
+     "slug": "luxury",
+     "tab": "liquidity",
+     "what": "auction sales and price-index verify rows checked",
+     "commit": "26b3d14, e13b6de",
+     "by": "session:luxury"
+    }
+   ],
+   "next": [
+    "Debt & Rates: Polymarket history (asked)",
     "Monday 14 Dec: token totals, verify count, Luxury weekly log"
    ],
    "asks": [
