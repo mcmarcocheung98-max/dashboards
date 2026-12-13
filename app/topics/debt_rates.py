@@ -77,11 +77,12 @@ TIPS_CPI = FISCAL + "v1/accounting/od/tips_cpi_data_detail?fields=index_date,ref
 TIPS_CUSIPS = ("912810FQ6", "912810FH6")         # TIPS maturing 2032 and 2029, both in the table since 2008
 ONS_CPI = "https://www.ons.gov.uk/generator?format=csv&uri=/economy/inflationandpriceindices/timeseries/d7g7/mm23"
 CSD_CPI = "https://www.censtatd.gov.hk/api/get.php?id=510-60001&lang=en&full_series=1"
-# Polymarket: open markets on Fed rates and Treasury yields (Gamma API), and the price history of a market's Yes token (CLOB API)
+# Polymarket: open markets on Fed rates and Treasury yields (Gamma API), and the price history of a market's Yes token (data API, read
+# through prediction_markets.price_history; CLOB's /prices-history was retired on 9-10 Dec 2026 and only its saved copies are read)
 POLY = "https://gamma-api.polymarket.com/events?tag_slug={tag}&closed=false&limit=50"
 POLY_TAGS = ("fed-rates",)
 POLY_MIN_VOLUME = 100_000          # side markets ("Hike flips No change by ...") trade a few thousand dollars; show the ones people bet on
-POLY_HIST = "https://clob.polymarket.com/prices-history?market={token}&interval=max&fidelity=720"
+POLY_HIST = "https://data-api.polymarket.com/v2/prices-history?token_id={token}&interval=max&fidelity=1440"
 # Kalshi (a CFTC-regulated exchange): series KXFED, one event per FOMC meeting, one market per strike: "upper bound above X%"
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2/events?series_ticker={series}&status=open&with_nested_markets=true&limit=8"
 KALSHI_SERIES = ("KXFED",)
@@ -101,7 +102,7 @@ SOURCES = [{"name": "IMF World Economic Outlook (DataMapper API): gross debt, ov
            {"name": "Public sector finances: net debt, debt interest, receipts (ONS PUSF)", "url": "https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance", "cadence": "monthly"},
            {"name": "Exchange Fund Bills and Notes yields, HIBOR (HKMA open API)", "url": "https://apidocs.hkma.gov.hk/", "cadence": "monthly"},
            {"name": "CPI: US (CPI-U from Treasury's TIPS reference CPI, Fiscal Data), UK (ONS D7G7), Hong Kong (C&SD composite CPI)", "url": "https://fiscaldata.treasury.gov/datasets/tips-cpi-data/", "cadence": "monthly"},
-           {"name": "Prediction-market odds (Polymarket Gamma and CLOB APIs; Kalshi trade API, series KXFED)", "url": "https://kalshi.com/markets/kxfed", "cadence": "hourly"},
+           {"name": "Prediction-market odds (Polymarket Gamma and data APIs; Kalshi trade API, series KXFED)", "url": "https://kalshi.com/markets/kxfed", "cadence": "hourly"},
            {"name": "Fed holdings of Treasuries and MBS (New York Fed SOMA summary)", "url": "https://www.newyorkfed.org/markets/soma-holdings", "cadence": "weekly"},
            {"name": "Marketable Treasury debt by type (Monthly Statement of the Public Debt) and Treasury buybacks (Fiscal Data)", "url": "https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/", "cadence": "monthly / per operation"},
            {"name": "Hand-entered: HM Treasury PESA, OBR, CBO, HK Budget, China MoF, ChinaBond, PBoC, HKGB tenders (see data/debt-rates/README.md)", "url": "https://github.com/mcmarcocheung98-max/dashboards/tree/main/data/debt-rates", "cadence": "as published"}]
@@ -296,12 +297,6 @@ def parse_poly(events: list) -> list[dict]:
     return sorted(out, key=lambda e: (e["end"] or "9999", e["title"]))
 
 
-def parse_poly_history(j: dict) -> pd.Series:
-    h = (j or {}).get("history") or []
-    s = pd.Series({pd.Timestamp(int(x["t"]), unit="s").normalize(): float(x["p"]) for x in h if "t" in x and "p" in x})
-    return s[~s.index.duplicated(keep="last")].sort_index()
-
-
 # ------------------------------------------------------------------ data
 def imf_live(key: str) -> dict[str, pd.Series]:
     ind = IMF_IND[key]
@@ -472,7 +467,10 @@ def next_decision(events: list[dict]) -> dict | None:
 
 
 def poly_history(token: str) -> pd.Series:
-    return parse_poly_history(fetch_json(POLY_HIST.format(token=token), HOUR, min_bytes=10, timeout=30))
+    """Daily Yes price of an outcome token: Prediction Markets' price_history (the data API, else the last saved copy of the retired CLOB
+    reply, its date in .attrs["saved"]), read through this module's fetch_json."""
+    from .prediction_markets import price_history
+    return price_history(token, HOUR, fetcher=lambda url, ttl, **k: fetch_json(url, ttl, **k))
 
 
 def fomc_decisions(r: pd.DataFrame | None = None) -> list[dict]:
@@ -864,13 +862,15 @@ def _odds_now() -> dict:
         ev = next_decision(poly_events())
         if not ev:
             return {}
-        out = {}
+        out, saved = {}, []
         for m in sorted(ev["markets"], key=lambda m: -m["yes"])[:5]:
             if m["token"] and m["yes"] >= 0.02:
                 s = poly_history(m["token"])
                 if len(s):
                     out[m["label"]] = _pts(s * 100, 1)
-        return {"title": ev["title"], "lines": out}
+                    if s.attrs.get("saved"):
+                        saved.append(s.attrs["saved"])
+        return {"title": ev["title"], "lines": out, "saved": min(saved) if saved else None}
     def fomc():
         h = fomc_history()
         c = fomc_cycles(h)

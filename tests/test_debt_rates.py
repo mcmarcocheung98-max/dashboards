@@ -222,8 +222,9 @@ def fake_fetch_json(url, ttl=0, **k):
         return buybacks_json()
     if "gamma-api.polymarket" in url:
         return poly_json()
-    if "clob.polymarket" in url:
-        return clob_json(url.split("market=")[1].split("&")[0])
+    if "data-api.polymarket.com/v2/prices-history" in url:
+        h = clob_json(url.split("token_id=")[1].split("&")[0])["history"]
+        return {"data": [{"timestamp": x["t"], "price": x["p"], "resolution_seconds": 43200} for x in h], "pagination": {"has_more": False}}
     if "newyorkfed" in url:
         return nyfed_json()
     raise ConnectionError(f"fixture: no JSON for {url}")
@@ -564,3 +565,19 @@ def test_treasury_files_follow_the_manifest_and_skip_long_spans():
 def test_treasury_csv_reads_iso_dates():
     s = D.parse_treasury_csv("Date,2 Yr,10 Yr\n2026-12-02,3.5,4.1\n2026-12-01,3.6,4.2")
     assert s["10y"].index[-1] == pd.Timestamp("2026-12-02") and s["10y"].iloc[-1] == 4.1
+
+
+def test_poly_history_reads_the_data_api_and_labels_a_saved_clob_copy(monkeypatch, tmp_path):
+    monkeypatch.setattr(D, "fetch_json", fake_fetch_json)
+    live = D.poly_history("tok-x")
+    assert len(live) > 30 and live.attrs["saved"] is None
+    from app.topics import prediction_markets as PM
+
+    def down(url, ttl=0, **k):
+        raise ConnectionError("410 Gone")
+    monkeypatch.setattr(D, "fetch_json", down)
+    snap = tmp_path / "clob.txt"
+    snap.write_text(json.dumps(clob_json("tok-x")), encoding="utf-8")
+    monkeypatch.setattr(PM.B, "_snap", lambda url: snap if "fidelity=720" in url else tmp_path / "none.txt")
+    old = D.poly_history("tok-x")
+    assert len(old) > 30 and old.attrs["saved"] == pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d")

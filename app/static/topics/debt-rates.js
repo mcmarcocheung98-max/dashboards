@@ -203,6 +203,7 @@ const VIEWS = {
     }
     const hist = Object.keys(h.lines || {}).length ? card("Polymarket: " + h.title + " (chance, %)",
       ...linesChart(Object.entries(h.lines).map(([k, pts], i) => ({ name: k, points: pts, color: css(SERIES[i % SERIES.length]) })), v => pc(v, 0), { sync: false, small: true }),
+      h.saved ? el("div", { class: "src", style: "margin-top:6px" }, "Saved copy to " + h.saved + ": Polymarket's price-history API is not answering, so the lines stop there.") : null,
       note("Daily price of each outcome since the market opened. A line jumping after a CPI release or a Fed speech shows what the market learned."),
       ask("Next meeting: is the move priced in, or still a coin toss? Watch how the odds move after the CPI print on the Interest rates & CPI tab.")) : (d.history_error ? card("Polymarket odds history", missing(d, "history", "The odds history")) : null);
     const kCards = ks.map(e => ({ ...e, levels: e.levels.filter(l => l.p >= 0.01) })).map(e => card("Kalshi: " + e.title, ...svgBars(e.levels.map(l => l.label.replace(" or lower", "↓").replace("above ", ">")), [{ name: "Chance", values: e.levels.map(l => l.p * 100), color: css("--s4") }],
