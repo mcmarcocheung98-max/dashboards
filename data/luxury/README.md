@@ -121,6 +121,8 @@ Rolex list prices from articles in `retail.csv` (checked 13 Dec 2026): of the ei
 
 Chanel Classic Flap Medium prices in `retail.csv` (checked 13 Dec 2026): the three rows marked `verify` are cleared. The Oct 2020 £5,550 is in PurseBop's UK table of 24 Oct 2020, so the row moves from 1 Nov to 24 Oct 2020. The Mar 2022 £6,930 is the Medium: Cloversac's UK history of the Medium Classic Flap has £6,930 between £6,630 (Nov 2021) and £7,550 (Sep 2022). The Apr 2026 £9,090 is confirmed by BragMyBag (Medium/Large UK £8,850 before, £9,090 after the 2 Apr 2026 increase), which replaces Streetstylis as the source.
 
+Louis Vuitton Alma BB prices in `retail.csv` (checked 14 Dec 2026): the Jan 2021 £1,030 row's date is cleared, since the first 2021 round landed on 7-8 Jan 2021 (PurseBop: the Alma BB Monogram $1,430 to $1,480; LV Bagaholic: €1,060 to €1,100), matching the row's +4%. The £1,430 of July 2024 is confirmed by PurseBop's July 2024 table as well as Cloversac, but the step from £1,380 is undated, so the row keeps `verify date`. The £1,450 seen on Louis Vuitton's UK page in Nov 2026 probably came in the April 2025 round (EU €1,550 to €1,600 on 15 Apr 2025), but no UK table was found, so that row keeps `verify date` too.
+
 ## Upkeep
 
 - A new list price: one row in `retail.csv` dated the day it took effect.
