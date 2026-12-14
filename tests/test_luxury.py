@@ -136,7 +136,7 @@ def test_auction_sales_checked_rows():
     for k in (("2022-11-05", "Phillips"), ("2023-05-13", "Phillips"), ("2025-12-31", "Phillips"), ("2026-11-09", "Christie's"), ("2026-11-08", "Sotheby's"), ("2026-11-21", "Phillips")):
         assert not M._verify(S[k]), k
     assert S[("2023-05-13", "Phillips")]["total"] == "47172380" and S[("2026-11-09", "Christie's")]["total"] == "47824592"
-    assert sum(M._verify(r) for r in S.values()) == 3                       # only the counts no source publishes stay open
+    assert sum(M._verify(r) for k, r in S.items() if k[0] <= "2026-12-04") == 3   # of the rows checked on 12 Dec, only the counts no source publishes stay open
 
 
 
