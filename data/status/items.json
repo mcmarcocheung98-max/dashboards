@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -596,10 +596,19 @@
   {
    "id": "debt-polymarket-1213",
    "owner": "session:debt-rates",
-   "status": "waiting",
+   "status": "done",
    "since": "2026-12-13",
    "title": "Debt & Rates: Fed-odds history still on the retired Polymarket CLOB endpoint (2 stale)",
-   "detail": "Asked to reuse Prediction Markets' data-API route (e64c978)."
+   "detail": "Asked to reuse Prediction Markets' data-API route (e64c978). 14 Dec: Debt & Rates 0 stale; its Polymarket sources no longer show on /api/health.",
+   "done": "2026-12-14"
+  },
+  {
+   "id": "luxury-weekly-1214",
+   "owner": "session:luxury",
+   "status": "waiting",
+   "since": "2026-12-14",
+   "title": "Luxury: weekly liquidity log for 14 Dec, with Sotheby's NY and Phillips NY XV totals",
+   "detail": "Briefed 14 Dec."
   }
  ],
  "roadmap": [
@@ -1517,6 +1526,21 @@
     "date": "2026-12-12",
     "minutes": 67,
     "runs": 20
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "run": "scheduled",
+   "result": "ok",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK, no retries. Health: known failures only; Debt & Rates and Prediction Markets clean. Local tests 502 passed. Unsourced rows 293. Token totals collected (17 sessions). Newsletter built, not sent. Signals 68 of 83 wired, 19 crossed.",
+   "fixed": [],
+   "handed": [
+    "session:luxury (weekly log)"
+   ],
+   "actions": {
+    "date": "2026-12-13",
+    "minutes": 66,
+    "runs": 13
    }
   }
  ],
@@ -3569,6 +3593,34 @@
    "next": [
     "Debt & Rates: Polymarket history (asked)",
     "Monday 14 Dec: token totals, verify count, Luxury weekly log"
+   ],
+   "asks": [
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "approve or skip r-climate-disasters, r-watch-recalibrate, r-private-signals",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Every source healthy bar the known ones; 293 unsourced rows; Housing starts the third review cycle",
+   "summary": "The live check passed all 312 tabs, and health shows only the long-standing failures (Bluesky and Reddit 403, Yahoo 429 on BTC Cycles, Ember's 14-byte file, Cboe chains handled, the MSTR file 404 handled); Debt & Rates and Prediction Markets are clean after the Polymarket move. Hacker News' AI share dipped back to 18.2%. Unsourced rows are 293, down from 786 a month ago: Luxury (219) holds three quarters of what is left, and Longevity has cleared nearly all of its 146. Token totals collected for 17 sessions. Housing, the first dashboard of the third review cycle, loads every tab with its sources fresh and 33 rows still marked verify.",
+   "review": "housing",
+   "verify_rows": 293,
+   "changes": [
+    {
+     "dashboard": "Luxury",
+     "slug": "luxury",
+     "tab": "retail",
+     "what": "Rolex and Chanel retail verify rows checked",
+     "commit": "7bffa5c, 9e3b36e, 175432c",
+     "by": "session:luxury"
+    }
+   ],
+   "next": [
+    "Luxury weekly log (asked)"
    ],
    "asks": [
     "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",

@@ -837,10 +837,102 @@
   {
    "date": "2026-12-07",
    "session": "dev-agent",
+   "input": 32,
+   "cache_write": 573778,
+   "cache_read": 9921114,
+   "output": 9222,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-12-07",
+   "session": "luxury",
+   "input": 2464494,
+   "cache_write": 1899180,
+   "cache_read": 22754411,
+   "output": 286959,
+   "cost_usd": 24.86,
+   "source": "totals",
+   "since": "2026-11-23T08:02"
+  },
+  {
+   "date": "2026-12-08",
+   "session": "dev-agent",
+   "input": 10,
+   "cache_write": 583669,
+   "cache_read": 2585650,
+   "output": 3627,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-12-09",
+   "session": "dev-agent",
+   "input": 11,
+   "cache_write": 594883,
+   "cache_read": 3268540,
+   "output": 4528,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-12-09",
+   "session": "pokemon-cards",
    "input": 4,
-   "cache_write": 554405,
-   "cache_read": 659645,
-   "output": 613,
+   "cache_write": 647524,
+   "cache_read": 646033,
+   "output": 707,
+   "cost_usd": 5.32,
+   "source": "totals",
+   "since": "2026-11-20T07:53"
+  },
+  {
+   "date": "2026-12-10",
+   "session": "dev-agent",
+   "input": 9,
+   "cache_write": 604692,
+   "cache_read": 2668984,
+   "output": 3717,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-12-11",
+   "session": "dev-agent",
+   "input": 0,
+   "cache_write": 0,
+   "cache_read": 0,
+   "output": 0,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-12-12",
+   "session": "dev-agent",
+   "input": 12,
+   "cache_write": 620182,
+   "cache_read": 3394170,
+   "output": 4842,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-12-13",
+   "session": "dev-agent",
+   "input": 10,
+   "cache_write": 632364,
+   "cache_read": 2776353,
+   "output": 4332,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-12-14",
+   "session": "dev-agent",
+   "input": 4,
+   "cache_write": 636375,
+   "cache_read": 741622,
+   "output": 589,
    "lookups": 0,
    "source": "transcript"
   }
@@ -898,7 +990,7 @@
    "cache_write": 3219758,
    "cache_read": 49118284,
    "output": 163515,
-   "cost_usd": 38.215767565
+   "cost_usd": 38.2157676
   },
   "debt-rates": {
    "id": "session_01DjiLHK9jLscwzRAtBrW7hR",
@@ -947,12 +1039,12 @@
   },
   "pokemon-cards": {
    "id": "session_01E2rgzyuaUHsMjB6PAC9UoM",
-   "as_of": "2026-11-20T07:53:32.810189Z",
-   "input": 9198,
-   "cache_write": 5353937,
-   "cache_read": 119942497,
-   "output": 237894,
-   "cost_usd": 71.6146674
+   "as_of": "2026-12-09T07:55:26.742565Z",
+   "input": 9202,
+   "cache_write": 6001461,
+   "cache_read": 120588530,
+   "output": 238601,
+   "cost_usd": 76.938222
   },
   "prediction-markets": {
    "id": "session_01J3ZVbej7kofN2W2QvFMciM",
@@ -984,10 +1076,10 @@
   "ai-stocks": {
    "id": "session_01Hguru3NTcATdNFZJk1KsMC",
    "as_of": "2026-11-28T08:16:22.363771Z",
-   "input": 1818,
-   "cache_write": 1233274,
-   "cache_read": 41253213,
-   "output": 155702,
+   "input": 24,
+   "cache_write": 337706,
+   "cache_read": 4762221,
+   "output": 11483,
    "cost_usd": 21.2381466
   },
   "daily-check": {
@@ -1010,12 +1102,12 @@
   },
   "luxury": {
    "id": "session_01Hguru15vQ5yfAZ9A1uCCyE",
-   "as_of": "2026-11-23T08:02:58.398406Z",
-   "input": 5924047,
-   "cache_write": 7507757,
-   "cache_read": 152348338,
-   "output": 953456,
-   "cost_usd": 163.6305163
+   "as_of": "2026-12-07T08:02:02.419994Z",
+   "input": 8388541,
+   "cache_write": 9406937,
+   "cache_read": 175102749,
+   "output": 1240415,
+   "cost_usd": 188.487354
   },
   "ai-models": {
    "id": "session_01Hguru1tHBCffh5BwqSs3mk",
@@ -1047,5 +1139,5 @@
  },
  "saving_per_lookup": 112958,
  "saving_measured": "2026-10-31",
- "updated": "2026-12-07 07:45 UTC"
+ "updated": "2026-12-14 07:42 UTC"
 }
