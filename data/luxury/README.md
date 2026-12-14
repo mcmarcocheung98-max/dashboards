@@ -123,6 +123,8 @@ Chanel Classic Flap Medium prices in `retail.csv` (checked 13 Dec 2026): the thr
 
 Louis Vuitton Alma BB prices in `retail.csv` (checked 14 Dec 2026): the Jan 2021 £1,030 row's date is cleared, since the first 2021 round landed on 7-8 Jan 2021 (PurseBop: the Alma BB Monogram $1,430 to $1,480; LV Bagaholic: €1,060 to €1,100), matching the row's +4%. The £1,430 of July 2024 is confirmed by PurseBop's July 2024 table as well as Cloversac, but the step from £1,380 is undated, so the row keeps `verify date`. The £1,450 seen on Louis Vuitton's UK page in Nov 2026 probably came in the April 2025 round (EU €1,550 to €1,600 on 15 Apr 2025), but no UK table was found, so that row keeps `verify date` too.
 
+Celine Ava (Triomphe canvas) prices in `retail.csv` (checked 14 Dec 2026): both values hold, both dates stay open, so the two rows move from `verify` to `verify date`. The £1,200 comes from a launch-era list whose US $1,600 ChicPursuit gives as the Fall 2022 price, raised to $1,700 in spring 2023; the bag launched in Asia in 2020 and no UK start date was found. The £1,300 seen on Celine's UK page in Nov 2026 is also 24S's UK price; the step from £1,200 probably came in the spring 2023 round, but no UK table was found.
+
 ## Upkeep
 
 - A new list price: one row in `retail.csv` dated the day it took effect.
