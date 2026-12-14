@@ -125,6 +125,8 @@ Louis Vuitton Alma BB prices in `retail.csv` (checked 14 Dec 2026): the Jan 2021
 
 Celine Ava (Triomphe canvas) prices in `retail.csv` (checked 14 Dec 2026): both values hold, both dates stay open, so the two rows move from `verify` to `verify date`. The £1,200 comes from a launch-era list whose US $1,600 ChicPursuit gives as the Fall 2022 price, raised to $1,700 in spring 2023; the bag launched in Asia in 2020 and no UK start date was found. The £1,300 seen on Celine's UK page in Nov 2026 is also 24S's UK price; the step from £1,200 probably came in the spring 2023 round, but no UK table was found.
 
+Saint Laurent Le 5 à 7 price in `retail.csv` (checked 14 Dec 2026): the £1,755 holds, since Saint Laurent's UK page shows it in search excerpts from 16 Nov to 14 Dec 2026 and Flannels lists the same. When it rose from £1,410 (Nov 2021) is unknown: handbag.reviews' US history ($1,690 Aug 2021, $2,400 May 2023, $2,500 Apr 2024, unchanged in Aug 2026) points to a step by April 2024, but no UK table was found, so the row moves from `verify` to `verify date`.
+
 ## Upkeep
 
 - A new list price: one row in `retail.csv` dated the day it took effect.
