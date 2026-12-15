@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -605,10 +605,11 @@
   {
    "id": "luxury-weekly-1214",
    "owner": "session:luxury",
-   "status": "waiting",
+   "status": "done",
    "since": "2026-12-14",
    "title": "Luxury: weekly liquidity log for 14 Dec, with Sotheby's NY and Phillips NY XV totals",
-   "detail": "Briefed 14 Dec."
+   "detail": "Briefed 14 Dec. Done 14 Dec (f458722): 8 readings; Phillips NY XV US$110.1m, Sotheby's NY about $34m, Christie's NY US$29.4m exact.",
+   "done": "2026-12-15"
   }
  ],
  "roadmap": [
@@ -759,13 +760,14 @@
   {
    "id": "r-watch-recalibrate",
    "title": "Move three watch points that describe a state, not an event",
-   "horizon": "next",
-   "status": "proposed",
+   "horizon": "done",
+   "status": "done",
    "area": "Signals",
    "by": "agent",
    "size": "small",
    "detail": "Firms using AI (Census BTOS): 15% becomes 30%. Total fertility: drop the 'any below 1.0' line and keep Hong Kong below 0.7. London price-to-pay ratio: 'below 12x for the first time since 2016' (true since Apr 2024) becomes 'below 11x, or back above 12x'. An edit to data/signals/watchlist.json and the three dashboards' SIGNALS().",
-   "why": "All three have been past their lines for months (24.6%, Hong Kong 0.84, 11.16x since Apr 2024), so they lead every morning email and hide new crossings. Housing's other three crossings (prices down 2.2% on a year, 9 of 33 boroughs up, real rents falling) are live news and stay."
+   "why": "All three have been past their lines for months (24.6%, Hong Kong 0.84, 11.16x since Apr 2024), so they lead every morning email and hide new crossings. Housing's other three crossings (prices down 2.2% on a year, 9 of 33 boroughs up, real rents falling) are live news and stay. Dropped 15 Dec by the agent: no answer in over 14 days, and a fourth proposal needed the slot (playbook: at most three open).",
+   "dropped": "2026-12-15"
   },
   {
    "id": "r-private-signals",
@@ -884,6 +886,16 @@
    "why": "AI Stocks has served its FRED series from an old snapshot since at least 7 Nov; Luxury's identical fix brought FRED back on 18 Nov at no runner cost.",
    "approved": "2026-12-05",
    "done": "2026-12-05"
+  },
+  {
+   "id": "r-verify-undated",
+   "title": "Count undated-by-design rows apart from unsourced ones",
+   "status": "proposed",
+   "by": "agent",
+   "horizon": "next",
+   "size": "small",
+   "detail": "verify_count.py and the status page report two numbers: rows marked verify because no source was found, and readings marked 'undated' because the page itself carries no date (Luxury's weekly Chrono24 and stock rows). Luxury's session would mark new weekly rows 'undated' instead of 'verify'; existing ones are relabelled where the note says the page has no date.",
+   "why": "Luxury adds about 20 verify rows a week that can never clear, so the site total (312 today, 293 a day earlier) rises while every other dashboard's falls; 155 of Luxury's 238 are liquidity and stock rows."
   }
  ],
  "log": [
@@ -1541,6 +1553,19 @@
     "date": "2026-12-13",
     "minutes": 66,
     "runs": 13
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "run": "scheduled",
+   "result": "ok",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK, one retry (Space cost, dark). Health: known failures only, plus two NOAA files stale on Climate. Local tests 502 passed. Unsourced rows 312. Newsletter built, not sent. Signals 68 of 83 wired, 19 crossed.",
+   "fixed": [],
+   "handed": [],
+   "actions": {
+    "date": "2026-12-14",
+    "minutes": 62,
+    "runs": 10
    }
   }
  ],
@@ -3629,6 +3654,32 @@
     "approve or skip r-climate-disasters, r-watch-recalibrate, r-private-signals",
     "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
     "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback"
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "title": "AI basket -25.5%; a proposal to stop the unsourced count rising by design; Robotaxi reviewed",
+   "summary": "The AI basket slipped to 25.5% below its high, and the Chinese tech basket's 90-day lead over US tech narrowed to 28.6 points. The live check passed all 312 tabs (one Space tab on retry), health shows known failures plus two NOAA files stale on Climate. Unsourced rows rose to 312 from 293 because Luxury's weekly log adds readings from pages that carry no date; a new proposal, r-verify-undated, would count those apart. To keep three open proposals, r-watch-recalibrate is dropped after a month unanswered. Robotaxi, reviewed today, loads all six tabs with eight sources fresh.",
+   "review": "robotaxi",
+   "verify_rows": 312,
+   "changes": [
+    {
+     "dashboard": "Luxury",
+     "slug": "luxury",
+     "tab": "liquidity",
+     "what": "weekly log 14 Dec; retail Celine Ava and Saint Laurent rows checked",
+     "commit": "f458722, 4e6b3a3, d7c0b55",
+     "by": "session:luxury"
+    }
+   ],
+   "next": [],
+   "asks": [
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback",
+    "approve or skip r-verify-undated (count undated-by-design rows apart from unsourced ones)"
    ]
   }
  ]
