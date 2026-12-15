@@ -131,6 +131,8 @@ Hermès Birkin 25 Togo 2026 price in `retail.csv` (checked 15 Dec 2026): the €
 
 Daytona auction rows in `auctions.csv` (checked 15 Dec 2026): of the three marked `verify`, two are cleared. Phillips Geneva XIII lot 2 (8-9 May 2021) sold for CHF 40,320 against CHF 10,000-15,000 on the sale page, not the CHF 12,600 the row had, so its price is corrected. The Spring 2026 online lot is lot 80 of The Geneva Sessions (CH080126), sold for CHF 24,130 against CHF 12,000-24,000, as its lot page now shows. The Bonhams Knightsbridge 116500LN of 22 May 2024 (£20,480) is still only in World Art News' write-up; no lot page was found, so it stays `verify lot`.
 
+GMT-Master II auction rows in `auctions.csv` (checked 15 Dec 2026): of the four marked `verify`, one is cleared. Phillips Geneva XIV lot 4 (5-7 Nov 2021), a 2019 126710BLNR 'Batgirl', sold for CHF 21,420 against CHF 8,000-12,000 on the lot page, as the row has. The two Christie's Rare Watches Geneva rows (sale 29191, Nov 2021) stay `verify`: the sale page lists no lots and no lot page surfaced. The Sotheby's New York row ($21,600, lot 3) stays `verify`: Sotheby's 2024 Important Watches has its Pepsi as lot 2 (c.2018, est $10,000-20,000, closed 5 June) with the result behind a log-in, so the row may mix up two sales.
+
 ## Upkeep
 
 - A new list price: one row in `retail.csv` dated the day it took effect.
