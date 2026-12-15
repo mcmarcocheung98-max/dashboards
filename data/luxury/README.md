@@ -129,6 +129,8 @@ Saint Laurent Le 5 à 7 price in `retail.csv` (checked 14 Dec 2026): the £1,755
 
 Hermès Birkin 25 Togo 2026 price in `retail.csv` (checked 15 Dec 2026): the €9,600 EU list price is confirmed by PurseBop's 2026 Birkin price guide (28 Mar 2026) and Collectors Cage (updated July 2026), and is 7.3% above 2025's €8,950, so the row drops `verify`. The single buyer's report of £9,390 in the UK stays in the note as unconfirmed; the chart uses the EU series.
 
+Daytona auction rows in `auctions.csv` (checked 15 Dec 2026): of the three marked `verify`, two are cleared. Phillips Geneva XIII lot 2 (8-9 May 2021) sold for CHF 40,320 against CHF 10,000-15,000 on the sale page, not the CHF 12,600 the row had, so its price is corrected. The Spring 2026 online lot is lot 80 of The Geneva Sessions (CH080126), sold for CHF 24,130 against CHF 12,000-24,000, as its lot page now shows. The Bonhams Knightsbridge 116500LN of 22 May 2024 (£20,480) is still only in World Art News' write-up; no lot page was found, so it stays `verify lot`.
+
 ## Upkeep
 
 - A new list price: one row in `retail.csv` dated the day it took effect.
