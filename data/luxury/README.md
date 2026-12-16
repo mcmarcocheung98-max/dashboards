@@ -133,6 +133,8 @@ Daytona auction rows in `auctions.csv` (checked 15 Dec 2026): of the three marke
 
 GMT-Master II auction rows in `auctions.csv` (checked 15 Dec 2026): of the four marked `verify`, one is cleared. Phillips Geneva XIV lot 4 (5-7 Nov 2021), a 2019 126710BLNR 'Batgirl', sold for CHF 21,420 against CHF 8,000-12,000 on the lot page, as the row has. The two Christie's Rare Watches Geneva rows (sale 29191, Nov 2021) stay `verify`: the sale page lists no lots and no lot page surfaced. The Sotheby's New York row ($21,600, lot 3) stays `verify`: Sotheby's 2024 Important Watches has its Pepsi as lot 2 (c.2018, est $10,000-20,000, closed 5 June) with the result behind a log-in, so the row may mix up two sales.
 
+Birkin 25 auction rows in `auctions.csv` (checked 16 Dec 2026): none of the four marked `verify` could be cleared. The three Christie's Hong Kong rows (sale 28660) keep `verify`: Christie's autumn results story of 27 Nov 2020 confirms the sale date, but it names no Togo Birkin 25 lots, the sale page lists no lots, and no lot page surfaced, so the prices (HK$187,500, 225,000 and 200,000) rest on the search excerpt. The Bonhams Hong Kong lot 1208 (sale 31189, HK$166,400) keeps `verify`: Bonhams' sale and lot pages refused the fetch from the server and no other record of the lot surfaced; a check from a normal browser is the next step.
+
 ## Upkeep
 
 - A new list price: one row in `retail.csv` dated the day it took effect.
