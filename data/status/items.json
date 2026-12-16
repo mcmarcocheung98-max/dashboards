@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -610,6 +610,14 @@
    "title": "Luxury: weekly liquidity log for 14 Dec, with Sotheby's NY and Phillips NY XV totals",
    "detail": "Briefed 14 Dec. Done 14 Dec (f458722): 8 readings; Phillips NY XV US$110.1m, Sotheby's NY about $34m, Christie's NY US$29.4m exact.",
    "done": "2026-12-15"
+  },
+  {
+   "id": "pm-move-79-1216",
+   "owner": "session:prediction-markets",
+   "status": "waiting",
+   "since": "2026-12-16",
+   "title": "Prediction Markets: biggest 24-hour move reads 79.1 points; check for a settled market or a join between history sources",
+   "detail": "Asked 16 Dec."
   }
  ],
  "roadmap": [
@@ -1566,6 +1574,21 @@
     "date": "2026-12-14",
     "minutes": 62,
     "runs": 10
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "run": "scheduled",
+   "result": "ok",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK, no retries. Health: known failures only. Local tests 502 passed. Unsourced rows 308. Newsletter built, not sent. Signals 68 of 83 wired, 20 crossed (one prediction-market move under check).",
+   "fixed": [],
+   "handed": [
+    "session:prediction-markets (79-point move)"
+   ],
+   "actions": {
+    "date": "2026-12-15",
+    "minutes": 64,
+    "runs": 11
    }
   }
  ],
@@ -3673,6 +3696,34 @@
     }
    ],
    "next": [],
+   "asks": [
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback",
+    "approve or skip r-verify-undated (count undated-by-design rows apart from unsourced ones)"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "title": "A 79-point prediction-market move under check; China tech 31 points ahead; AI Stocks reviewed",
+   "summary": "The board shows a 79.1-point 24-hour move on the prediction-market watchlist, far above anything so far; it may be a market settling or a step where its history now joins two sources, and its session is checking. The Chinese tech basket's 90-day lead over US tech widened again to 31.4 points; the AI basket is 25.0% below its high and Hacker News' AI share is 17.8%. The live check passed all 312 tabs with known failures only. Unsourced rows are 308 as Luxury cleared Daytona and GMT-Master auction rows. AI Stocks, reviewed today, loads all ten tabs with 59 sources fresh and no FRED failure for an eleventh day.",
+   "review": "ai-stocks",
+   "verify_rows": 308,
+   "changes": [
+    {
+     "dashboard": "Luxury",
+     "slug": "luxury",
+     "tab": "watches",
+     "what": "Daytona and GMT-Master II auction verify rows checked",
+     "commit": "96844f1, 6651021",
+     "by": "session:luxury"
+    }
+   ],
+   "next": [
+    "Prediction Markets: 79-point move (asked)"
+   ],
    "asks": [
     "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
     "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
