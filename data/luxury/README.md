@@ -135,6 +135,8 @@ GMT-Master II auction rows in `auctions.csv` (checked 15 Dec 2026): of the four 
 
 Birkin 25 auction rows in `auctions.csv` (checked 16 Dec 2026): none of the four marked `verify` could be cleared. The three Christie's Hong Kong rows (sale 28660) keep `verify`: Christie's autumn results story of 27 Nov 2020 confirms the sale date, but it names no Togo Birkin 25 lots, the sale page lists no lots, and no lot page surfaced, so the prices (HK$187,500, 225,000 and 200,000) rest on the search excerpt. The Bonhams Hong Kong lot 1208 (sale 31189, HK$166,400) keeps `verify`: Bonhams' sale and lot pages refused the fetch from the server and no other record of the lot surfaced; a check from a normal browser is the next step.
 
+Chanel Classic Flap Medium auction rows in `auctions.csv` (checked 16 Dec 2026): neither of the two marked `verify` is fully cleared. The Bonhams London Blue Jean caviar Medium (2005-6, £7,013) has its year confirmed: the sale's own lot pages (sale 27496) give '16 March 2022, London, Knightsbridge', matching the press release's 'Wednesday 16 March', so the sale name and number are added; the release gives no lot number and does not say whether £7,013 includes premium, so the row moves to `verify basis`. The Bonhams Collecting Classic Luxury lot 39 (sale 29802, red caviar 2003-2004, $5,376) keeps `verify`: Bonhams' lot and sale pages refused the fetch from the server and no other record surfaced; a check from a normal browser is the next step.
+
 ## Upkeep
 
 - A new list price: one row in `retail.csv` dated the day it took effect.
