@@ -137,6 +137,8 @@ Birkin 25 auction rows in `auctions.csv` (checked 16 Dec 2026): none of the four
 
 Chanel Classic Flap Medium auction rows in `auctions.csv` (checked 16 Dec 2026): neither of the two marked `verify` is fully cleared. The Bonhams London Blue Jean caviar Medium (2005-6, £7,013) has its year confirmed: the sale's own lot pages (sale 27496) give '16 March 2022, London, Knightsbridge', matching the press release's 'Wednesday 16 March', so the sale name and number are added; the release gives no lot number and does not say whether £7,013 includes premium, so the row moves to `verify basis`. The Bonhams Collecting Classic Luxury lot 39 (sale 29802, red caviar 2003-2004, $5,376) keeps `verify`: Bonhams' lot and sale pages refused the fetch from the server and no other record surfaced; a check from a normal browser is the next step.
 
+Chrono24 and Fashionphile buyout rows in `fees.csv` (checked 16 Dec 2026): both marked `verify` are cleared, read on the platforms' own pages. Chrono24's UK FAQ confirms the 6.95% private-seller commission (the older 6.5% is out of date) and Certified at £249, but for private sales between $4,000 and $50,000, not £4,000-£25,000; its buyer-protection page gives the 2.5% escrow fee (without naming who pays) and payout within 7 business days of delivery, so payout moves from 7 to 9 calendar days. Fashionphile's sell page confirms the 10% bonus for store credit or a Neiman Marcus gift card and pays about 7-21 days after delivery, so payout moves from 3 to 14 days; the snippet wording on how the offer is set is dropped, since the page does not say.
+
 ## Upkeep
 
 - A new list price: one row in `retail.csv` dated the day it took effect.
