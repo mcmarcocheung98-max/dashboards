@@ -644,3 +644,14 @@ def test_health_is_restored_after_a_restart(mocked, monkeypatch):
     B.HEALTH.clear()
     B.STALE.clear()
     assert M.restore_status() >= 20 and topics.health()["dashboards"]["luxury"]["fresh"] >= 20
+
+
+def test_fees_ebay_checked():
+    """eBay UK and US read on eBay's fee, Authenticity Guarantee and payout help pages (17 Dec 2026)."""
+    F = {f["platform"]: f for f in M.fees()}
+    uk, us = F["eBay UK (private seller)"], F["eBay US"]
+    assert not uk["verify"] and not us["verify"]
+    assert uk["seller_pct"] == 0 and "except vehicles" in uk["seller_text"] and "£0.40" in uk["seller_text"]
+    assert "£1,500+" in uk["authentication"] and "£99" in uk["authentication"] and uk["payout_days"] == 10
+    assert "$20" in us["buyer_text"] and "$40" not in us["buyer_text"] and us["payout_days"] == 8
+    assert "estimate" in uk["note"] and "estimate" in us["note"]
