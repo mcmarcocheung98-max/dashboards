@@ -200,7 +200,12 @@ def test_market_hours_and_ttl():
 
 
 # ------------------------------------------------------------------ the parser and the reducer
-def test_reduce_and_parse_the_cboe_layout():
+def test_reduce_and_parse_the_cboe_layout(monkeypatch):
+    class _Day(date):                                                     # pin "today" to the fixture's trade date, so the
+        @classmethod                                                      # 400-day cut does not drift with the calendar
+        def today(cls):
+            return date(2026, 11, 6)
+    monkeypatch.setattr(M, "date", _Day)
     raw = json.dumps(chain_json("NVDA"))
     red = M.reduce_chain("NVDA")(raw)
     assert len(red) < len(raw) * 0.8
