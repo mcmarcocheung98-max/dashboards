@@ -130,6 +130,14 @@ def test_fees_checked_rows():
     assert all(f["verify"] == ("verify" in f["note"].lower()) for f in F.values())
 
 
+def test_fees_fashionphile_realreal_checked():
+    """Fashionphile consignment read on its seller terms, The RealReal grid from a copy of its Earnings Guide (17 Dec 2026)."""
+    F = {f["platform"]: f for f in M.fees()}
+    fp, rr = F["Fashionphile (consignment)"], F["The RealReal"]
+    assert not fp["verify"] and "25 days" in fp["note"] and fp["payout_days"] == 30
+    assert rr["seller_pct"] == 20 and "handbags 80%" in rr["seller_text"] and rr["verify"]   # third-party copy: stays open until TRR's page is read
+
+
 def test_auction_sales_checked_rows():
     """auction_sales.csv rows read against the houses' releases and reports (12 Dec 2026): cleared rows carry no verify, corrected totals stand."""
     S = {(r["date"], r["house"]): r for r in M.rows("auction_sales")}
