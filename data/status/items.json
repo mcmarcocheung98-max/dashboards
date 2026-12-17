@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -617,7 +617,7 @@
    "status": "waiting",
    "since": "2026-12-16",
    "title": "Prediction Markets: biggest 24-hour move reads 79.1 points; check for a settled market or a join between history sources",
-   "detail": "Asked 16 Dec."
+   "detail": "Asked 16 Dec. 17 Dec: the board's biggest move now reads 25.5; no reply from the session yet."
   }
  ],
  "roadmap": [
@@ -1589,6 +1589,19 @@
     "date": "2026-12-15",
     "minutes": 64,
     "runs": 11
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "run": "scheduled",
+   "result": "ok",
+   "summary": "Live check: 303 of 312 tabs; AI Stocks' light pass timed out at 07:49 during the restart from a 07:46-07:47 scheduled merge, its dark pass loaded every tab. Health: known failures only; Debt & Rates 81 fresh. Local tests: one Options test failed on a date-bound fixture, fixed by a scheduled job (df0d76a). Unsourced rows 305. Newsletter built, not sent. Signals 68 of 83 wired, 20 crossed.",
+   "fixed": [],
+   "handed": [],
+   "actions": {
+    "date": "2026-12-16",
+    "minutes": 58,
+    "runs": 15
    }
   }
  ],
@@ -3723,6 +3736,42 @@
    ],
    "next": [
     "Prediction Markets: 79-point move (asked)"
+   ],
+   "asks": [
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback",
+    "approve or skip r-verify-undated (count undated-by-design rows apart from unsourced ones)"
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "title": "London prices weaker: 5 of 33 boroughs rising, rents behind inflation; AI basket recovers to -22%; Debt & Rates reviewed",
+   "summary": "New London data moved four Housing signals: prices 3.8% lower on a year, the price-to-pay ratio down to 10.09, only 5 of 33 boroughs rising (was 10), and rents now rising 0.06 points slower than CPIH, a new crossing. The AI basket recovered to 22.0% below its high, with breadth back above 20%. Yesterday's 79-point prediction-market move has dropped out of the window (biggest move now 25.5); its session has not reported back. The live check loaded 303 of 312 tabs: AI Stocks' light pass timed out at 07:49, two minutes after a scheduled merge restarted the server, and every AI Stocks tab loaded in the dark pass. One Options test failed this morning on a date-bound fixture; a scheduled job fixed it at 07:46 (df0d76a). Unsourced rows are 305. Debt & Rates, reviewed today, loads all eight tabs with 81 sources fresh and none stale.",
+   "review": "debt-rates",
+   "verify_rows": 305,
+   "changes": [
+    {
+     "dashboard": "Options",
+     "slug": "options",
+     "tab": "chains",
+     "what": "date-bound reducer test pinned to a fixed today",
+     "commit": "df0d76a",
+     "by": "scheduled"
+    },
+    {
+     "dashboard": "Luxury",
+     "slug": "luxury",
+     "tab": "fees",
+     "what": "Chanel auction, Chrono24, Fashionphile, Vestiaire and Rebag fee rows checked",
+     "commit": "9947c23, bd30dc4, 696d604",
+     "by": "session:luxury"
+    }
+   ],
+   "next": [
+    "Prediction Markets: 79-point move (no reply yet)"
    ],
    "asks": [
     "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
