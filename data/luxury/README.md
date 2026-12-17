@@ -139,6 +139,8 @@ Chanel Classic Flap Medium auction rows in `auctions.csv` (checked 16 Dec 2026):
 
 Chrono24 and Fashionphile buyout rows in `fees.csv` (checked 16 Dec 2026): both marked `verify` are cleared, read on the platforms' own pages. Chrono24's UK FAQ confirms the 6.95% private-seller commission (the older 6.5% is out of date) and Certified at £249, but for private sales between $4,000 and $50,000, not £4,000-£25,000; its buyer-protection page gives the 2.5% escrow fee (without naming who pays) and payout within 7 business days of delivery, so payout moves from 7 to 9 calendar days. Fashionphile's sell page confirms the 10% bonus for store credit or a Neiman Marcus gift card and pays about 7-21 days after delivery, so payout moves from 3 to 14 days; the snippet wording on how the offer is set is dropped, since the page does not say.
 
+Vestiaire Collective buyer fee and Rebag buyout payout in `fees.csv` (checked 17 Dec 2026): both `verify` marks are cleared. Vestiaire's buyer-service-fee FAQ (faq.vestiairecollective.com, article 18378951869585) confirms the fee is typically 5-28% of the item price including currency conversion and taxes, with a minimum of 5 in the buyer's currency; it adds a $300 cap on orders entirely in USD and gives no UK-specific rate, so `buyer_pct` 10 stays as an illustrative figure inside the range and the note says so. Rebag's buyout-timeline help article (support.rebag.com, article 38326129320717) says processing takes a few days to a couple of weeks after receipt and funds reach the Rebag wallet 30 business days after the item passes inspection, so payout moves from 30 to 49 days (about 42 calendar days plus about a week of processing).
+
 ## Upkeep
 
 - A new list price: one row in `retail.csv` dated the day it took effect.
