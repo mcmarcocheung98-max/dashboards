@@ -144,7 +144,7 @@ def test_auction_sales_checked_rows():
     for k in (("2022-11-05", "Phillips"), ("2023-05-13", "Phillips"), ("2025-12-31", "Phillips"), ("2026-11-09", "Christie's"), ("2026-11-08", "Sotheby's"), ("2026-11-21", "Phillips")):
         assert not M._verify(S[k]), k
     assert S[("2023-05-13", "Phillips")]["total"] == "47172380" and S[("2026-11-09", "Christie's")]["total"] == "47824592"
-    assert sum(M._verify(r) for k, r in S.items() if k[0] <= "2026-12-04") == 3   # of the rows checked on 12 Dec, only the counts no source publishes stay open
+    assert sum(M._verify(r) for k, r in S.items() if k[0] <= "2026-12-04") == 2   # of the rows checked on 12 Dec, only the counts no source publishes stay open (Geneva cleared 18 Dec)
 
 
 
@@ -672,3 +672,12 @@ def test_auction_sales_december_new_york_checked():
     ph, so = S[("2026-12-05", "Phillips")], S[("2026-12-07", "Sotheby's")]
     assert not M._verify(ph) and (ph["offered"], ph["sold"], ph["total"]) == ("196", "196", "110110445")
     assert not M._verify(so) and (so["offered"], so["sold"], so["total"]) == ("201", "191", "33493400")
+
+
+def test_auction_sales_christies_geneva_checked():
+    """Christie's Rare Watches Geneva (May 2026) read against Ader's results page (18 Dec 2026): 3 of 228 unsold; HK and New York counts stay open."""
+    S = {(r["date"], r["house"]): r for r in M.rows("auction_sales")}
+    ge = S[("2026-05-11", "Christie's")]
+    assert not M._verify(ge) and (ge["offered"], ge["sold"]) == ("228", "225")
+    assert M._verify(S[("2026-11-25", "Christie's")]) and M._verify(S[("2026-12-04", "Christie's")])
+    assert "127" in S[("2026-12-04", "Christie's")]["note"] and "129" in S[("2026-12-04", "Christie's")]["note"]
