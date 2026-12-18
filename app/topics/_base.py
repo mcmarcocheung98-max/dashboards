@@ -72,8 +72,11 @@ def _last(s: pd.Series):
 # ------------------------------------------------------------------ fetch with a disk snapshot
 STALE: dict[str, float] = {}            # url -> snapshot time, for sources served from the snapshot because the download failed
 HEALTH: dict[str, dict] = {}            # url -> {"module", "ok", "fail", "error"}: last success / failure (unix s) of each real download
-COOLDOWN: dict[str, float] = {}         # host -> unix s until which it is not asked again, after it answered 429 Too Many Requests
+COOLDOWN: dict[str, float] = {}         # host -> unix s until which it is not asked again, after it answered 429 or timed out
+COOL_WHY: dict[str, str] = {}           # host -> why it is cooling down, for the error the skipped calls report
 COOL_S, COOL_MAX_S = 15 * 60, 2 * 3600  # how long a 429 keeps a host quiet when it sends no (or an absurd) Retry-After
+TIMEOUT_COOL_S = 10 * 60                # how long a request timeout keeps a host quiet (Nasdaq timed out from Railway on 17-18 Dec 2026:
+                                        # each page view waited 60 s per symbol, and pages that read several symbols never loaded)
 
 
 def _caller_module() -> str:
@@ -110,7 +113,10 @@ def _download(url: str, timeout: int = 60, curl: bool = False, headers: dict | N
 
 
 def _retry_after(e: Exception) -> float | None:
-    """Seconds to keep away from a host that answered 429 (its Retry-After, else COOL_S); None for any other failure."""
+    """Seconds to keep away from a host that answered 429 (its Retry-After, else COOL_S) or timed out through requests (TIMEOUT_COOL_S);
+    None for any other failure. A curl timeout is left out: fred_csv's second route goes to the same host and must still be tried."""
+    if isinstance(e, requests.exceptions.Timeout):
+        return float(TIMEOUT_COOL_S)
     r = getattr(e, "response", None)
     if getattr(r, "status_code", None) != 429:
         return None
@@ -156,7 +162,7 @@ def fetch(url: str, ttl: float = DAY, *, curl: bool = False, headers: dict | Non
         for u in (url, *mirrors):
             host = urlparse(u).netloc
             if COOLDOWN.get(host, 0) > time.time():
-                err = err or RuntimeError(f"{host} answered 429 Too Many Requests; not asked again until "
+                err = err or RuntimeError(f"{host} {COOL_WHY.get(host, 'answered 429 Too Many Requests')}; not asked again until "
                                           + time.strftime("%H:%M UTC", time.gmtime(COOLDOWN[host])))
                 continue
             try:
@@ -170,6 +176,7 @@ def fetch(url: str, ttl: float = DAY, *, curl: bool = False, headers: dict | Non
                 wait = _retry_after(e)
                 if wait:
                     COOLDOWN[host] = time.time() + wait
+                    COOL_WHY[host] = "timed out" if isinstance(e, requests.exceptions.Timeout) else "answered 429 Too Many Requests"
                 continue
             SNAP_DIR.mkdir(parents=True, exist_ok=True)
             _write_snap(snap, text)

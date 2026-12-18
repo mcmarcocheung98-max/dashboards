@@ -1999,3 +1999,25 @@ def test_fred_csv_tries_requests_when_curl_only_served_the_snapshot(snapdir, mon
     with pytest.raises(B.StaleServed):
         B.fred_csv(url)                                    # both routes down: the snapshot is not a success
     assert url in B.STALE
+
+
+def test_fetch_timeout_cools_the_host_down(snapdir, monkeypatch):
+    """A request that times out keeps its host quiet for TIMEOUT_COOL_S, so a page reading several symbols from a host that hangs
+    waits once, not once per symbol (Nasdaq, 17-18 Dec 2026); the other symbols are served from their snapshots."""
+    import requests
+    B.COOLDOWN.clear(), B.COOL_WHY.clear()
+    calls = []
+
+    def dl(url, *a, **k):
+        calls.append(url)
+        if len(calls) <= 2:
+            return "date,close\n" + "2024-01-01,1\n" * 10           # first downloads: snapshots kept
+        raise requests.exceptions.ReadTimeout("Read timed out. (read timeout=60)")
+    monkeypatch.setattr(B, "_download", dl)
+    a, b = "https://slow.example.test/a.csv", "https://slow.example.test/b.csv"
+    first_a, first_b = B.fetch(a, ttl=0), B.fetch(b, ttl=0)
+    assert B.fetch(a, ttl=0) == first_a                              # times out: snapshot served, host cooling
+    assert B.COOLDOWN["slow.example.test"] - time.time() > B.TIMEOUT_COOL_S - 5
+    assert B.fetch(b, ttl=0) == first_b and len(calls) == 3           # not asked again: no second wait
+    assert "timed out" in (B.HEALTH[b]["error"] or "")
+    B.COOLDOWN.clear(), B.COOL_WHY.clear()
