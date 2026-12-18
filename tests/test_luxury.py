@@ -664,3 +664,11 @@ def test_fees_watchfinder_checked():
     assert not w["verify"] and w["seller_pct"] == 0 and w["payout_days"] == 3
     assert "7 days" in w["seller_text"] and "5 days" in w["seller_text"]
     assert "£200" in w["seller_text"] and "$300" not in w["seller_text"] and "waived" not in w["seller_text"]
+
+
+def test_auction_sales_december_new_york_checked():
+    """Phillips New York XV and Sotheby's Important Watches New York read against trade reports of the results (18 Dec 2026)."""
+    S = {(r["date"], r["house"]): r for r in M.rows("auction_sales")}
+    ph, so = S[("2026-12-05", "Phillips")], S[("2026-12-07", "Sotheby's")]
+    assert not M._verify(ph) and (ph["offered"], ph["sold"], ph["total"]) == ("196", "196", "110110445")
+    assert not M._verify(so) and (so["offered"], so["sold"], so["total"]) == ("201", "191", "33493400")
