@@ -655,3 +655,12 @@ def test_fees_ebay_checked():
     assert "£1,500+" in uk["authentication"] and "£99" in uk["authentication"] and uk["payout_days"] == 10
     assert "$20" in us["buyer_text"] and "$40" not in us["buyer_text"] and us["payout_days"] == 8
     assert "estimate" in uk["note"] and "estimate" in us["note"]
+
+
+def test_fees_watchfinder_checked():
+    """Watchfinder read on its quote-validity and consignment help articles and UK terms (18 Dec 2026)."""
+    F = {f["platform"]: f for f in M.fees()}
+    w = F["Watchfinder & Co (sell outright)"]
+    assert not w["verify"] and w["seller_pct"] == 0 and w["payout_days"] == 3
+    assert "7 days" in w["seller_text"] and "5 days" in w["seller_text"]
+    assert "£200" in w["seller_text"] and "$300" not in w["seller_text"] and "waived" not in w["seller_text"]
