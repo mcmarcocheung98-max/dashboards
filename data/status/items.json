@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -618,6 +618,14 @@
    "since": "2026-12-16",
    "title": "Prediction Markets: biggest 24-hour move reads 79.1 points; check for a settled market or a join between history sources",
    "detail": "Asked 16 Dec. 17 Dec: the board's biggest move now reads 25.5; no reply from the session yet."
+  },
+  {
+   "id": "nasdaq-timeouts-1218",
+   "owner": "dev",
+   "status": "in_progress",
+   "since": "2026-12-18",
+   "title": "Nasdaq's quote API times out from Railway since 17 Dec 12:10 UTC (eight dashboards)",
+   "detail": "c8bffba: a timed-out host is left alone for 10 minutes so pages serve saved copies at once; the live check passes again. Prices stay as of 17 Dec morning until Nasdaq answers; watch daily."
   }
  ],
  "roadmap": [
@@ -1602,6 +1610,21 @@
     "date": "2026-12-16",
     "minutes": 58,
     "runs": 15
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "run": "scheduled",
+   "result": "problems",
+   "summary": "Morning live check cancelled at 40 minutes (296 of 312 tabs): Nasdaq timeouts hung China vs US Tech, Space industry and Longevity markets. Fixed in c8bffba; a second live check at about 09:00 passed all 312 tabs. Health: Nasdaq timing out on eight dashboards (served from saved copies). Local tests 505 passed. Unsourced rows 300. Newsletter built, not sent. Signals 67 of 83 wired, 19 crossed.",
+   "fixed": [
+    "c8bffba timeout cooldown"
+   ],
+   "handed": [],
+   "actions": {
+    "date": "2026-12-17",
+    "minutes": 66,
+    "runs": 14
    }
   }
  ],
@@ -3772,6 +3795,42 @@
    ],
    "next": [
     "Prediction Markets: 79-point move (no reply yet)"
+   ],
+   "asks": [
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback",
+    "approve or skip r-verify-undated (count undated-by-design rows apart from unsourced ones)"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Nasdaq stops answering the server: pages hung, fixed with a shared timeout guard",
+   "summary": "Since 17 Dec 12:10 UTC Nasdaq's quote API has timed out from Railway. Eight dashboards read it (AI Stocks, China vs US Tech, Compute & Chips, Space, Longevity, Options, Robotaxi, BTC Cycles); pages that read several symbols waited 60 seconds per symbol, so China vs US Tech, Space industry and Longevity markets did not load and the morning live check ran out of time at 40 minutes (296 tabs). Shared fix c8bffba: a request timeout now keeps its host quiet for 10 minutes like a 429, so pages serve their saved copies at once. A second live check after the deploy passed all 312 tabs. Prices on those dashboards are from 17 Dec morning until Nasdaq answers again. The AI basket is back within 20% of its high; the UK law and finance headcount turned positive (+1.0%). Unsourced rows are 300.",
+   "review": "climate",
+   "verify_rows": 300,
+   "changes": [
+    {
+     "dashboard": "Site",
+     "slug": "status",
+     "tab": "-",
+     "what": "request timeouts cool the host for 10 minutes, so pages do not hang on a dead source",
+     "commit": "c8bffba",
+     "by": "dev"
+    },
+    {
+     "dashboard": "Luxury",
+     "slug": "luxury",
+     "tab": "fees",
+     "what": "Fashionphile, The RealReal and eBay fee rows checked",
+     "commit": "d7b6684, cfb1e37",
+     "by": "session:luxury"
+    }
+   ],
+   "next": [
+    "Nasdaq: check whether it answers the server again; if not by Monday, look for a second price source"
    ],
    "asks": [
     "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
