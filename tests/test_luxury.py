@@ -681,3 +681,12 @@ def test_auction_sales_christies_geneva_checked():
     assert not M._verify(ge) and (ge["offered"], ge["sold"]) == ("228", "225")
     assert M._verify(S[("2026-11-25", "Christie's")]) and M._verify(S[("2026-12-04", "Christie's")])
     assert "127" in S[("2026-12-04", "Christie's")]["note"] and "129" in S[("2026-12-04", "Christie's")]["note"]
+
+
+def test_resale_alma_bb_stockx_checked():
+    """Alma BB resale rows read 19 Dec 2026: StockX's last sale replaces the undated $2,200 (its 12-month low); Rebag and Bagista stay open."""
+    R = [r for r in M.rows("resale") if r["item"] == "lv-alma-bb-mono"]
+    sx = [r for r in R if r["platform"] == "StockX"]
+    assert len(sx) == 1 and (sx[0]["date"], sx[0]["price"], sx[0]["kind"]) == ("2026-12-19", "2400", "sold") and not M._verify(sx[0])
+    assert "$2,200-$2,786" in sx[0]["note"]
+    assert all(M._verify(r) for r in R if r["platform"] in ("Rebag", "Bagista (UK)"))
