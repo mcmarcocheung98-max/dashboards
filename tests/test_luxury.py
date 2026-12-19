@@ -690,3 +690,11 @@ def test_resale_alma_bb_stockx_checked():
     assert len(sx) == 1 and (sx[0]["date"], sx[0]["price"], sx[0]["kind"]) == ("2026-12-19", "2400", "sold") and not M._verify(sx[0])
     assert "$2,200-$2,786" in sx[0]["note"]
     assert all(M._verify(r) for r in R if r["platform"] in ("Rebag", "Bagista (UK)"))
+
+
+def test_resale_le57_stockx_checked():
+    """Le 5 à 7 StockX resale row read 19 Dec 2026: the one sale in the last 3 months replaces the old range midpoint."""
+    R = [r for r in M.rows("resale") if r["item"] == "ysl-le57-smooth" and r["platform"] == "StockX"]
+    assert len(R) == 1 and (R[0]["date"], R[0]["price"], R[0]["kind"]) == ("2026-12-19", "1006", "sold") and not M._verify(R[0])
+    assert "$1,006-$2,000" in R[0]["note"] and "$1,390" in R[0]["note"]
+    assert not any(M._verify(r) for r in M.rows("resale") if r["item"] == "ysl-le57-smooth")
