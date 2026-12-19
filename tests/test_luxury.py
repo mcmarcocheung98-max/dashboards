@@ -698,3 +698,10 @@ def test_resale_le57_stockx_checked():
     assert len(R) == 1 and (R[0]["date"], R[0]["price"], R[0]["kind"]) == ("2026-12-19", "1006", "sold") and not M._verify(R[0])
     assert "$1,006-$2,000" in R[0]["note"] and "$1,390" in R[0]["note"]
     assert not any(M._verify(r) for r in M.rows("resale") if r["item"] == "ysl-le57-smooth")
+
+
+def test_resale_batman_blowers_removed():
+    """Blowers' 126710BLNR listing read 19 Dec 2026 shows SOLD with no price, so the unconfirmable £14,450 ask is removed."""
+    R = [r for r in M.rows("resale") if r["item"] == "gmt-126710blnr"]
+    assert not any(r["platform"] == "Blowers Jewellers" for r in R)
+    assert max(R, key=lambda r: r["date"])["price"] == "12848"
