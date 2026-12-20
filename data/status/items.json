@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -625,7 +625,7 @@
    "status": "in_progress",
    "since": "2026-12-18",
    "title": "Nasdaq's quote API times out from Railway since 17 Dec 12:10 UTC (eight dashboards)",
-   "detail": "c8bffba: a timed-out host is left alone for 10 minutes so pages serve saved copies at once; the live check passes again. Prices stay as of 17 Dec morning until Nasdaq answers; watch daily. 19 Dec: still timing out (about 110 Nasdaq sources stale or failing across eight dashboards, 70 alerts), but every page loads from saved copies. If it is still down on Monday 21 Dec, propose a second free price source in _base.nasdaq_daily."
+   "detail": "c8bffba: a timed-out host is left alone for 10 minutes so pages serve saved copies at once; the live check passes again. Prices stay as of 17 Dec morning until Nasdaq answers; watch daily. 19 Dec: still timing out (about 110 Nasdaq sources stale or failing across eight dashboards, 70 alerts), but every page loads from saved copies. If it is still down on Monday 21 Dec, propose a second free price source in _base.nasdaq_daily. 20 Dec: third day, about 110 Nasdaq sources stale or failing; all pages load."
   }
  ],
  "roadmap": [
@@ -1638,6 +1638,19 @@
     "date": "2026-12-18",
     "minutes": 114,
     "runs": 13
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "run": "scheduled",
+   "result": "problems",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK. Health: Nasdaq timing out for a third day (about 70 alerts on eight dashboards, saved copies serve); Luxury five FRED series stale; known items elsewhere. Local tests 511 passed. Unsourced rows 293. Newsletter built, not sent. Signals 67 of 83 wired, 18 crossed.",
+   "fixed": [],
+   "handed": [],
+   "actions": {
+    "date": "2026-12-19",
+    "minutes": 60,
+    "runs": 11
    }
   }
  ],
@@ -3872,6 +3885,34 @@
    ],
    "next": [
     "Nasdaq: if still down Monday 21 Dec, propose a second free price source"
+   ],
+   "asks": [
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback",
+    "approve or skip r-verify-undated (count undated-by-design rows apart from unsourced ones)"
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "title": "Nasdaq down a third day; every page still loads; Longevity reviewed",
+   "summary": "Nasdaq's quote API is still timing out from Railway, so about 110 price sources on eight dashboards serve copies from 17 Dec and health shows about 70 alerts; every page loads and the live check passed all 312 tabs. Luxury has five FRED series stale on its saved copies. The board is steady (67 of 83 wired, 18 crossed): VIX 17.4, US net interest 20.1% of receipts, four London housing watch points crossed. Unsourced rows are 293. Longevity, reviewed today, loads all six tabs with 87 sources fresh; its ten failing sources are Nasdaq share prices. If Nasdaq is still down tomorrow, the run will propose a second free price source.",
+   "review": "longevity",
+   "verify_rows": 293,
+   "changes": [
+    {
+     "dashboard": "Luxury",
+     "slug": "luxury",
+     "tab": "bags",
+     "what": "resale rows: Saint Laurent StockX checked, one Blowers row removed",
+     "commit": "a87aa55, ab22b43",
+     "by": "session:luxury"
+    }
+   ],
+   "next": [
+    "Monday 21 Dec: token totals, verify count, Luxury weekly log; Nasdaq second-source proposal if still down"
    ],
    "asks": [
     "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
