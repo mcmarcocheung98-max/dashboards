@@ -712,3 +712,12 @@ def test_resale_birkin25_christies_removed():
     R = [r for r in M.rows("resale") if r["item"] == "hermes-birkin25-togo"]
     assert not any(r["platform"] == "Christie's" for r in R)
     assert max(R, key=lambda r: r["date"])["price"] == "32855"
+
+
+def test_resale_pepsi_watchest_checked():
+    """The Watchest's Pepsi medians are pre-owned asks (1 Nov 2026: $25,600 of 3 listings; 8 Dec: $27,300 of 4), checked 20 Dec 2026."""
+    R = [r for r in M.rows("resale") if r["item"] == "gmt-126710blro" and "thewatchest" in r["source"]]
+    assert {(r["date"], r["price"]) for r in R} == {("2026-11-01", "25600"), ("2026-12-08", "27300")}
+    assert all(r["condition"] == "very good" and "verify" not in r["note"] for r in R)
+    latest = max((r for r in M.rows("resale") if r["item"] == "gmt-126710blro"), key=lambda r: r["date"])
+    assert latest["price"] == "27300"
