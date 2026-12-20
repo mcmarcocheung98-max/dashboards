@@ -721,3 +721,12 @@ def test_resale_pepsi_watchest_checked():
     assert all(r["condition"] == "very good" and "verify" not in r["note"] for r in R)
     latest = max((r for r in M.rows("resale") if r["item"] == "gmt-126710blro"), key=lambda r: r["date"])
     assert latest["price"] == "27300"
+
+
+def test_resale_celine_ava_rebag_checked():
+    """Rebag's small black Ava shows Sold at $975 with no sale date; dated by its listing photos (11 Nov 2024), checked 20 Dec 2026."""
+    R = [r for r in M.rows("resale") if r["item"] == "celine-ava-triomphe" and "small3065731" in r["source"]]
+    assert len(R) == 1
+    r = R[0]
+    assert (r["date"], r["price"], r["kind"]) == ("2024-11-11", "975", "sold")
+    assert "verify" not in r["note"]
