@@ -705,3 +705,10 @@ def test_resale_batman_blowers_removed():
     R = [r for r in M.rows("resale") if r["item"] == "gmt-126710blnr"]
     assert not any(r["platform"] == "Blowers Jewellers" for r in R)
     assert max(R, key=lambda r: r["date"])["price"] == "12848"
+
+
+def test_resale_birkin25_christies_removed():
+    """The June 2026 Christie's Birkin 25 sale (US$24,130) rested on one blog and no Christie's record surfaced on 20 Dec 2026, so the row is removed."""
+    R = [r for r in M.rows("resale") if r["item"] == "hermes-birkin25-togo"]
+    assert not any(r["platform"] == "Christie's" for r in R)
+    assert max(R, key=lambda r: r["date"])["price"] == "32855"
