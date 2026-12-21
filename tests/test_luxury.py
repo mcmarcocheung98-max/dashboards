@@ -287,7 +287,11 @@ def test_payloads_readings_and_signals(mocked):
     assert len(A["baskets"]["watch"]["points"]) > 120 and A["last_full_month"] == "2026-10-01"
     assert L["ebay"]["set_up"] is False and "EBAY_APP_ID" in L["ebay"]["message"] and len(L["ebay"]["items"]) == 13
     LG = L["log"]
-    assert LG["n_rows"] >= 15 and {x["metric"] for x in LG["latest"]} >= {"chrono24_listings", "stockx_last_sale", "watchcharts_days_to_sell"} and LG["chrono24_index"][0][1] == 100.0 and all(st["n_common"] >= 1 for st in LG["chrono24_steps"])
+    assert LG["n_rows"] >= 15 and {x["metric"] for x in LG["latest"]} >= {"chrono24_listings", "stockx_last_sale", "watchcharts_days_to_sell"} and LG["chrono24_index"][0][1] == 100.0 and any(st["n_common"] >= 1 for st in LG["chrono24_steps"])
+    for k, st in enumerate(LG["chrono24_steps"]):                         # a week sharing no reference with the one before moves nothing
+        assert (st["change"] is None) == (st["n_common"] == 0)
+        if not st["n_common"]:
+            assert LG["chrono24_index"][k + 1][1] == LG["chrono24_index"][k][1]
     assert all(x["source"].startswith("http") and x["metric"] in M.LOG_METRICS for x in LG["latest"])
     assert O["kpi"]["n_watches"] == 8 and O["kpi"]["n_bags"] == 5 and len(O["items"]) == 13 and O["where"]
     by = {i["id"]: i for i in O["items"]}
