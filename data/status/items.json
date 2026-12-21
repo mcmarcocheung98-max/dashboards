@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -788,13 +788,14 @@
   {
    "id": "r-private-signals",
    "title": "Show NBA odds signals in a passcode-only section of the Signals board and the email",
-   "horizon": "next",
-   "status": "proposed",
+   "horizon": "done",
+   "status": "done",
    "area": "Signals",
    "by": "agent",
    "size": "medium",
    "detail": "Unlocked viewers see an NBA odds card on /signals; the email (sent only to you) gets an NBA line. Public viewers see nothing new.",
-   "why": "NBA odds wired its five signals, but private dashboards are left out of the board and the email today."
+   "why": "NBA odds wired its five signals, but private dashboards are left out of the board and the email today. Dropped 21 Dec by the agent: no answer in over a month, and r-prices-via-actions needed the slot (at most three open).",
+   "dropped": "2026-12-21"
   },
   {
    "id": "r-agent-review",
@@ -912,6 +913,16 @@
    "size": "small",
    "detail": "verify_count.py and the status page report two numbers: rows marked verify because no source was found, and readings marked 'undated' because the page itself carries no date (Luxury's weekly Chrono24 and stock rows). Luxury's session would mark new weekly rows 'undated' instead of 'verify'; existing ones are relabelled where the note says the page has no date.",
    "why": "Luxury adds about 20 verify rows a week that can never clear, so the site total (312 today, 293 a day earlier) rises while every other dashboard's falls; 155 of Luxury's 238 are liquidity and stock rows."
+  },
+  {
+   "id": "r-prices-via-actions",
+   "title": "Daily share prices fetched on a GitHub runner from Yahoo and committed, while Nasdaq refuses cloud servers",
+   "status": "proposed",
+   "by": "agent",
+   "horizon": "now",
+   "size": "medium",
+   "detail": "A workflow runs once a weekday after the US close on a GitHub runner, downloads daily closes for the symbols the eight dashboards read (about 60) from Yahoo's chart API, writes them to data/prices/<SYM>.csv and commits with [skip ci]. _base.nasdaq_daily reads the committed file when Nasdaq times out, so pages show the last close instead of 17 Dec. About two runner minutes a day, free on the public repo.",
+   "why": "Since 17 Dec 12:10 UTC api.nasdaq.com times out from Railway and from GitHub runners alike (probe 21 Dec); Yahoo answers 429 to Railway but 200 to the GitHub runner, and Stooq now serves a bot-check page. Eight dashboards show prices from 17 Dec and about 120 alerts."
   }
  ],
  "log": [
@@ -1650,6 +1661,21 @@
    "actions": {
     "date": "2026-12-19",
     "minutes": 60,
+    "runs": 11
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "run": "scheduled",
+   "result": "problems",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK. Health: Nasdaq timing out for a fourth day, now from GitHub runners too (about 120 alerts on eight dashboards, saved copies serve); Luxury seven stale; known items elsewhere. Local tests 514 passed. Unsourced rows 290. Token totals collected (17 sessions). Newsletter built, not sent. Signals 67 of 83 wired, 17 crossed.",
+   "fixed": [],
+   "handed": [
+    "session:luxury (weekly log)"
+   ],
+   "actions": {
+    "date": "2026-12-20",
+    "minutes": 69,
     "runs": 11
    }
   }
@@ -3915,6 +3941,35 @@
     "Monday 21 Dec: token totals, verify count, Luxury weekly log; Nasdaq second-source proposal if still down"
    ],
    "asks": [
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback",
+    "approve or skip r-verify-undated (count undated-by-design rows apart from unsourced ones)"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "title": "Nasdaq now refuses GitHub runners too; a proposal to fetch prices there from Yahoo; Options reviewed",
+   "summary": "Nasdaq's quote API has timed out for four days, and today's probes show it times out from GitHub's runners as well as from Railway, so it is refusing cloud servers rather than having an outage. Stooq now serves a bot-check page; Yahoo answers 429 to Railway but 200 to a GitHub runner. A new proposal, r-prices-via-actions, would fetch daily closes there and commit them, so the eight affected dashboards show the latest close instead of 17 Dec. AI Stocks now raises 46 alerts as its saved copies pass three days; about 120 alerts site-wide, while every page still loads (312 of 312 tabs). r-private-signals is dropped after a month unanswered to keep three proposals open. Token totals collected for 17 sessions; unsourced rows are 290. Options, reviewed today, loads all seven tabs; its chains are still the 19 Nov saved copy and its share prices are Nasdaq's.",
+   "review": "options",
+   "verify_rows": 290,
+   "changes": [
+    {
+     "dashboard": "Luxury",
+     "slug": "luxury",
+     "tab": "bags",
+     "what": "Pepsi and Celine Ava resale rows checked",
+     "commit": "f08934b, 2ac4244",
+     "by": "session:luxury"
+    }
+   ],
+   "next": [
+    "Luxury weekly log (asked)"
+   ],
+   "asks": [
+    "approve or skip r-prices-via-actions (share prices fetched daily on a GitHub runner while Nasdaq refuses cloud servers)",
     "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
     "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
     "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
