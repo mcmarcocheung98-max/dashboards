@@ -929,10 +929,91 @@
   {
    "date": "2026-12-14",
    "session": "dev-agent",
-   "input": 4,
-   "cache_write": 636375,
-   "cache_read": 741622,
-   "output": 589,
+   "input": 21,
+   "cache_write": 649808,
+   "cache_read": 7009330,
+   "output": 7137,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-12-14",
+   "session": "luxury",
+   "input": 874747,
+   "cache_write": 463682,
+   "cache_read": 6633446,
+   "output": 81647,
+   "cost_usd": 5.54,
+   "source": "totals",
+   "since": "2026-12-07T08:02"
+  },
+  {
+   "date": "2026-12-15",
+   "session": "dev-agent",
+   "input": 11,
+   "cache_write": 663908,
+   "cache_read": 3614637,
+   "output": 4698,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-12-16",
+   "session": "dev-agent",
+   "input": 9,
+   "cache_write": 676645,
+   "cache_read": 2955818,
+   "output": 3741,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-12-17",
+   "session": "dev-agent",
+   "input": 29,
+   "cache_write": 755201,
+   "cache_read": 10472031,
+   "output": 7220,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-12-18",
+   "session": "dev-agent",
+   "input": 54,
+   "cache_write": 733879,
+   "cache_read": 20170702,
+   "output": 13600,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-12-19",
+   "session": "dev-agent",
+   "input": 20,
+   "cache_write": 747592,
+   "cache_read": 6428085,
+   "output": 4534,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-12-20",
+   "session": "dev-agent",
+   "input": 19,
+   "cache_write": 811995,
+   "cache_read": 6465195,
+   "output": 4357,
+   "lookups": 0,
+   "source": "transcript"
+  },
+  {
+   "date": "2026-12-21",
+   "session": "dev-agent",
+   "input": 15,
+   "cache_write": 825120,
+   "cache_read": 5728890,
+   "output": 4798,
    "lookups": 0,
    "source": "transcript"
   }
@@ -999,7 +1080,7 @@
    "cache_write": 6819550,
    "cache_read": 179080326,
    "output": 381601,
-   "cost_usd": 96.52511983
+   "cost_usd": 96.5251198
   },
   "climate": {
    "id": "session_016qhyE8K2Ta61cxezGrnnSf",
@@ -1076,10 +1157,10 @@
   "ai-stocks": {
    "id": "session_01Hguru3NTcATdNFZJk1KsMC",
    "as_of": "2026-11-28T08:16:22.363771Z",
-   "input": 24,
-   "cache_write": 337706,
-   "cache_read": 4762221,
-   "output": 11483,
+   "input": 1818,
+   "cache_write": 1233274,
+   "cache_read": 41253213,
+   "output": 155702,
    "cost_usd": 21.2381466
   },
   "daily-check": {
@@ -1102,12 +1183,12 @@
   },
   "luxury": {
    "id": "session_01Hguru15vQ5yfAZ9A1uCCyE",
-   "as_of": "2026-12-07T08:02:02.419994Z",
-   "input": 8388541,
-   "cache_write": 9406937,
-   "cache_read": 175102749,
-   "output": 1240415,
-   "cost_usd": 188.487354
+   "as_of": "2026-12-14T08:01:44.679963Z",
+   "input": 9263288,
+   "cache_write": 9870619,
+   "cache_read": 181736195,
+   "output": 1322062,
+   "cost_usd": 194.022947
   },
   "ai-models": {
    "id": "session_01Hguru1tHBCffh5BwqSs3mk",
@@ -1139,5 +1220,5 @@
  },
  "saving_per_lookup": 112958,
  "saving_measured": "2026-10-31",
- "updated": "2026-12-14 07:42 UTC"
+ "updated": "2026-12-21 07:46 UTC"
 }
