@@ -730,3 +730,12 @@ def test_resale_celine_ava_rebag_checked():
     r = R[0]
     assert (r["date"], r["price"], r["kind"]) == ("2024-11-11", "975", "sold")
     assert "verify" not in r["note"]
+
+
+def test_resale_chanel_cf_phia_checked():
+    """PHIA's US check gives caviar 77% of the US tag (68% is all leathers), so the row is $9,009, not £6,180; checked 21 Dec 2026."""
+    R = [r for r in M.rows("resale") if r["item"] == "chanel-cf-medium-caviar" and "phia.com" in r["source"]]
+    assert len(R) == 1
+    r = R[0]
+    assert (r["date"], r["price"], r["currency"], r["kind"]) == ("2026-10-15", "9009", "USD", "asking")
+    assert "verify" not in r["note"]
