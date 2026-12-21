@@ -743,3 +743,11 @@ def test_resale_chanel_cf_phia_checked():
     r = R[0]
     assert (r["date"], r["price"], r["currency"], r["kind"]) == ("2026-10-15", "9009", "USD", "asking")
     assert "verify" not in r["note"]
+
+
+def test_resale_birkin25_reuters_checked():
+    """Reuters (21 Oct 2026) quotes one UK reseller, Lilac Blue: about £24,000 now, about £4,000 below 2022; checked 21 Dec 2026."""
+    R = [r for r in M.rows("resale") if r["item"] == "hermes-birkin25-togo" and r["platform"].startswith("Lilac Blue")]
+    assert {(r["date"], r["price"], r["currency"]) for r in R} == {("2022-03-01", "28000", "GBP"), ("2026-10-21", "24000", "GBP")}
+    assert not any(M._verify(r) for r in R)
+    assert not any("survey" in r["platform"].lower() for r in M.rows("resale"))
