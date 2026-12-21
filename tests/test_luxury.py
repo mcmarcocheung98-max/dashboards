@@ -751,3 +751,12 @@ def test_resale_birkin25_reuters_checked():
     assert {(r["date"], r["price"], r["currency"]) for r in R} == {("2022-03-01", "28000", "GBP"), ("2026-10-21", "24000", "GBP")}
     assert not any(M._verify(r) for r in R)
     assert not any("survey" in r["platform"].lower() for r in M.rows("resale"))
+
+
+def test_resale_daytona_grailr_checked():
+    """Grailr (29 Sep 2026): a steel Daytona 116500LN traded at about $25,000 in early 2020; a guide estimate, not a Chrono24 listing; checked 21 Dec 2026."""
+    R = [r for r in M.rows("resale") if r["item"] == "daytona-126500ln" and "grailr" in r["source"]]
+    assert len(R) == 1
+    r = R[0]
+    assert (r["date"], r["price"], r["currency"], r["platform"]) == ("2020-02-15", "25000", "USD", "Grailr (secondary-market guide)")
+    assert not M._verify(r)
