@@ -760,3 +760,10 @@ def test_resale_daytona_grailr_checked():
     r = R[0]
     assert (r["date"], r["price"], r["currency"], r["platform"]) == ("2020-02-15", "25000", "USD", "Grailr (secondary-market guide)")
     assert not M._verify(r)
+
+
+def test_resale_sub_luxuristhub_removed():
+    """The Jan 2021 Submariner $13,500 rested only on a luxuristhub guide that could not be read or corroborated; removed 22 Dec 2026."""
+    R = [r for r in M.rows("resale") if r["item"] == "sub-126610ln"]
+    assert R and not any("luxuristhub" in r["source"] for r in R)
+    assert not any(r["date"] == "2021-01-15" for r in R)
