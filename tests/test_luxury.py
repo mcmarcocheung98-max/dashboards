@@ -767,3 +767,12 @@ def test_resale_sub_luxuristhub_removed():
     R = [r for r in M.rows("resale") if r["item"] == "sub-126610ln"]
     assert R and not any("luxuristhub" in r["source"] for r in R)
     assert not any(r["date"] == "2021-01-15" for r in R)
+
+
+def test_resale_sub_2022_peak_watchology_checked():
+    """The Watchology (20 Oct 2026): the 126610LN traded at about $18,500 on Chrono24 and Watchfinder by mid-2022; checked 22 Dec 2026."""
+    R = [r for r in M.rows("resale") if r["item"] == "sub-126610ln" and r["price"] == "18500"]
+    assert len(R) == 1
+    r = R[0]
+    assert (r["date"], r["currency"], r["platform"]) == ("2022-06-15", "USD", "Chrono24 / Watchfinder")
+    assert "thewatchology.com" in r["source"] and not M._verify(r)
