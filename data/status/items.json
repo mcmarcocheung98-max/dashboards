@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -1677,6 +1677,19 @@
     "date": "2026-12-20",
     "minutes": 69,
     "runs": 11
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "run": "scheduled",
+   "result": "problems",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK. Health: Nasdaq refusing cloud servers for a fifth day (about 120 alerts on eight dashboards, saved copies serve); seven FRED series and the ECB rate stale on saved copies; known items elsewhere. Local tests 517 passed. Unsourced rows 298. Newsletter built, not sent. Signals 67 of 83 wired, 18 crossed.",
+   "fixed": [],
+   "handed": [],
+   "actions": {
+    "date": "2026-12-21",
+    "minutes": 70,
+    "runs": 14
    }
   }
  ],
@@ -3967,6 +3980,35 @@
    ],
    "next": [
     "Luxury weekly log (asked)"
+   ],
+   "asks": [
+    "approve or skip r-prices-via-actions (share prices fetched daily on a GitHub runner while Nasdaq refuses cloud servers)",
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback",
+    "approve or skip r-verify-undated (count undated-by-design rows apart from unsourced ones)"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "title": "Nasdaq refusal in its fifth day; pages still load; AI Models reviewed",
+   "summary": "Nasdaq's quote API still refuses cloud servers, so about 110 share-price sources on eight dashboards serve copies from 17 Dec and health shows about 120 alerts; every page loads (312 of 312 tabs). The fix waits on r-prices-via-actions. Seven FRED series and the ECB rate are on saved copies too. The board is steady (67 of 83 wired, 18 crossed): VIX 17.0, Hong Kong law and finance headcount now -0.6% on a year. Unsourced rows rose to 298 as Luxury's weekly readings came in undated. AI Models, reviewed today, loads all seven tabs with its sources fresh.",
+   "review": "ai-models",
+   "verify_rows": 298,
+   "changes": [
+    {
+     "dashboard": "Luxury",
+     "slug": "luxury",
+     "tab": "liquidity",
+     "what": "weekly log 21 Dec; Birkin and Daytona resale rows checked",
+     "commit": "d868b6d, 2d63732, 4ace799",
+     "by": "session:luxury"
+    }
+   ],
+   "next": [
+    "Nasdaq: waits on r-prices-via-actions"
    ],
    "asks": [
     "approve or skip r-prices-via-actions (share prices fetched daily on a GitHub runner while Nasdaq refuses cloud servers)",
