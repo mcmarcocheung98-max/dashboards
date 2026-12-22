@@ -776,3 +776,12 @@ def test_resale_sub_2022_peak_watchology_checked():
     r = R[0]
     assert (r["date"], r["currency"], r["platform"]) == ("2022-06-15", "USD", "Chrono24 / Watchfinder")
     assert "thewatchology.com" in r["source"] and not M._verify(r)
+
+
+def test_resale_sub_2025_watchology_checked():
+    """The Watchology (20 Oct 2026): by 2025 the 126610LN had settled to about $13,500 on the secondary market; checked 22 Dec 2026."""
+    R = [r for r in M.rows("resale") if r["item"] == "sub-126610ln" and r["date"] == "2025-06-15"]
+    assert len(R) == 1
+    r = R[0]
+    assert (r["price"], r["currency"], r["platform"]) == ("13500", "USD", "market (The Watchology)")
+    assert "thewatchology.com" in r["source"] and "luxmetrix" not in r["source"] and not M._verify(r)
