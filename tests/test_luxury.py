@@ -785,3 +785,11 @@ def test_resale_sub_2025_watchology_checked():
     r = R[0]
     assert (r["price"], r["currency"], r["platform"]) == ("13500", "USD", "market (The Watchology)")
     assert "thewatchology.com" in r["source"] and "luxmetrix" not in r["source"] and not M._verify(r)
+
+
+def test_resale_sub_dec_2022_dealhound_removed():
+    """The Dec 2022 Submariner $14,500 rested only on a dealhound guide that could not be read or corroborated; removed 23 Dec 2026."""
+    R = [r for r in M.rows("resale") if r["item"] == "sub-126610ln"]
+    assert R and not any("dealhound" in r["source"] for r in R)
+    assert not any(r["date"] == "2022-12-15" for r in R)
+    assert not any(M._verify(r) for r in R)
