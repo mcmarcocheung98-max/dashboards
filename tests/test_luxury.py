@@ -793,3 +793,10 @@ def test_resale_sub_dec_2022_dealhound_removed():
     assert R and not any("dealhound" in r["source"] for r in R)
     assert not any(r["date"] == "2022-12-15" for r in R)
     assert not any(M._verify(r) for r in R)
+
+
+def test_resale_daydate_memory_rows_removed():
+    """The four Day-Date 228238 resale rows entered from memory (2020-2024) could not be confirmed; removed 23 Dec 2026."""
+    R = [r for r in M.rows("resale") if r["item"] == "daydate-228238"]
+    assert R and all(r["date"] >= "2026-01-01" for r in R)
+    assert not any("from memory" in (r.get("note") or "") for r in R)
