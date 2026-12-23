@@ -419,7 +419,11 @@ def nasdaq_daily(sym: str, start: str = "2020-01-01", fetcher=None, assetclass: 
     url = NASDAQ_ANY.format(sym=sym, cls=assetclass, a=pd.Timestamp(start).strftime("%Y-%m-%d"), b=pd.Timestamp.now().strftime("%Y-%m-%d"))
     j = fetcher(url, DAY, headers={"Accept": "application/json, text/plain, */*", "Origin": "https://www.nasdaq.com", "Referer": "https://www.nasdaq.com/"})
     rows = (((j or {}).get("data") or {}).get("tradesTable") or {}).get("rows") or []
-    s = pd.Series({pd.to_datetime(r["date"], format="%m/%d/%Y"): float(str(r["close"]).replace("$", "").replace(",", "")) for r in rows if r.get("close")})
+    rows = [r for r in rows if r.get("close")]
+    # one vectorised date parse (a to_datetime per row cost seconds for 20 symbols of seven years); a repeated date keeps its last row
+    s = pd.Series([float(str(r["close"]).replace("$", "").replace(",", "")) for r in rows],
+                  index=pd.to_datetime([r["date"] for r in rows], format="%m/%d/%Y"), dtype=float)
+    s = s[~s.index.duplicated(keep="last")]
     if len(s) < 20:
         raise ValueError(f"Nasdaq: {len(s)} rows for {sym}")
     return s.sort_index()
