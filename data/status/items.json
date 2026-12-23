@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -626,6 +626,14 @@
    "since": "2026-12-18",
    "title": "Nasdaq's quote API times out from Railway since 17 Dec 12:10 UTC (eight dashboards)",
    "detail": "c8bffba: a timed-out host is left alone for 10 minutes so pages serve saved copies at once; the live check passes again. Prices stay as of 17 Dec morning until Nasdaq answers; watch daily. 19 Dec: still timing out (about 110 Nasdaq sources stale or failing across eight dashboards, 70 alerts), but every page loads from saved copies. If it is still down on Monday 21 Dec, propose a second free price source in _base.nasdaq_daily. 20 Dec: third day, about 110 Nasdaq sources stale or failing; all pages load."
+  },
+  {
+   "id": "aistocks-flaky-1223",
+   "owner": "session:ai-stocks",
+   "status": "waiting",
+   "since": "2026-12-23",
+   "title": "AI Stocks: midterms seed test is flaky (6.5 s against a 5 s bound)",
+   "detail": "Asked to take the slow step off the answer path, not loosen the bound."
   }
  ],
  "roadmap": [
@@ -1690,6 +1698,21 @@
     "date": "2026-12-21",
     "minutes": 70,
     "runs": 14
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "run": "scheduled",
+   "result": "problems",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK. Health: Nasdaq refusing cloud servers for a sixth day (about 115 alerts on eight dashboards, saved copies serve); Luxury FRED fresh again. Local tests: 519 passed, 1 timing test failed and passed on rerun (handed to AI Stocks). Unsourced rows 295. Newsletter built, not sent. Signals 67 of 83 wired, 17 crossed.",
+   "fixed": [],
+   "handed": [
+    "session:ai-stocks (flaky test)"
+   ],
+   "actions": {
+    "date": "2026-12-22",
+    "minutes": 66,
+    "runs": 11
    }
   }
  ],
@@ -4009,6 +4032,36 @@
    ],
    "next": [
     "Nasdaq: waits on r-prices-via-actions"
+   ],
+   "asks": [
+    "approve or skip r-prices-via-actions (share prices fetched daily on a GitHub runner while Nasdaq refuses cloud servers)",
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback",
+    "approve or skip r-verify-undated (count undated-by-design rows apart from unsourced ones)"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "title": "Nasdaq refusal day six; Luxury's FRED back; a flaky AI Stocks test; China vs US Tech reviewed",
+   "summary": "Nasdaq still refuses cloud servers, so about 110 share prices on eight dashboards are from 17 Dec and about 115 alerts stand; every page loads (312 of 312 tabs) and the fix waits on r-prices-via-actions. Luxury's FRED series are fresh again (36 fresh, 1 stale). One AI Stocks test failed on timing (6.5 s against its 5 s bound) and passed on a rerun; handed to its session to make it reliable. The board is steady (67 of 83 wired, 17 crossed; VIX 17.4). Unsourced rows are 295. China vs US Tech, reviewed today, loads all seven tabs; its 22 failing sources are Nasdaq share prices.",
+   "review": "china-us-tech",
+   "verify_rows": 295,
+   "changes": [
+    {
+     "dashboard": "Luxury",
+     "slug": "luxury",
+     "tab": "watches",
+     "what": "Submariner 2022 peak and 2025 resale rows checked",
+     "commit": "f335ae7, 2ae22ee",
+     "by": "session:luxury"
+    }
+   ],
+   "next": [
+    "Nasdaq: waits on r-prices-via-actions",
+    "AI Stocks: flaky test (asked)"
    ],
    "asks": [
     "approve or skip r-prices-via-actions (share prices fetched daily on a GitHub runner while Nasdaq refuses cloud servers)",
