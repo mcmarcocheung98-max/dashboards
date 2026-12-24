@@ -827,3 +827,12 @@ def test_resale_explorer_124270_memory_rows_replaced():
     assert not any(M._verify(r) for r in R)
     bw = [r for r in R if r["date"] == "2026-07-14"]
     assert len(bw) == 1 and float(bw[0]["price"]) == 9250 and bw[0]["currency"] == "USD"
+
+
+def test_resale_gmt_126710blnr_memory_rows_replaced():
+    """The four GMT-Master II 126710BLNR resale rows entered from memory (2020-2025) were replaced by Luxury Bazaar's Feb 2024 market price; 24 Dec 2026."""
+    R = [r for r in M.rows("resale") if r["item"] == "gmt-126710blnr"]
+    assert R and not any("from memory" in (r.get("note") or "") for r in R)
+    assert not any(M._verify(r) for r in R)
+    lb = [r for r in R if r["date"] == "2024-02-15"]
+    assert len(lb) == 1 and float(lb[0]["price"]) == 16800 and lb[0]["currency"] == "USD"
