@@ -818,3 +818,12 @@ def test_resale_dj41_126334_memory_rows_replaced():
     assert not any(M._verify(r) for r in R)
     lb = [r for r in R if r["date"] == "2024-02-15"]
     assert len(lb) == 1 and float(lb[0]["price"]) == 12900 and lb[0]["currency"] == "USD"
+
+
+def test_resale_explorer_124270_memory_rows_replaced():
+    """The four Explorer 124270 resale rows entered from memory (2021-2024) were replaced by Bob's Watches' Jul 2026 pre-owned price; 24 Dec 2026."""
+    R = [r for r in M.rows("resale") if r["item"] == "explorer-124270"]
+    assert R and not any("from memory" in (r.get("note") or "") for r in R)
+    assert not any(M._verify(r) for r in R)
+    bw = [r for r in R if r["date"] == "2026-07-14"]
+    assert len(bw) == 1 and float(bw[0]["price"]) == 9250 and bw[0]["currency"] == "USD"
