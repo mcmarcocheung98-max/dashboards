@@ -809,3 +809,12 @@ def test_resale_daytona_126500ln_memory_rows_removed():
     assert not any(M._verify(r) for r in R)
     lb = [r for r in R if r["date"] == "2024-12-15"]
     assert len(lb) == 1 and float(lb[0]["price"]) == 28000 and lb[0]["currency"] == "USD"
+
+
+def test_resale_dj41_126334_memory_rows_replaced():
+    """The four Datejust 41 126334 resale rows entered from memory (2020-2024) were replaced by Luxury Bazaar's Feb 2024 market price; 24 Dec 2026."""
+    R = [r for r in M.rows("resale") if r["item"] == "dj41-126334"]
+    assert R and not any("from memory" in (r.get("note") or "") for r in R)
+    assert not any(M._verify(r) for r in R)
+    lb = [r for r in R if r["date"] == "2024-02-15"]
+    assert len(lb) == 1 and float(lb[0]["price"]) == 12900 and lb[0]["currency"] == "USD"
