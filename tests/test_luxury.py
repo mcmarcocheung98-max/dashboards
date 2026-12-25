@@ -857,3 +857,11 @@ def test_resale_gmt_126710blro_watchguys_rows_replaced():
     bq = [r for r in R if "bqwatches" in r["source"]]
     assert len(bq) == 6 and all(r["kind"] == "sold" and r["currency"] == "GBP" for r in bq)
     assert max(bq, key=lambda r: float(r["price"]))["date"] == "2022-04-15"
+
+
+def test_resale_birkin25_bagista_row_redated():
+    """The Bagista Birkin 25 Gold Togo ask (£22,499) is confirmed and dated by its listing photos (4 Apr 2023), not Jan 2026; 25 Dec 2026."""
+    R = [r for r in M.rows("resale") if r["item"] == "hermes-birkin25-togo" and "bagista" in (r.get("source") or "")]
+    assert len(R) == 1 and R[0]["date"] == "2023-04-04"
+    assert float(R[0]["price"]) == 22499 and R[0]["currency"] == "GBP" and R[0]["kind"] == "asking"
+    assert not M._verify(R[0])
