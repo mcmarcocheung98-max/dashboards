@@ -836,3 +836,12 @@ def test_resale_gmt_126710blnr_memory_rows_replaced():
     assert not any(M._verify(r) for r in R)
     lb = [r for r in R if r["date"] == "2024-02-15"]
     assert len(lb) == 1 and float(lb[0]["price"]) == 16800 and lb[0]["currency"] == "USD"
+
+
+def test_resale_op41_124300_memory_rows_replaced():
+    """The four Oyster Perpetual 41 124300 resale rows entered from memory (2020-2024) were replaced by WatchTime's Dec 2020 Chrono24 ask; 25 Dec 2026."""
+    R = [r for r in M.rows("resale") if r["item"] == "op41-124300"]
+    assert R and not any("from memory" in (r.get("note") or "") for r in R)
+    assert not any(M._verify(r) for r in R)
+    wt = [r for r in R if r["date"] == "2020-12-18"]
+    assert len(wt) == 1 and float(wt[0]["price"]) == 7513 and wt[0]["currency"] == "USD"
