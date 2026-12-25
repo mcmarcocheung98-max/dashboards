@@ -91,8 +91,10 @@ SYNC_CHECK = """async () => {
   const want = a.c.timeScale().getVisibleRange();
   const after = live.slice(1).map(e => e.c.timeScale().getVisibleRange());
   const day = 86400 * 35;            // monthly series snap to the nearest month
-  // a chart whose data starts after the requested date shows from its first point: that is following too
-  const ok = after.every((x, i) => x && (Math.abs(x.from - want.from) <= day || live[i + 1].times[0] >= want.from - day));
+  // a chart whose data starts after the requested date shows from its first point, and one whose data ends
+  // before it (sparse auction results, say) stops at its last point: both are following too
+  const ok = after.every((x, i) => x && (Math.abs(x.from - want.from) <= day || live[i + 1].times[0] >= want.from - day
+                                         || live[i + 1].times[live[i + 1].times.length - 1] <= want.from + day));
   const iso = t => new Date(t * 1000).toISOString().slice(0, 10);
   return {n: live.length, ok, moved: after.filter((x, i) => x && before[i + 1] && x.from !== before[i + 1].from).length, ...(ok ? {} : {want: iso(want.from), got: after.map(x => x && iso(x.from)), starts: live.slice(1).map(e => iso(e.times[0]))})};
 }"""
