@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -635,6 +635,14 @@
    "title": "AI Stocks: midterms seed test is flaky (6.5 s against a 5 s bound)",
    "detail": "Asked to take the slow step off the answer path, not loosen the bound. Fixed in 1a3ce6d: Nasdaq history dates parsed in one vectorised call in _base (about 45,000 per-row parses before); 10 of 10 runs pass.",
    "done": "2026-12-24"
+  },
+  {
+   "id": "luxury-sync-1225",
+   "owner": "session:luxury",
+   "status": "waiting",
+   "since": "2026-12-25",
+   "title": "Luxury: one liquidity chart ends 12 Mar 2026, so the synced date axis cannot follow (live-check problem)",
+   "detail": "Asked to find the series and note or restore it."
   }
  ],
  "roadmap": [
@@ -1727,6 +1735,21 @@
     "date": "2026-12-23",
     "minutes": 61,
     "runs": 12
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "run": "scheduled",
+   "result": "problems",
+   "summary": "Live check: 312 of 312 tabs loaded; one problem: Luxury liquidity's synced date axis (a series ends 12 Mar 2026). Health: Nasdaq refusing cloud servers for an eighth day (about 115 alerts, saved copies serve); known items elsewhere. Local tests 526 passed. Unsourced rows 275. Newsletter built, not sent. Signals 67 of 83 wired, 18 crossed.",
+   "fixed": [],
+   "handed": [
+    "session:luxury (liquidity sync)"
+   ],
+   "actions": {
+    "date": "2026-12-24",
+    "minutes": 52,
+    "runs": 11
    }
   }
  ],
@@ -4112,6 +4135,36 @@
     }
    ],
    "next": [
+    "Nasdaq: waits on r-prices-via-actions"
+   ],
+   "asks": [
+    "approve or skip r-prices-via-actions (share prices fetched daily on a GitHub runner while Nasdaq refuses cloud servers)",
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback",
+    "approve or skip r-verify-undated (count undated-by-design rows apart from unsourced ones)"
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "title": "Nasdaq refusal day eight; a Luxury chart ends in March; VIX 14.8; Prediction Markets reviewed",
+   "summary": "Nasdaq still refuses cloud servers, so about 110 share prices on eight dashboards are from 17 Dec; every page loads and the fix waits on r-prices-via-actions. The live check flagged one problem: on Luxury's liquidity tab one chart's series ends on 12 Mar 2026, so the synced date axis cannot follow it to May; handed to its session, which removed several from-memory resale rows this week. VIX fell to 14.8. Unsourced rows are 275 as Luxury replaced its Explorer and Batman from-memory rows with dated Chrono24 readings. Prediction Markets, reviewed today, loads all six tabs with its sources fresh on Polymarket's data API.",
+   "review": "prediction-markets",
+   "verify_rows": 275,
+   "changes": [
+    {
+     "dashboard": "Luxury",
+     "slug": "luxury",
+     "tab": "watches",
+     "what": "Explorer and Batman from-memory resale rows replaced with dated readings",
+     "commit": "81f74a7, d52885a",
+     "by": "session:luxury"
+    }
+   ],
+   "next": [
+    "Luxury: liquidity chart sync (asked)",
     "Nasdaq: waits on r-prices-via-actions"
    ],
    "asks": [
