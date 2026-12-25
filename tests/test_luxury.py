@@ -845,3 +845,15 @@ def test_resale_op41_124300_memory_rows_replaced():
     assert not any(M._verify(r) for r in R)
     wt = [r for r in R if r["date"] == "2020-12-18"]
     assert len(wt) == 1 and float(wt[0]["price"]) == 7513 and wt[0]["currency"] == "USD"
+
+
+def test_resale_gmt_126710blro_watchguys_rows_replaced():
+    """The five undated WatchGuys 126710BLRO resale rows (2020-2025) were replaced by WatchTime's Dec 2020 Chrono24 ask and BQ Watches' sales index; 25 Dec 2026."""
+    R = [r for r in M.rows("resale") if r["item"] == "gmt-126710blro"]
+    assert R and not any("watchguys" in (r.get("source") or "") for r in R)
+    assert not any(M._verify(r) for r in R)
+    wt = [r for r in R if r["date"] == "2020-12-18"]
+    assert len(wt) == 1 and float(wt[0]["price"]) == 18584 and wt[0]["currency"] == "USD"
+    bq = [r for r in R if "bqwatches" in r["source"]]
+    assert len(bq) == 6 and all(r["kind"] == "sold" and r["currency"] == "GBP" for r in bq)
+    assert max(bq, key=lambda r: float(r["price"]))["date"] == "2022-04-15"
