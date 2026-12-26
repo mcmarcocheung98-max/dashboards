@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -639,10 +639,11 @@
   {
    "id": "luxury-sync-1225",
    "owner": "session:luxury",
-   "status": "waiting",
+   "status": "done",
    "since": "2026-12-25",
    "title": "Luxury: one liquidity chart ends 12 Mar 2026, so the synced date axis cannot follow (live-check problem)",
-   "detail": "Asked to find the series and note or restore it."
+   "detail": "Asked to find the series and note or restore it. Fixed in f9db0fa: the Daytona auction series ends at its latest result (12 Mar 2026); the smoke sync check now accepts a chart that ends before the requested date.",
+   "done": "2026-12-26"
   }
  ],
  "roadmap": [
@@ -1750,6 +1751,19 @@
     "date": "2026-12-24",
     "minutes": 52,
     "runs": 11
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "run": "scheduled",
+   "result": "problems",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK. Health: Nasdaq refusing cloud servers for a ninth day (about 115 alerts on eight dashboards, saved copies serve); known items elsewhere. Unsourced rows 265. Newsletter built, not sent. Signals 67 of 83 wired, 17 crossed.",
+   "fixed": [],
+   "handed": [],
+   "actions": {
+    "date": "2026-12-25",
+    "minutes": 54,
+    "runs": 12
    }
   }
  ],
@@ -4165,6 +4179,43 @@
    ],
    "next": [
     "Luxury: liquidity chart sync (asked)",
+    "Nasdaq: waits on r-prices-via-actions"
+   ],
+   "asks": [
+    "approve or skip r-prices-via-actions (share prices fetched daily on a GitHub runner while Nasdaq refuses cloud servers)",
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback",
+    "approve or skip r-verify-undated (count undated-by-design rows apart from unsourced ones)"
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "title": "Nasdaq refusal day nine; live check clean again; Demographics reviewed",
+   "summary": "Nasdaq still refuses cloud servers, so about 110 share prices on eight dashboards are from 17 Dec; every page loads (312 of 312 tabs, all tabs OK) and the fix waits on r-prices-via-actions. Yesterday's Luxury sync problem was the Daytona auction series ending at its latest result in March, not missing rows; the check now accepts that (f9db0fa). Luxury replaced its Pepsi from-memory rows and re-dated a Birkin price, so unsourced rows are 265. The board is steady (67 of 83 wired, 17 crossed). Demographics, reviewed today, loads all its tabs with no failing sources.",
+   "review": "demographics",
+   "verify_rows": 265,
+   "changes": [
+    {
+     "dashboard": "Site",
+     "slug": "status",
+     "tab": "-",
+     "what": "smoke sync check accepts a chart that ends before the requested date",
+     "commit": "f9db0fa",
+     "by": "session:luxury"
+    },
+    {
+     "dashboard": "Luxury",
+     "slug": "luxury",
+     "tab": "watches",
+     "what": "Pepsi from-memory rows replaced; Birkin 25 Bagista row re-dated",
+     "commit": "898650d, b4b3c06",
+     "by": "session:luxury"
+    }
+   ],
+   "next": [
     "Nasdaq: waits on r-prices-via-actions"
    ],
    "asks": [
