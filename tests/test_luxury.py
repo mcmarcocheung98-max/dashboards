@@ -301,7 +301,7 @@ def test_payloads_readings_and_signals(mocked):
     assert by["sub-126610ln"]["stock"]["status"] == "retailer only (waitlist)" and by["celine-ava-triomphe"]["stock"]["status"] == "out of stock online" and by["celine-ava-triomphe"]["stock"]["verify"]
     assert {r["platform"] for r in by["sub-126610ln"]["resale_stock"]} == {"Chrono24"} and by["sub-126610ln"]["resale_stock"][0]["count"] > 0   # the newest weekly Chrono24 row, whatever it reads
     assert len(W["items"]) == 8 and len(G["items"]) == 5 and "calendar" in G and G["retail_rise"]["brand"]
-    assert len(O["rolex_premium"]) > 24 and len(G["ratio"]) >= 3, "the committed points must give both baskets a monthly history (the bag basket starts in 2026: three of its five bags have no earlier resale record)"
+    assert len(O["rolex_premium"]) > 24 and len(G["ratio"]) >= 1, "the committed points must give both baskets a monthly history (the bag basket starts in autumn 2026: three of its five bags have no earlier resale record, and since 26 Dec 2026 the Alma BB Bagista ask is dated 2021, not the guessed Jun 2025 that kept it in the basket until late 2026)"
     assert R["sp500_source"].startswith("FRED (downloaded 20") and R["sources"]["cpi_us"].startswith("FRED (downloaded 20") and R["cpi_uk_source"].startswith("FRED") and R["rows"] and all(r["net"] <= r["gross"] for r in R["rows"])
     assert M.BACKGROUND == [M.fill_context, M.EBAY.fill]
     assert H["watch"]["score"] is not None and H["bag"]["score"] is not None and H["score"] is not None and F["fees"]
@@ -688,12 +688,12 @@ def test_auction_sales_christies_geneva_checked():
 
 
 def test_resale_alma_bb_stockx_checked():
-    """Alma BB resale rows read 19 Dec 2026: StockX's last sale replaces the undated $2,200 (its 12-month low); Rebag and Bagista stay open."""
+    """Alma BB resale rows read 19 Dec 2026: StockX's last sale replaces the undated $2,200 (its 12-month low); Rebag stays open (Bagista cleared 26 Dec 2026)."""
     R = [r for r in M.rows("resale") if r["item"] == "lv-alma-bb-mono"]
     sx = [r for r in R if r["platform"] == "StockX"]
     assert len(sx) == 1 and (sx[0]["date"], sx[0]["price"], sx[0]["kind"]) == ("2026-12-19", "2400", "sold") and not M._verify(sx[0])
     assert "$2,200-$2,786" in sx[0]["note"]
-    assert all(M._verify(r) for r in R if r["platform"] in ("Rebag", "Bagista (UK)"))
+    assert all(M._verify(r) for r in R if r["platform"] == "Rebag")
 
 
 def test_resale_le57_stockx_checked():
@@ -864,4 +864,13 @@ def test_resale_birkin25_bagista_row_redated():
     R = [r for r in M.rows("resale") if r["item"] == "hermes-birkin25-togo" and "bagista" in (r.get("source") or "")]
     assert len(R) == 1 and R[0]["date"] == "2023-04-04"
     assert float(R[0]["price"]) == 22499 and R[0]["currency"] == "GBP" and R[0]["kind"] == "asking"
+    assert not M._verify(R[0])
+
+
+def test_resale_alma_bb_bagista_row_redated():
+    """The Bagista Alma BB Monogram ask (£925) is confirmed, graded pre-owned and dated by its listing photos (19 Apr 2021), not Jun 2025; 26 Dec 2026."""
+    R = [r for r in M.rows("resale") if r["item"] == "lv-alma-bb-mono" and "bagista" in (r.get("source") or "")]
+    assert len(R) == 1 and R[0]["date"] == "2021-04-19"
+    assert float(R[0]["price"]) == 925 and R[0]["currency"] == "GBP" and R[0]["kind"] == "asking"
+    assert R[0]["condition"] == "very good"
     assert not M._verify(R[0])
