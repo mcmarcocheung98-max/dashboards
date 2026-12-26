@@ -885,3 +885,10 @@ def test_resale_alma_bb_rebag_replaced():
     assert r["source"].startswith("https://shop.rebag.com/") and "walmart" not in r["source"]
     assert not M._verify(r)
     assert not any(M._verify(x) for x in M.rows("resale") if x["item"] == "lv-alma-bb-mono")
+
+
+def test_retail_explorer_124270_2024_step_added():
+    """The Jan 2024 UK round took the Explorer 124270 from £6,100 to £6,300 (Luxe Watches, TWD); the £6,600 row keeps verify date; 26 Dec 2026."""
+    R = sorted((r for r in M.rows("retail") if r["item"] == "explorer-124270"), key=lambda r: r["date"])
+    assert [(r["date"], float(r["price"])) for r in R] == [("2023-01-01", 6100), ("2024-01-01", 6300), ("2026-01-01", 6600)]
+    assert not M._verify(R[1]) and "verify date" in R[2]["note"] and "£6,300" in R[2]["note"]
