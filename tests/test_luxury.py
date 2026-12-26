@@ -688,12 +688,12 @@ def test_auction_sales_christies_geneva_checked():
 
 
 def test_resale_alma_bb_stockx_checked():
-    """Alma BB resale rows read 19 Dec 2026: StockX's last sale replaces the undated $2,200 (its 12-month low); Rebag stays open (Bagista cleared 26 Dec 2026)."""
+    """Alma BB resale rows read 19 Dec 2026: StockX's last sale replaces the undated $2,200 (its 12-month low); Rebag and Bagista cleared 26 Dec 2026)."""
     R = [r for r in M.rows("resale") if r["item"] == "lv-alma-bb-mono"]
     sx = [r for r in R if r["platform"] == "StockX"]
     assert len(sx) == 1 and (sx[0]["date"], sx[0]["price"], sx[0]["kind"]) == ("2026-12-19", "2400", "sold") and not M._verify(sx[0])
     assert "$2,200-$2,786" in sx[0]["note"]
-    assert all(M._verify(r) for r in R if r["platform"] == "Rebag")
+    assert not any(M._verify(r) for r in R if r["platform"] == "Rebag")
 
 
 def test_resale_le57_stockx_checked():
@@ -874,3 +874,14 @@ def test_resale_alma_bb_bagista_row_redated():
     assert float(R[0]["price"]) == 925 and R[0]["currency"] == "GBP" and R[0]["kind"] == "asking"
     assert R[0]["condition"] == "very good"
     assert not M._verify(R[0])
+
+
+def test_resale_alma_bb_rebag_replaced():
+    """The aggregator-only Rebag Alma BB ask ($1,620, Nov 2026) is replaced by Rebag's own sold page ($1,585), dated by its listing photos (13 Nov 2025); 26 Dec 2026."""
+    R = [r for r in M.rows("resale") if r["item"] == "lv-alma-bb-mono" and r["platform"] == "Rebag"]
+    assert len(R) == 1
+    r = R[0]
+    assert (r["date"], r["price"], r["currency"], r["kind"]) == ("2025-11-13", "1585", "USD", "sold")
+    assert r["source"].startswith("https://shop.rebag.com/") and "walmart" not in r["source"]
+    assert not M._verify(r)
+    assert not any(M._verify(x) for x in M.rows("resale") if x["item"] == "lv-alma-bb-mono")
