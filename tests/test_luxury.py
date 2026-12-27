@@ -911,3 +911,11 @@ def test_auctions_gmt_126710blro_sothebys_lot_identified():
     assert (r["date"], r["lot"], r["price"], r["currency"], r["est_low"], r["est_high"]) == ("2024-06-05", "105", "21600", "USD", "15000", "25000")
     assert r["source"].endswith("/2024/important-watches/reference-126710blro-gmt-master-ii-pepsi-a-2")
     assert not M._verify(r)
+
+
+def test_auctions_gmt_126710blro_christies_rows_sourced():
+    """The unsourced Christie's Nov 2021 Pepsi row (verify since 15 Dec) is removed and replaced by two lots on Christie's own lot pages; 27 Dec 2026."""
+    R = sorted((r for r in M.rows("auctions") if r["item"] == "gmt-126710blro" and r["house"] == "Christie's"), key=lambda r: r["date"])
+    assert [(r["date"], r["lot"], r["price"], r["currency"]) for r in R] == [("2022-05-09", "7", "30240", "CHF"), ("2022-11-07", "8", "21420", "CHF")]
+    assert [r["source"] for r in R] == ["https://www.christies.com.cn/lot/lot-6367437", "https://www.christies.com.cn/lot/lot-6394517"]
+    assert all(not M._verify(r) and r["basis"] == "with premium" and r["sold"] == "yes" for r in R)
