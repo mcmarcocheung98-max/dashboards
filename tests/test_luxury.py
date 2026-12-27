@@ -901,3 +901,13 @@ def test_items_alma_bb_code_confirmed():
     r = next(x for x in csv.DictReader(io.StringIO("".join(lines))) if x["id"] == "lv-alma-bb-mono")
     assert r["reference"] == "M46990" and "M53152" in r["note"] and "read 27 Dec 2026" in r["note"]
     assert r["note"].rstrip().endswith("verify date")
+
+
+def test_auctions_gmt_126710blro_sothebys_lot_identified():
+    """Sotheby's editorial (22 Apr 2026) links its June 2024 $21,600 Pepsi to lot 105 of Important Watches 2024 (closed 5 June), so the row is re-dated and verify cleared; 27 Dec 2026."""
+    R = [r for r in M.rows("auctions") if r["item"] == "gmt-126710blro" and r["house"] == "Sotheby's"]
+    assert len(R) == 1
+    r = R[0]
+    assert (r["date"], r["lot"], r["price"], r["currency"], r["est_low"], r["est_high"]) == ("2024-06-05", "105", "21600", "USD", "15000", "25000")
+    assert r["source"].endswith("/2024/important-watches/reference-126710blro-gmt-master-ii-pepsi-a-2")
+    assert not M._verify(r)
