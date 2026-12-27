@@ -892,3 +892,12 @@ def test_retail_explorer_124270_2024_step_added():
     R = sorted((r for r in M.rows("retail") if r["item"] == "explorer-124270"), key=lambda r: r["date"])
     assert [(r["date"], float(r["price"])) for r in R] == [("2023-01-01", 6100), ("2024-01-01", 6300), ("2026-01-01", 6600)]
     assert not M._verify(R[1]) and "verify date" in R[2]["note"] and "£6,300" in R[2]["note"]
+
+
+def test_items_alma_bb_code_confirmed():
+    """LV's own M53152 page now shows the Alma BB Monogram as M46990, so the code link is sourced; the switch date stays verify date; 27 Dec 2026."""
+    import csv, io
+    lines = [l for l in open("data/luxury/items.csv", encoding="utf-8") if not l.startswith("#")]
+    r = next(x for x in csv.DictReader(io.StringIO("".join(lines))) if x["id"] == "lv-alma-bb-mono")
+    assert r["reference"] == "M46990" and "M53152" in r["note"] and "read 27 Dec 2026" in r["note"]
+    assert r["note"].rstrip().endswith("verify date")
