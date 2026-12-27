@@ -107,7 +107,7 @@ Signals (`data/signals/watchlist.json`, approved by the owner on 7 Nov 2026): `r
 - **VAT and import duty.** Goods sent into Great Britain from abroad attract import VAT at 20% on the full value and, above £135 a consignment, customs duty at the tariff rate (leather bags about 2%, EU-origin 0%; mechanical watches a small per-item rate), second-hand from a private seller included ([gov.uk](https://www.gov.uk/goods-sent-from-abroad/tax-and-duty)). A US-platform price in GBP here is before any of that.
 - **Authentication and fees.** The ROI deducts the seller's commission only; buyer-side fees, shipping, insurance, servicing and a buyout house's margin are left out, so a buyout offer will be below the "net" shown.
 - **Aggregated series.** A platform's yearly average across sizes and ages (SACLÀB's Chanel series) is kept in `indices.csv`, not as a resale point; a derived resale row (a published ratio times the list price) says so in its note.
-- **Predecessor references.** The Daytona 126500LN's rows before March 2023 are the 116500LN it replaced; the Alma BB's rows before 2024 are the earlier code M53152 of the same bag.
+- **Predecessor references.** The Daytona 126500LN's rows before March 2023 are the 116500LN it replaced; the Alma BB's rows before 2024 are the earlier code M53152 of the same bag (confirmed 27 Dec 2026: Louis Vuitton's M53152 page now shows the bag as M46990; the switch date is not published, so `items.csv` keeps verify date).
 
 ## Hand-entered rows marked `verify`
 
