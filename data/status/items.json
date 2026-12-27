@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -1764,6 +1764,19 @@
     "date": "2026-12-25",
     "minutes": 54,
     "runs": 12
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "run": "scheduled",
+   "result": "problems",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK. Health: Nasdaq refusing cloud servers for a tenth day (about 115 alerts on eight dashboards, saved copies serve); known items elsewhere. Local tests 532 passed. Unsourced rows 263. Newsletter built, not sent. Signals 67 of 83 wired, 17 crossed.",
+   "fixed": [],
+   "handed": [],
+   "actions": {
+    "date": "2026-12-26",
+    "minutes": 51,
+    "runs": 11
    }
   }
  ],
@@ -4217,6 +4230,36 @@
    ],
    "next": [
     "Nasdaq: waits on r-prices-via-actions"
+   ],
+   "asks": [
+    "approve or skip r-prices-via-actions (share prices fetched daily on a GitHub runner while Nasdaq refuses cloud servers)",
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback",
+    "approve or skip r-verify-undated (count undated-by-design rows apart from unsourced ones)"
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "title": "Nasdaq refusal day ten; all tabs OK; BTC Cycles reviewed",
+   "summary": "Nasdaq still refuses cloud servers, so about 110 share prices on eight dashboards are from 17 Dec; every page loads (312 of 312 tabs, all tabs OK) and the fix waits on r-prices-via-actions. Luxury re-dated an Alma BB resale ask and added the Explorer's January 2024 retail step; unsourced rows are 263. The board is steady (67 of 83 wired, 17 crossed; VIX 14.8). BTC Cycles, reviewed today, loads all its tabs; its five failing sources are the known Coin Metrics and Fear & Greed hosts plus Strategy's holdings, which wait on the owner's 8-K rows.",
+   "review": "btc-cycles",
+   "verify_rows": 263,
+   "changes": [
+    {
+     "dashboard": "Luxury",
+     "slug": "luxury",
+     "tab": "bags, watches",
+     "what": "Alma BB Rebag row replaced; Explorer Jan 2024 retail step added",
+     "commit": "6936714, dc3c7f7",
+     "by": "session:luxury"
+    }
+   ],
+   "next": [
+    "Nasdaq: waits on r-prices-via-actions",
+    "r-verify-undated and r-climate-disasters reach 14 days unanswered on 29 Dec"
    ],
    "asks": [
     "approve or skip r-prices-via-actions (share prices fetched daily on a GitHub runner while Nasdaq refuses cloud servers)",
