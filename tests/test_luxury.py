@@ -935,3 +935,12 @@ def test_auctions_birkin25_christies_unsourced_rows_removed():
     R = [r for r in M.rows("auctions") if r["item"] == "hermes-birkin25-togo"]
     assert not [r for r in R if "28660" in r["sale"]] and not [r for r in R if r["house"] == "Christie's"]
     assert {r["house"] for r in R} == {"Bonhams"} and len(R) >= 3
+
+
+def test_auctions_daytona_bonhams_lot_sourced():
+    """The Bonhams Knightsbridge 22 May 2024 Daytona row (verify lot since 15 Dec, no lot page found) is removed and replaced by Bonhams Hong Kong lot 803 (sale 30004) from its own lot page; 28 Dec 2026."""
+    R = [r for r in M.rows("auctions") if r["item"] == "daytona-126500ln" and r["house"] == "Bonhams"]
+    assert not [r for r in R if r["date"] == "2024-05-22" or "worldart" in r["source"]]
+    r = next(x for x in R if x["date"] == "2024-11-29")
+    assert (r["lot"], r["price"], r["currency"], r["basis"], r["sold"], r["est_low"]) == ("803", "179200", "HKD", "with premium", "yes", "")
+    assert r["source"].startswith("https://www.bonhams.com/auction/30004/lot/803/") and not M._verify(r)
