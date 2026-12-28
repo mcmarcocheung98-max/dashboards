@@ -318,7 +318,8 @@ def test_payloads_readings_and_signals(mocked):
     assert sig["retail_rise"]["crossed"] == (sig["retail_rise"]["value"] is not None and sig["retail_rise"]["value"] > 10)
     assert sig["heat"]["crossed"] == (sig["heat"]["value"] > 1.5 or sig["heat"]["value"] < -1)
     assert "liquidity" in sig and isinstance(sig["liquidity"]["crossed"], bool) and "sell-through" in sig["liquidity"]["note"]
-    assert {"liquidity_watch", "liquidity_bag"} <= set(r) and L["liquidity"]["watch"]["n_components"] >= 2 and L["liquidity"]["bands"]
+    assert "liquidity_watch" in set(r) and L["liquidity"]["watch"]["n_components"] >= 2 and L["liquidity"]["bands"]
+    assert ("liquidity_bag" in set(r)) == (L["liquidity"]["bag"]["n_components"] >= 2)   # bags lost their only sell-through sale with the unsourced Christie's 2020 lots (28 Dec 2026)
 
 
 def test_signal_tests_at_the_edges(monkeypatch):
@@ -927,3 +928,10 @@ def test_auctions_gmt_126710blnr_christies_rows_sourced():
     assert [(r["date"], r["lot"], r["price"], r["currency"]) for r in R] == [("2024-06-10", "2", "13860", "USD"), ("2026-05-12", "208", "15240", "CHF"), ("2026-06-12", "5", "17780", "USD")]
     assert all(r["source"].startswith("https://www.christies.com.cn/") and "/lot/lot-" in r["source"] for r in R)
     assert all(not M._verify(r) and r["basis"] == "with premium" and r["sold"] == "yes" and not r["est_low"] for r in R)
+
+
+def test_auctions_birkin25_christies_unsourced_rows_removed():
+    """The three Christie's Hong Kong Nov 2020 Birkin 25 rows (sale 28660, verify since 16 Dec, no lot page found) are removed under the one-week rule; 28 Dec 2026."""
+    R = [r for r in M.rows("auctions") if r["item"] == "hermes-birkin25-togo"]
+    assert not [r for r in R if "28660" in r["sale"]] and not [r for r in R if r["house"] == "Christie's"]
+    assert {r["house"] for r in R} == {"Bonhams"} and len(R) >= 3
