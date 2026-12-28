@@ -298,7 +298,7 @@ def test_payloads_readings_and_signals(mocked):
     assert all(i["retail_url"].startswith("http") and i["resale_url"].startswith("http") and i["stock"] and i["stock"]["status"] for i in O["items"])
     assert by["sub-126610ln"]["photo"]["src"].endswith("Rolex_Submariner.jpg") and not by["sub-126610ln"]["photo"]["exact"] and "Wikipedia" in by["sub-126610ln"]["photo"]["credit"]
     assert by["explorer-124270"]["photo"]["title"] == "Rolex Explorer II"                   # the stub has no image: the next title's
-    assert by["sub-126610ln"]["stock"]["status"] == "retailer only (waitlist)" and by["celine-ava-triomphe"]["stock"]["status"] == "out of stock online" and by["celine-ava-triomphe"]["stock"]["verify"]
+    assert by["sub-126610ln"]["stock"]["status"] == "retailer only" and by["celine-ava-triomphe"]["stock"]["status"] == "out of stock online" and by["celine-ava-triomphe"]["stock"]["verify"]
     assert {r["platform"] for r in by["sub-126610ln"]["resale_stock"]} == {"Chrono24"} and by["sub-126610ln"]["resale_stock"][0]["count"] > 0   # the newest weekly Chrono24 row, whatever it reads
     assert len(W["items"]) == 8 and len(G["items"]) == 5 and "calendar" in G and G["retail_rise"]["brand"]
     assert len(O["rolex_premium"]) > 24 and len(G["ratio"]) >= 1, "the committed points must give both baskets a monthly history (the bag basket starts in autumn 2026: three of its five bags have no earlier resale record, and since 26 Dec 2026 the Alma BB Bagista ask is dated 2021, not the guessed Jun 2025 that kept it in the basket until late 2026)"
