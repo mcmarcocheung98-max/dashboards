@@ -919,3 +919,11 @@ def test_auctions_gmt_126710blro_christies_rows_sourced():
     assert [(r["date"], r["lot"], r["price"], r["currency"]) for r in R] == [("2022-05-09", "7", "30240", "CHF"), ("2022-11-07", "8", "21420", "CHF")]
     assert [r["source"] for r in R] == ["https://www.christies.com.cn/lot/lot-6367437", "https://www.christies.com.cn/lot/lot-6394517"]
     assert all(not M._verify(r) and r["basis"] == "with premium" and r["sold"] == "yes" for r in R)
+
+
+def test_auctions_gmt_126710blnr_christies_rows_sourced():
+    """The unsourced Christie's Nov 2021 Batman row (verify since 15 Dec) is removed and replaced by three lots on Christie's own lot pages; 28 Dec 2026."""
+    R = sorted((r for r in M.rows("auctions") if r["item"] == "gmt-126710blnr" and r["house"] == "Christie's"), key=lambda r: r["date"])
+    assert [(r["date"], r["lot"], r["price"], r["currency"]) for r in R] == [("2024-06-10", "2", "13860", "USD"), ("2026-05-12", "208", "15240", "CHF"), ("2026-06-12", "5", "17780", "USD")]
+    assert all(r["source"].startswith("https://www.christies.com.cn/") and "/lot/lot-" in r["source"] for r in R)
+    assert all(not M._verify(r) and r["basis"] == "with premium" and r["sold"] == "yes" and not r["est_low"] for r in R)
