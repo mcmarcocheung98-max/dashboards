@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -644,6 +644,14 @@
    "title": "Luxury: one liquidity chart ends 12 Mar 2026, so the synced date axis cannot follow (live-check problem)",
    "detail": "Asked to find the series and note or restore it. Fixed in f9db0fa: the Daytona auction series ends at its latest result (12 Mar 2026); the smoke sync check now accepts a chart that ends before the requested date.",
    "done": "2026-12-26"
+  },
+  {
+   "id": "luxury-weekly-1228",
+   "owner": "session:luxury",
+   "status": "waiting",
+   "since": "2026-12-28",
+   "title": "Luxury weekly liquidity log, 28 Dec",
+   "detail": "Briefed per AGENT.md 5a; also keep clearing its 187 verify rows."
   }
  ],
  "roadmap": [
@@ -1776,6 +1784,21 @@
    "actions": {
     "date": "2026-12-26",
     "minutes": 51,
+    "runs": 11
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "run": "scheduled",
+   "result": "problems",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK. Health: Nasdaq refusing cloud servers for an eleventh day (about 115 alerts on eight dashboards, saved copies serve); NOAA's two CO2 files stale on saved copies; known items elsewhere. Local tests 535 passed. Unsourced rows 261. Newsletter built, not sent. Signals 67 of 83 wired after the live check (66 at 07:40), 17 crossed. Token totals collected for three sessions.",
+   "fixed": [],
+   "handed": [
+    "session:luxury (weekly log)"
+   ],
+   "actions": {
+    "date": "2026-12-27",
+    "minutes": 54,
     "runs": 11
    }
   }
@@ -4260,6 +4283,37 @@
    "next": [
     "Nasdaq: waits on r-prices-via-actions",
     "r-verify-undated and r-climate-disasters reach 14 days unanswered on 29 Dec"
+   ],
+   "asks": [
+    "approve or skip r-prices-via-actions (share prices fetched daily on a GitHub runner while Nasdaq refuses cloud servers)",
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback",
+    "approve or skip r-verify-undated (count undated-by-design rows apart from unsourced ones)"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "title": "Nasdaq refusal day eleven; all tabs OK; weekly logs; Pokémon reviewed",
+   "summary": "Nasdaq still refuses cloud servers, so about 110 share prices on eight dashboards are from 17 Dec; every page loads (312 of 312 tabs, all tabs OK) and the fix waits on r-prices-via-actions. The 07:40 board read showed Space's launch-cost signal empty after a restart (its kept reading had passed 36 hours); after the live check rebuilt the tab it read $1,500/kg again, so 67 of 83 are wired. Unsourced rows are 261, 187 of them Luxury's; Luxury is briefed for its weekly log. Token totals were collected for Luxury, AI Stocks and Debt & Rates. Pokémon, reviewed today, loads all its tabs; its three stale sources are PriceCharting pages on saved copies.",
+   "review": "pokemon-cards",
+   "verify_rows": 261,
+   "changes": [
+    {
+     "dashboard": "Luxury",
+     "slug": "luxury",
+     "tab": "auctions",
+     "what": "Sotheby's and Christie's Pepsi lots sourced",
+     "commit": "109d721, 0901e01",
+     "by": "session:luxury"
+    }
+   ],
+   "next": [
+    "Luxury: weekly log (asked)",
+    "Nasdaq: waits on r-prices-via-actions",
+    "Drop r-verify-undated and r-climate-disasters tomorrow if unanswered"
    ],
    "asks": [
     "approve or skip r-prices-via-actions (share prices fetched daily on a GitHub runner while Nasdaq refuses cloud servers)",
