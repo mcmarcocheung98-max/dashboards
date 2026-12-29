@@ -934,7 +934,7 @@ def test_auctions_birkin25_christies_unsourced_rows_removed():
     """The three Christie's Hong Kong Nov 2020 Birkin 25 rows (sale 28660, verify since 16 Dec, no lot page found) are removed under the one-week rule; 28 Dec 2026."""
     R = [r for r in M.rows("auctions") if r["item"] == "hermes-birkin25-togo"]
     assert not [r for r in R if "28660" in r["sale"]] and not [r for r in R if r["house"] == "Christie's"]
-    assert {r["house"] for r in R} == {"Bonhams"} and len(R) >= 3
+    assert {r["house"] for r in R} == {"Bonhams"} and len(R) >= 2
 
 
 def test_auctions_daytona_bonhams_lot_sourced():
@@ -944,3 +944,10 @@ def test_auctions_daytona_bonhams_lot_sourced():
     r = next(x for x in R if x["date"] == "2024-11-29")
     assert (r["lot"], r["price"], r["currency"], r["basis"], r["sold"], r["est_low"]) == ("803", "179200", "HKD", "with premium", "yes", "")
     assert r["source"].startswith("https://www.bonhams.com/auction/30004/lot/803/") and not M._verify(r)
+
+
+def test_auctions_birkin25_bonhams_lot_1208_removed():
+    """Bonhams Hong Kong lot 1208 (sale 31189, verify since 16 Dec, no lot page found) is removed under the one-week rule; 29 Dec 2026."""
+    R = [r for r in M.rows("auctions") if r["item"] == "hermes-birkin25-togo"]
+    assert not [r for r in R if "31189" in r["sale"] and r["lot"] == "1208"]
+    assert R and all(not M._verify(r) and r["source"].startswith("https://www.bonhams.com/") for r in R)
