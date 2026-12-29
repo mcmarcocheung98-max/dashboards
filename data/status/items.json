@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -648,10 +648,11 @@
   {
    "id": "luxury-weekly-1228",
    "owner": "session:luxury",
-   "status": "waiting",
+   "status": "done",
    "since": "2026-12-28",
    "title": "Luxury weekly liquidity log, 28 Dec",
-   "detail": "Briefed per AGENT.md 5a; also keep clearing its 187 verify rows."
+   "detail": "Briefed per AGENT.md 5a; also keep clearing its 187 verify rows.",
+   "done": "2026-12-28"
   }
  ],
  "roadmap": [
@@ -868,13 +869,14 @@
   {
    "id": "r-climate-disasters",
    "title": "Replace Climate's dead 'US billion-dollar disasters' watch point",
-   "horizon": "next",
-   "status": "proposed",
+   "horizon": "done",
+   "status": "done",
    "area": "Signals",
    "by": "agent",
    "size": "small",
-   "detail": "NOAA ended its billion-dollar disaster count after 2024, so the signal 'above 25 by September' can never cross again. Replace it with a live series: Climate Central now continues the same count (events of $1bn+, CPI-adjusted), watch 'above 25 by September' as before; if that source is not server-reachable, use Swiss Re's insured natural-catastrophe losses, watch 'above $150bn in a year'. An edit to data/signals/watchlist.json, the Climate module's SIGNALS() and its tests, by the Climate session.",
-   "why": "Found in the dev agent's review of Climate on 8 Nov: the signal reads the 2024 figure (17) for ever and is marked as ended on the page."
+   "detail": "NOAA ended its billion-dollar disaster count after 2024, so the signal 'above 25 by September' can never cross again. Replace it with a live series: Climate Central now continues the same count (events of $1bn+, CPI-adjusted), watch 'above 25 by September' as before; if that source is not server-reachable, use Swiss Re's insured natural-catastrophe losses, watch 'above $150bn in a year'. An edit to data/signals/watchlist.json, the Climate module's SIGNALS() and its tests, by the Climate session. Dropped 29 Dec after 14 days unanswered; propose again if it matters.",
+   "why": "Found in the dev agent's review of Climate on 8 Nov: the signal reads the 2024 figure (17) for ever and is marked as ended on the page.",
+   "dropped": "2026-12-29"
   },
   {
    "id": "r-ai-models",
@@ -933,12 +935,13 @@
   {
    "id": "r-verify-undated",
    "title": "Count undated-by-design rows apart from unsourced ones",
-   "status": "proposed",
+   "status": "done",
    "by": "agent",
-   "horizon": "next",
+   "horizon": "done",
    "size": "small",
-   "detail": "verify_count.py and the status page report two numbers: rows marked verify because no source was found, and readings marked 'undated' because the page itself carries no date (Luxury's weekly Chrono24 and stock rows). Luxury's session would mark new weekly rows 'undated' instead of 'verify'; existing ones are relabelled where the note says the page has no date.",
-   "why": "Luxury adds about 20 verify rows a week that can never clear, so the site total (312 today, 293 a day earlier) rises while every other dashboard's falls; 155 of Luxury's 238 are liquidity and stock rows."
+   "detail": "verify_count.py and the status page report two numbers: rows marked verify because no source was found, and readings marked 'undated' because the page itself carries no date (Luxury's weekly Chrono24 and stock rows). Luxury's session would mark new weekly rows 'undated' instead of 'verify'; existing ones are relabelled where the note says the page has no date. Dropped 29 Dec after 14 days unanswered; propose again if it matters.",
+   "why": "Luxury adds about 20 verify rows a week that can never clear, so the site total (312 today, 293 a day earlier) rises while every other dashboard's falls; 155 of Luxury's 238 are liquidity and stock rows.",
+   "dropped": "2026-12-29"
   },
   {
    "id": "r-prices-via-actions",
@@ -1800,6 +1803,19 @@
     "date": "2026-12-27",
     "minutes": 54,
     "runs": 11
+   }
+  },
+  {
+   "date": "2026-12-29",
+   "run": "scheduled",
+   "result": "problems",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK (started 31 minutes late, waiting for a runner). Health after an overnight restart: Nasdaq refusing cloud servers for a twelfth day; Luxury FRED two series and Pokémon PriceCharting nine pages on saved copies. Local tests 538 passed. Unsourced rows 268. Newsletter built, not sent. Signals 67 of 83 wired, 17 crossed. Dropped r-verify-undated and r-climate-disasters (14 days unanswered).",
+   "fixed": [],
+   "handed": [],
+   "actions": {
+    "date": "2026-12-28",
+    "minutes": 63,
+    "runs": 13
    }
   }
  ],
@@ -4323,6 +4339,34 @@
     "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
     "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback",
     "approve or skip r-verify-undated (count undated-by-design rows apart from unsourced ones)"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "title": "Nasdaq refusal day twelve; all tabs OK after a late runner; two proposals dropped; Altcoins reviewed",
+   "summary": "Nasdaq still refuses cloud servers, so share prices on eight dashboards are from 17 Dec; every page loads (312 of 312 tabs, all tabs OK). The live check waited 31 minutes for a GitHub runner, then ran normally. The server restarted overnight, so health lists fewer sources than yesterday; two FRED series for Luxury and nine PriceCharting pages for Pokémon are on saved copies. r-verify-undated and r-climate-disasters were dropped after 14 days unanswered; r-prices-via-actions is the one open proposal. Unsourced rows are 268 after Luxury's weekly log. Altcoins, reviewed today, loads all its tabs with its sources fresh (one Hyperliquid file on a saved copy).",
+   "review": "altcoins",
+   "verify_rows": 268,
+   "changes": [
+    {
+     "dashboard": "Luxury",
+     "slug": "luxury",
+     "tab": "liquidity, auctions",
+     "what": "weekly liquidity log; Bonhams Daytona sourced; Christie's Birkin 25 rows removed",
+     "commit": "b5739a1, 002a4c4, b307c20",
+     "by": "session:luxury"
+    }
+   ],
+   "next": [
+    "Nasdaq: waits on r-prices-via-actions"
+   ],
+   "asks": [
+    "approve or skip r-prices-via-actions (share prices fetched daily on a GitHub runner while Nasdaq refuses cloud servers)",
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback"
    ]
   }
  ]
