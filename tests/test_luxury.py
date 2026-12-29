@@ -958,3 +958,12 @@ def test_auctions_chanel_bonhams_lot_39_removed():
     R = [r for r in M.rows("auctions") if r["item"] == "chanel-cf-medium-caviar"]
     assert not [r for r in R if "29802" in r["sale"]]
     assert len(R) == 1 and R[0]["sale"].endswith("(sale 27496)")
+
+
+def test_auctions_chanel_medium_bonhams_27496_basis_cleared():
+    """The Bonhams Knightsbridge Blue Jean caviar Medium (sale 27496, 16 Mar 2022, £7,013) was verify basis since 16 Dec; cleared as with premium from the sale's own lot pages (hammer plus 27.5%); 29 Dec 2026."""
+    R = [r for r in M.rows("auctions") if r["item"] == "chanel-cf-medium-caviar" and "27496" in r["sale"]]
+    assert len(R) == 1
+    r = R[0]
+    assert (r["date"], r["price"], r["currency"], r["basis"], r["sold"]) == ("2022-03-16", "7013", "GBP", "with premium", "yes")
+    assert not M._verify(r) and round(5500 * 1.275) in (7012, 7013)
