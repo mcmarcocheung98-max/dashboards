@@ -951,3 +951,10 @@ def test_auctions_birkin25_bonhams_lot_1208_removed():
     R = [r for r in M.rows("auctions") if r["item"] == "hermes-birkin25-togo"]
     assert not [r for r in R if "31189" in r["sale"] and r["lot"] == "1208"]
     assert R and all(not M._verify(r) and r["source"].startswith("https://www.bonhams.com/") for r in R)
+
+
+def test_auctions_chanel_bonhams_lot_39_removed():
+    """Bonhams Collecting Classic Luxury lot 39 (sale 29802, verify since 16 Dec, no lot page found) is removed under the one-week rule; 29 Dec 2026."""
+    R = [r for r in M.rows("auctions") if r["item"] == "chanel-cf-medium-caviar"]
+    assert not [r for r in R if "29802" in r["sale"]]
+    assert len(R) == 1 and R[0]["sale"].endswith("(sale 27496)")
