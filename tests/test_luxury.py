@@ -144,7 +144,7 @@ def test_auction_sales_checked_rows():
     for k in (("2022-11-05", "Phillips"), ("2023-05-13", "Phillips"), ("2025-12-31", "Phillips"), ("2026-11-09", "Christie's"), ("2026-11-08", "Sotheby's"), ("2026-11-21", "Phillips")):
         assert not M._verify(S[k]), k
     assert S[("2023-05-13", "Phillips")]["total"] == "47172380" and S[("2026-11-09", "Christie's")]["total"] == "47824592"
-    assert sum(M._verify(r) for k, r in S.items() if k[0] <= "2026-12-04") == 2   # of the rows checked on 12 Dec, only the counts no source publishes stay open (Geneva cleared 18 Dec)
+    assert sum(M._verify(r) for k, r in S.items() if k[0] <= "2026-12-04") == 1   # of the rows checked on 12 Dec, only the Hong Kong count no source publishes stays open (Geneva cleared 18 Dec, New York 30 Dec)
 
 
 
@@ -684,8 +684,7 @@ def test_auction_sales_christies_geneva_checked():
     S = {(r["date"], r["house"]): r for r in M.rows("auction_sales")}
     ge = S[("2026-05-11", "Christie's")]
     assert not M._verify(ge) and (ge["offered"], ge["sold"]) == ("228", "225")
-    assert M._verify(S[("2026-11-25", "Christie's")]) and M._verify(S[("2026-12-04", "Christie's")])
-    assert "127" in S[("2026-12-04", "Christie's")]["note"] and "129" in S[("2026-12-04", "Christie's")]["note"]
+    assert M._verify(S[("2026-11-25", "Christie's")])
 
 
 def test_resale_alma_bb_stockx_checked():
@@ -967,3 +966,12 @@ def test_auctions_chanel_medium_bonhams_27496_basis_cleared():
     r = R[0]
     assert (r["date"], r["price"], r["currency"], r["basis"], r["sold"]) == ("2022-03-16", "7013", "GBP", "with premium", "yes")
     assert not M._verify(r) and round(5500 * 1.275) in (7012, 7013)
+
+
+def test_auction_sales_christies_new_york_lots_cleared():
+    """Christie's Important Watches New York (sale 24504, 4 Dec 2026) was verify lot count since 12 Dec; cleared 30 Dec 2026 from Christie's results
+    as reported by HauteTime (lots 9, 109 and 122 withdrawn from 130: 127 offered, all sold) and JCK; total moves to the results-page US$29,413,880."""
+    r = {(r["date"], r["house"]): r for r in M.rows("auction_sales")}[("2026-12-04", "Christie's")]
+    assert not M._verify(r)
+    assert (r["offered"], r["sold"], r["total"], r["currency"]) == ("127", "127", "29413880", "USD")
+    assert 130 - 3 == int(r["offered"])
