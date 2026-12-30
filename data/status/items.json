@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -653,6 +653,14 @@
    "title": "Luxury weekly liquidity log, 28 Dec",
    "detail": "Briefed per AGENT.md 5a; also keep clearing its 187 verify rows.",
    "done": "2026-12-28"
+  },
+  {
+   "id": "pokemon-pricecharting-1230",
+   "owner": "session:pokemon-cards",
+   "status": "waiting",
+   "since": "2026-12-30",
+   "title": "Pokémon: PriceCharting answers 403 to the server (13 pages on saved copies)",
+   "detail": "Search pages since 15 Dec, product pages since 25-26 Dec. Asked to find whether it is a block and propose an official route (API key) without spoofing headers."
   }
  ],
  "roadmap": [
@@ -1816,6 +1824,21 @@
     "date": "2026-12-28",
     "minutes": 63,
     "runs": 13
+   }
+  },
+  {
+   "date": "2026-12-30",
+   "run": "scheduled",
+   "result": "problems",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK. Health: Nasdaq refusing cloud servers for a thirteenth day (about 115 alerts on eight dashboards, saved copies serve); PriceCharting 403 on 13 Pokémon pages; known items elsewhere. Local tests 541 passed. Unsourced rows 266. Newsletter built, not sent. Signals 67 of 83 wired, 17 crossed.",
+   "fixed": [],
+   "handed": [
+    "session:pokemon-cards (PriceCharting 403)"
+   ],
+   "actions": {
+    "date": "2026-12-29",
+    "minutes": 80,
+    "runs": 12
    }
   }
  ],
@@ -4358,6 +4381,35 @@
     }
    ],
    "next": [
+    "Nasdaq: waits on r-prices-via-actions"
+   ],
+   "asks": [
+    "approve or skip r-prices-via-actions (share prices fetched daily on a GitHub runner while Nasdaq refuses cloud servers)",
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "title": "Nasdaq refusal day thirteen; PriceCharting refusing the server; Housing reviewed",
+   "summary": "Nasdaq still refuses cloud servers, so share prices on eight dashboards are from 17 Dec; every page loads (312 of 312 tabs, all tabs OK, on time today). PriceCharting now answers 403 Forbidden to the server for 13 Pokémon pages (search pages since 15 Dec, product pages since 25-26 Dec), which serve saved copies; handed to the Pokémon session to find an official route without spoofing. Unsourced rows are 266 as Luxury cleared two Bonhams Chanel rows. Housing, reviewed today, loads all its tabs; its four signals hold (London prices -3.8% on a year, 5 of 33 boroughs up).",
+   "review": "housing",
+   "verify_rows": 266,
+   "changes": [
+    {
+     "dashboard": "Luxury",
+     "slug": "luxury",
+     "tab": "auctions",
+     "what": "Bonhams Chanel Medium rows: one cleared, one removed",
+     "commit": "43bfb79, 229c81a",
+     "by": "session:luxury"
+    }
+   ],
+   "next": [
+    "Pokémon: PriceCharting 403 (asked)",
     "Nasdaq: waits on r-prices-via-actions"
    ],
    "asks": [
