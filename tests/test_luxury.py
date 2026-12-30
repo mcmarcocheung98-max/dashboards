@@ -687,6 +687,14 @@ def test_auction_sales_christies_geneva_checked():
     assert M._verify(S[("2026-11-25", "Christie's")])
 
 
+def test_auction_sales_christies_ny_edit_bags_checked():
+    """Christie's Handbags & Fashion: The New York Edit (online, to 10 Dec 2026) read 30 Dec 2026: total confirmed, lot counts not published."""
+    S = {(r["date"], r["house"]): r for r in M.rows("auction_sales")}
+    b = S[("2026-12-10", "Christie's")]
+    assert b["total"] == "3400000" and (b["offered"], b["sold"]) == ("", "") and M._verify(b)
+    assert "verify lot counts" in b["note"] and "search-tool paraphrase" not in b["note"]
+    assert not any(s["house"] == "Christie's" and s["date"] == "2026-12-10" for s in M.sell_through([])["bag"]["sales"])
+
 def test_resale_alma_bb_stockx_checked():
     """Alma BB resale rows read 19 Dec 2026: StockX's last sale replaces the undated $2,200 (its 12-month low); Rebag and Bagista cleared 26 Dec 2026)."""
     R = [r for r in M.rows("resale") if r["item"] == "lv-alma-bb-mono"]
