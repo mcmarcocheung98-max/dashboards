@@ -159,7 +159,21 @@ def test_indices_checked_rows():
     sac = S[("2025-07-01", "SACLÀB: Chanel Timeless Classic and 2.55 average sold price (EUR, all sizes and ages)")]
     assert sac["value"] == "4140" and not M._verify(sac)
     assert S[("2026-12-11", "WatchCharts Rolex Market Index (USD)")]["value"] == "27648"
-    assert sum(M._verify(r) for r in R) == 5                                     # derived past levels and the B25 proxy stay open
+    assert sum(M._verify(r) for r in R) == 4                                     # the derived past levels stay open (the B25 proxy moved 30 Dec 2026)
+
+
+def test_indices_bernstein_birkin_kelly_series():
+    """The late-2025 Bernstein 1.4x (Birkin and Kelly combined, Fortune 17 Dec 2025) read 30 Dec 2026: its own series beside the 2022 2.2x,
+    no longer a Birkin 25 point, so the B25 series is not scored against a Birkin-and-Kelly figure."""
+    R = M.rows("indices")
+    bk = {r["date"]: r for r in R if r["series"] == "Bernstein: Birkin and Kelly auction price as a multiple of retail"}
+    assert {d: r["value"] for d, r in bk.items()} == {"2022-06-01": "2.2", "2025-11-01": "1.4"}
+    assert not any(M._verify(r) for r in bk.values()) and all("fortune.com/2025/12/17/" in r["source"] for r in bk.values())
+    b25 = [r for r in R if r["series"] == "Bernstein: Birkin 25 auction price as a multiple of retail"]
+    assert [r["date"] for r in b25] == ["2022-06-01", "2026-09-01"]
+    idx = M._indices_for("bag")
+    s, u = idx["Bernstein: Birkin 25 auction price as a multiple of retail"]
+    assert M.index_change_1y(s, u).empty
 
 def test_parsers():
     s = M.parse_fred(FIX["CPIAUCSL"])
