@@ -1016,3 +1016,13 @@ def test_stock_op41_discontinued_checked():
     assert not any(M._verify(r) for r in R)
     assert "134300" in R[0]["note"] and "Bob's Watches" in R[0]["note"]
     assert M.stock_status("op41-124300")["status"] == "discontinued (April 2025)"
+
+
+def test_stock_explorer_current_checked():
+    """The Explorer 36 124270 is on no 2026 discontinued list (Bob's Watches, 6 Aug 2026; Luxury Bazaar, 18 Dec 2026), so its weekly rows
+    stay 'retailer only' and carry no verify mark; the untraced WatchCharts figure is gone; 31 Dec 2026."""
+    R = [r for r in M.rows("stock") if r["item"] == "explorer-124270" and r["channel"] == "retail"]
+    assert len(R) >= 9 and all(r["status"] == "retailer only" for r in R)
+    assert not any(M._verify(r) for r in R)
+    assert not any("8,104" in r["note"] for r in R)
+    assert M.stock_status("explorer-124270")["status"] == "retailer only"
