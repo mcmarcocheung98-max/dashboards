@@ -1006,3 +1006,13 @@ def test_stock_pepsi_discontinued_checked():
     assert len(R) >= 9 and all(r["status"] == "discontinued (April 2026)" for r in R)
     assert not any(M._verify(r) for r in R)
     assert "February 2026" in R[0]["note"] and "Bob's Watches" in R[0]["note"]
+
+
+def test_stock_op41_discontinued_checked():
+    """The Oyster Perpetual 41 124300 was replaced by the 134300 at Watches and Wonders in April 2025 (Bob's Watches, 2 Oct 2026;
+    Monochrome, 23 Apr 2025), so its weekly rows read discontinued and carry no verify mark; 31 Dec 2026."""
+    R = [r for r in M.rows("stock") if r["item"] == "op41-124300" and r["channel"] == "retail"]
+    assert len(R) >= 9 and all(r["status"] == "discontinued (April 2025)" for r in R)
+    assert not any(M._verify(r) for r in R)
+    assert "134300" in R[0]["note"] and "Bob's Watches" in R[0]["note"]
+    assert M.stock_status("op41-124300")["status"] == "discontinued (April 2025)"
