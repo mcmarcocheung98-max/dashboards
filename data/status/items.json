@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -657,10 +657,10 @@
   {
    "id": "pokemon-pricecharting-1230",
    "owner": "session:pokemon-cards",
-   "status": "waiting",
+   "status": "blocked",
    "since": "2026-12-30",
    "title": "Pokémon: PriceCharting answers 403 to the server (13 pages on saved copies)",
-   "detail": "Search pages since 15 Dec, product pages since 25-26 Dec. Asked to find whether it is a block and propose an official route (API key) without spoofing headers."
+   "detail": "Search pages since 15 Dec, product pages since 25-26 Dec. Asked to find whether it is a block and propose an official route (API key) without spoofing headers. 31 Dec: 88 pages now on saved copies (site-wide). The session's reply waits on the owner approving its 'Send message' prompt."
   }
  ],
  "roadmap": [
@@ -1838,6 +1838,19 @@
    "actions": {
     "date": "2026-12-29",
     "minutes": 80,
+    "runs": 12
+   }
+  },
+  {
+   "date": "2026-12-31",
+   "run": "scheduled",
+   "result": "problems",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK. Health: PriceCharting 403 on 88 Pokémon pages (saved copies serve); Nasdaq refusing cloud servers for a fourteenth day (about 115 alerts on eight dashboards); World Bank three files stale; known items elsewhere. Local tests 544 passed. Unsourced rows 265. Newsletter built, not sent. Signals 67 of 83 wired, 18 crossed.",
+   "fixed": [],
+   "handed": [],
+   "actions": {
+    "date": "2026-12-30",
+    "minutes": 50,
     "runs": 12
    }
   }
@@ -4413,6 +4426,36 @@
     "Nasdaq: waits on r-prices-via-actions"
    ],
    "asks": [
+    "approve or skip r-prices-via-actions (share prices fetched daily on a GitHub runner while Nasdaq refuses cloud servers)",
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "title": "PriceCharting now refuses 88 Pokémon pages; Nasdaq day fourteen; Trends reviewed",
+   "summary": "PriceCharting's 403 spread overnight from 13 pages to 88, so most Pokémon prices now serve saved copies; the page still loads. The Pokémon session has its findings ready but its reply waits on the owner approving a 'Send message' prompt in that session. Nasdaq still refuses cloud servers (day fourteen), so share prices on eight dashboards are from 17 Dec. Every page loads (312 of 312 tabs). The board has 18 crossed (Prediction Markets' biggest 24-hour move -11 points). Unsourced rows are 265. Trends, reviewed today, loads all its tabs; its two failing sources are Bluesky (no login) and Reddit.",
+   "review": "trends",
+   "verify_rows": 265,
+   "changes": [
+    {
+     "dashboard": "Luxury",
+     "slug": "luxury",
+     "tab": "indices, auctions",
+     "what": "Bernstein Birkin and Kelly series split; Christie's New York Edit sale sourced",
+     "commit": "4e443d4, 0ab6678",
+     "by": "session:luxury"
+    }
+   ],
+   "next": [
+    "Pokémon: PriceCharting (waits on the owner's approval in that session)",
+    "Nasdaq: waits on r-prices-via-actions"
+   ],
+   "asks": [
+    "Pokémon session: approve its waiting 'Send message' prompt so its PriceCharting findings reach the dev agent",
     "approve or skip r-prices-via-actions (share prices fetched daily on a GitHub runner while Nasdaq refuses cloud servers)",
     "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
     "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
