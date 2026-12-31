@@ -997,3 +997,12 @@ def test_auction_sales_christies_new_york_lots_cleared():
     assert not M._verify(r)
     assert (r["offered"], r["sold"], r["total"], r["currency"]) == ("127", "127", "29413880", "USD")
     assert 130 - 3 == int(r["offered"])
+
+
+def test_stock_pepsi_discontinued_checked():
+    """The steel Pepsi's discontinued status (verify on eight weekly rows) is cleared from Bob's Watches (13 Apr 2026: dealers told in
+    February, confirmed at Watches and Wonders from 14 Apr); 31 Dec 2026."""
+    R = [r for r in M.rows("stock") if r["item"] == "gmt-126710blro"]
+    assert len(R) >= 9 and all(r["status"] == "discontinued (April 2026)" for r in R)
+    assert not any(M._verify(r) for r in R)
+    assert "February 2026" in R[0]["note"] and "Bob's Watches" in R[0]["note"]
