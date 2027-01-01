@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -1851,6 +1851,21 @@
    "actions": {
     "date": "2026-12-30",
     "minutes": 50,
+    "runs": 12
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "run": "scheduled",
+   "result": "problems",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK. Local tests: 546 passed, 1 failed (Climate hot-days test, a new-year date assumption in the test), fixed. Health: PriceCharting 403 on 93 Pokémon pages; Nasdaq refusing cloud servers for a fifteenth day; known items elsewhere. Unsourced rows 242. Newsletter built, not sent. Signals 67 of 83 wired, 19 crossed.",
+   "fixed": [
+    "tests/test_climate.py new-year date assumption"
+   ],
+   "handed": [],
+   "actions": {
+    "date": "2026-12-31",
+    "minutes": 55,
     "runs": 12
    }
   }
@@ -4447,6 +4462,44 @@
      "tab": "indices, auctions",
      "what": "Bernstein Birkin and Kelly series split; Christie's New York Edit sale sourced",
      "commit": "4e443d4, 0ab6678",
+     "by": "session:luxury"
+    }
+   ],
+   "next": [
+    "Pokémon: PriceCharting (waits on the owner's approval in that session)",
+    "Nasdaq: waits on r-prices-via-actions"
+   ],
+   "asks": [
+    "Pokémon session: approve its waiting 'Send message' prompt so its PriceCharting findings reach the dev agent",
+    "approve or skip r-prices-via-actions (share prices fetched daily on a GitHub runner while Nasdaq refuses cloud servers)",
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "title": "New-year test fix for Climate; PriceCharting 93 pages; Nasdaq day fifteen; Debt & Rates reviewed",
+   "summary": "One Climate test assumed data for the current calendar year, so it failed on 1 January; the dashboard was right (year to date reports the year just ended until new data lands). The test now uses the series' own last year and passes on 1 Jan, mid-year and 31 Dec. PriceCharting refuses 93 Pokémon pages, which serve saved copies; the Pokémon session's findings still wait on the owner approving its 'Send message' prompt. Nasdaq still refuses cloud servers (day fifteen). Every page loads (312 of 312 tabs). Luxury cleared the Explorer and Oyster Perpetual 41 stock rows, so unsourced rows fell to 242. Debt & Rates, reviewed today, loads all its tabs; its 10-year real yield reads 2.9%.",
+   "review": "debt-rates",
+   "verify_rows": 242,
+   "changes": [
+    {
+     "dashboard": "Climate",
+     "slug": "climate",
+     "tab": "heat",
+     "what": "hot-days test uses the series' own last year (new-year date bug in the test)",
+     "commit": "this commit",
+     "by": "agent"
+    },
+    {
+     "dashboard": "Luxury",
+     "slug": "luxury",
+     "tab": "stock",
+     "what": "Explorer 124270 current and OP41 124300 discontinued; 16 verify marks cleared",
+     "commit": "d566850, 01d0897",
      "by": "session:luxury"
     }
    ],

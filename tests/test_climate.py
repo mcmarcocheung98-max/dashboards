@@ -256,7 +256,7 @@ def test_records_count_only_beaten_days_after_burn_in():
 
 def test_hot_days_ytd_and_trend_helpers():
     days = pd.date_range("1990-01-01", NOW - pd.Timedelta(days=1))
-    last = days[-1].year  # the year of the latest reading, not the calendar year: on 1 January the fixture ends on 31 December
+    last = days[-1].year                                           # the series' own last year: on 1 Jan that is the year just ended
     s = pd.Series(np.where(days.year == last, 35.0, np.where(days.dayofyear % 10 == 0, 35.0, 20.0)), index=days)
     cur, normal, upto = C.ytd_vs_normal(s, 33)
     assert cur == (days.year == last).sum() and normal is not None and normal < cur
