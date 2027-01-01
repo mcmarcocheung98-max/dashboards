@@ -1045,3 +1045,12 @@ def test_stock_sub_current_checked():
     assert len(R) >= 9 and all(r["status"].startswith("retailer only") for r in R)
     assert not any(M._verify(r) for r in R)
     assert M.stock_status("sub-126610ln")["status"].startswith("retailer only")
+
+
+def test_stock_blnr_current_checked():
+    """The steel GMT-Master II 'Batman' 126710BLNR is on no 2026 discontinued list (only the Pepsi 126710BLRO and 126719BLRO are;
+    Luxury Bazaar, 18 Dec 2026), so its weekly rows stay 'retailer only' and carry no verify mark; 1 Jan 2027."""
+    R = [r for r in M.rows("stock") if r["item"] == "gmt-126710blnr" and r["channel"] == "retail"]
+    assert len(R) >= 9 and all(r["status"].startswith("retailer only") for r in R)
+    assert not any(M._verify(r) for r in R)
+    assert M.stock_status("gmt-126710blnr")["status"].startswith("retailer only")
