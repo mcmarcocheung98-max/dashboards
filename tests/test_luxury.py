@@ -1026,3 +1026,13 @@ def test_stock_explorer_current_checked():
     assert not any(M._verify(r) for r in R)
     assert not any("8,104" in r["note"] for r in R)
     assert M.stock_status("explorer-124270")["status"] == "retailer only"
+
+
+def test_stock_dj41_current_checked():
+    """The blue Jubilee Datejust 41 126334 is on no 2026 discontinued list (Luxury Bazaar, 18 Dec 2026, names only the -0023 to -0026
+    dials), so its weekly rows stay 'retailer only' and carry no verify mark; the unsourced wait guide is gone; 1 Jan 2027."""
+    R = [r for r in M.rows("stock") if r["item"] == "dj41-126334" and r["channel"] == "retail"]
+    assert len(R) >= 9 and all(r["status"] == "retailer only" for r in R)
+    assert not any(M._verify(r) for r in R)
+    assert not any("within months" in r["note"] and "dropped" not in r["note"] for r in R)
+    assert M.stock_status("dj41-126334")["status"] == "retailer only"
