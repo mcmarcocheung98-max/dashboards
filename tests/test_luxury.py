@@ -1036,3 +1036,12 @@ def test_stock_dj41_current_checked():
     assert not any(M._verify(r) for r in R)
     assert not any("within months" in r["note"] and "dropped" not in r["note"] for r in R)
     assert M.stock_status("dj41-126334")["status"] == "retailer only"
+
+
+def test_stock_sub_current_checked():
+    """The steel Submariner Date 126610LN is on no 2026 discontinued list (only the white gold 126619LB is; Luxury Bazaar, 18 Dec 2026),
+    so its weekly rows stay 'retailer only' and carry no verify mark; 1 Jan 2027."""
+    R = [r for r in M.rows("stock") if r["item"] == "sub-126610ln" and r["channel"] == "retail"]
+    assert len(R) >= 9 and all(r["status"].startswith("retailer only") for r in R)
+    assert not any(M._verify(r) for r in R)
+    assert M.stock_status("sub-126610ln")["status"].startswith("retailer only")
