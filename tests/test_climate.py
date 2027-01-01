@@ -256,9 +256,10 @@ def test_records_count_only_beaten_days_after_burn_in():
 
 def test_hot_days_ytd_and_trend_helpers():
     days = pd.date_range("1990-01-01", NOW - pd.Timedelta(days=1))
-    s = pd.Series(np.where(days.year == NOW.year, 35.0, np.where(days.dayofyear % 10 == 0, 35.0, 20.0)), index=days)
+    last = days[-1].year                                           # the series' own last year: on 1 Jan that is the year just ended
+    s = pd.Series(np.where(days.year == last, 35.0, np.where(days.dayofyear % 10 == 0, 35.0, 20.0)), index=days)
     cur, normal, upto = C.ytd_vs_normal(s, 33)
-    assert cur == (days.year == NOW.year).sum() and normal is not None and normal < cur
+    assert cur == (days.year == last).sum() and normal is not None and normal < cur
     assert C.yearly_counts(s, 33)[pd.Timestamp("1991-01-01")] == 36
     y = pd.Series([0.1 * k for k in range(40)], index=pd.to_datetime([f"{1990 + k}-01-01" for k in range(40)]))
     assert C.trend_per_decade(y, 20) == pytest.approx(1.0)
