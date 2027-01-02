@@ -1063,3 +1063,12 @@ def test_stock_daytona_current_checked():
     assert len(R) >= 9 and all(r["status"].startswith("retailer only") for r in R)
     assert not any(M._verify(r) for r in R)
     assert M.stock_status("daytona-126500ln")["status"].startswith("retailer only")
+
+
+def test_stock_daydate_current_checked():
+    """The yellow gold Day-Date 40 228238 is on no 2026 discontinued list (only the Day-Date 36 turquoise dials are: Luxury
+    Bazaar, 18 Dec 2026; Luxury Watches USA, 23 Dec 2026), so its weekly rows stay 'retailer only' with no verify mark; 2 Jan 2027."""
+    R = [r for r in M.rows("stock") if r["item"] == "daydate-228238" and r["channel"] == "retail"]
+    assert len(R) >= 9 and all(r["status"].startswith("retailer only") for r in R)
+    assert not any(M._verify(r) for r in R)
+    assert M.stock_status("daydate-228238")["status"].startswith("retailer only")
