@@ -1054,3 +1054,12 @@ def test_stock_blnr_current_checked():
     assert len(R) >= 9 and all(r["status"].startswith("retailer only") for r in R)
     assert not any(M._verify(r) for r in R)
     assert M.stock_status("gmt-126710blnr")["status"].startswith("retailer only")
+
+
+def test_stock_daytona_current_checked():
+    """The steel Daytona 126500LN is on no 2026 discontinued list (Jomashop, 20 Apr 2026; Luxury Bazaar, 18 Dec 2026) and
+    Wristcheck (Jul 2026) calls it current, so its weekly rows stay 'retailer only' and carry no verify mark; 2 Jan 2027."""
+    R = [r for r in M.rows("stock") if r["item"] == "daytona-126500ln" and r["channel"] == "retail"]
+    assert len(R) >= 9 and all(r["status"].startswith("retailer only") for r in R)
+    assert not any(M._verify(r) for r in R)
+    assert M.stock_status("daytona-126500ln")["status"].startswith("retailer only")
