@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "actions": [
   {
    "id": "railway-anthropic-key",
@@ -1867,6 +1867,19 @@
     "date": "2026-12-31",
     "minutes": 55,
     "runs": 12
+   }
+  },
+  {
+   "date": "2027-01-02",
+   "run": "scheduled",
+   "result": "problems",
+   "summary": "Live check: 312 of 312 tabs, all tabs OK. Local tests 550 passed. Health: PriceCharting 403 on 93 Pokémon pages; Nasdaq refusing cloud servers for a sixteenth day; known items elsewhere. Unsourced rows 219. Newsletter built, not sent. Signals 67 of 83 wired, 19 crossed.",
+   "fixed": [],
+   "handed": [],
+   "actions": {
+    "date": "2027-01-01",
+    "minutes": 53,
+    "runs": 13
    }
   }
  ],
@@ -4500,6 +4513,36 @@
      "tab": "stock",
      "what": "Explorer 124270 current and OP41 124300 discontinued; 16 verify marks cleared",
      "commit": "d566850, 01d0897",
+     "by": "session:luxury"
+    }
+   ],
+   "next": [
+    "Pokémon: PriceCharting (waits on the owner's approval in that session)",
+    "Nasdaq: waits on r-prices-via-actions"
+   ],
+   "asks": [
+    "Pokémon session: approve its waiting 'Send message' prompt so its PriceCharting findings reach the dev agent",
+    "approve or skip r-prices-via-actions (share prices fetched daily on a GitHub runner while Nasdaq refuses cloud servers)",
+    "Options chains: Nasdaq's quote API (browser-like headers, IV from prices), wait for Cboe, or a paid feed",
+    "BTC Cycles: add Strategy's holdings and share count after each 8-K (data/btc-cycles/mstr_history.csv), or name a free source",
+    "Say go in the Pokémon session for its review fixes, and in Compute & Chips and Longevity",
+    "Debt & Rates: allow the government hosts its remaining 18 rows need, or accept them staying marked verify",
+    "Gmail newsletter secrets, eBay keys, three bag prices, Arena ranks 8-17, Bluesky login, the HIBOR fallback"
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "title": "Quiet day: all tabs OK; Luxury clears 23 verify marks; Robotaxi reviewed",
+   "summary": "Every page loads (312 of 312 tabs) and all 550 local tests pass, including yesterday's Climate fix. PriceCharting still refuses 93 Pokémon pages and Nasdaq refuses cloud servers (day sixteen); both serve saved copies, and the fixes wait on the owner (the Pokémon session's 'Send message' approval and r-prices-via-actions). Luxury checked the Datejust 41, Submariner and Batman as current on Rolex's site, so unsourced rows fell to 219. Robotaxi, reviewed today, loads all its tabs; its three failing sources are Nasdaq share prices, and Waymo's 500,000 paid rides a week is still its latest figure.",
+   "review": "robotaxi",
+   "verify_rows": 219,
+   "changes": [
+    {
+     "dashboard": "Luxury",
+     "slug": "luxury",
+     "tab": "stock",
+     "what": "Datejust 41, Submariner and Batman checked current; their verify marks cleared",
+     "commit": "d329355, 8211dd9, 24d1f56",
      "by": "session:luxury"
     }
    ],
